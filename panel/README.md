@@ -13,4 +13,5 @@ Sin frameworks, sin build y sin recursos externos (la política de seguridad de 
 | `icons.js` | Íconos SVG propios (sin emojis) |
 | `web-modal.js`, `vendor/` | Animación del cuadro de ley con GSAP, solo en la versión web |
 | `config.js` | URL del backend (usa `localhost:8000` en local) |
+| `privacidad.html`, `terminos.html`, `politicas.html` | Páginas legales de la demo, enlazadas desde el pie |
 | `fonts/`, `backgrounds/` | Montserrat (licencia OFL) e ilustraciones de fondo |
