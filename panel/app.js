@@ -662,6 +662,12 @@ const onScroll = () => topbar.classList.toggle("scrolled", scrollY > 8);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+// Enlaces externos del pie de página: en Deska se abren con deska.openUrl y en la web en otra pestaña
+document.querySelectorAll('.site-footer a[href^="http"]').forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  openUrl(a.href);
+}));
+
 // ---------- Modo claro / oscuro ----------
 function currentTheme() { return document.documentElement.dataset.theme || "light"; }
 function labelTheme() {
