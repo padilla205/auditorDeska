@@ -35,5 +35,6 @@ Para la entrega, se une `develop` → `main`.
   `backend/app/mock_response.json`, `backend/app/legal/mx_laws.json`.
 - Antes de abrir un PR corre `cd backend && pytest`.
 - Nunca subas `.env` ni claves de API.
+- La API key de Anthropic del proyecto es **solo para el backend** y la administra chinaski: no se comparte ni se usa para programar. Cada quien programa con su propia IA y prueba con su propia clave o con el modo mock (detalles en PLAN.md).
 - Si tu parte depende de otra que no está lista, no esperes: el backend responde en **modo mock**
   (`backend/app/mock_response.json`) mientras un agente lance `NotImplementedError`.

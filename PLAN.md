@@ -109,6 +109,14 @@ Archivos: `panel/`, `docs/ESTUDIO_MERCADO.md`
 2. Mientras tanto sigue con el mock: nadie bloquea a nadie.
 3. Si a las 9:00 un agente sigue sin funcionar con IA, **se queda en mock** para el video y se dice con honestidad en la descripción. Nunca hay que presentar como real algo que no lo es.
 
+## 🔑 API key de Anthropic: reglas
+
+- La clave es **solo para el backend** (que los agentes auditen contratos) y la administra **chinaski**. Vive únicamente en Render y en el `.env` local de chinaski.
+- **Nunca** se comparte, ni se sube al repo, ni se pega en el grupo o en capturas.
+- **Para programar, cada quien usa su propia IA y su propia cuenta** (Claude Code, Cursor, Copilot, etc.). La clave del proyecto no se usa para eso.
+- Para probar agentes en local: cada quien usa **su propia clave** o el **modo mock** (sin clave).
+- Modelo: **Claude Haiku 5.5** (`claude-haiku-5-5`), el más barato (~$0.01 USD por contrato). Se cambia solo con la variable `CLAUDE_MODEL`.
+
 ## Prompts: reglas para gosum y chinaski
 
 - Pedir **solo JSON** y validarlo con los modelos de `schemas.py`. Si falla, reintentar una vez con el error.

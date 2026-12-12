@@ -115,7 +115,7 @@ samples/                Contratos con cláusulas abusivas para probar
 
 ## Tecnologías
 
-Claude (Anthropic) con uso de herramientas · FastAPI · PyMuPDF · pypdf · python-docx · panel de Deska en HTML/JS sin frameworks · Render (deploy).
+Claude Haiku 5.5 (Anthropic) con uso de herramientas · FastAPI · PyMuPDF · pypdf · python-docx · panel de Deska en HTML/JS sin frameworks · Render (deploy).
 
 ## Equipo
 

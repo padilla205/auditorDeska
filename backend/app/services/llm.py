@@ -12,7 +12,7 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 
 load_dotenv()
-MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
+MODEL = os.getenv("CLAUDE_MODEL", "claude-haiku-5-5")
 
 
 @lru_cache
