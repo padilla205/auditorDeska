@@ -41,6 +41,7 @@ RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "40"))  # contratos p
 MAX_TEXT_CHARS = int(os.getenv("MAX_TEXT_CHARS", "40000"))         # ~15 páginas de contrato
 MAX_PDF_MB = float(os.getenv("MAX_PDF_MB", "5"))
 MAX_STORED = 300                                                    # análisis en memoria
+ANALYSIS_TTL_SECONDS = int(os.getenv("ANALYSIS_TTL_SECONDS", "1800"))
 _hits: dict[str, deque] = defaultdict(deque)
 
 log = logging.getLogger("contratoblindado")
@@ -60,9 +61,13 @@ def ai_enabled() -> bool:
 
 
 def _get(analysis_id: str) -> dict:
-    if analysis_id not in STORE:
-        raise HTTPException(404, "Análisis no encontrado. Vuelve a subir el contrato.")
-    return STORE[analysis_id]
+    item = STORE.get(analysis_id)
+    if item and time.time() - item["created_at"] > ANALYSIS_TTL_SECONDS:
+        STORE.pop(analysis_id, None)
+        item = None
+    if not item:
+        raise HTTPException(404, "Análisis no encontrado o expirado. Vuelve a subir el contrato.")
+    return item
 
 
 def _real_or_mock(fn, *args):
@@ -127,12 +132,24 @@ async def extract(
             raise HTTPException(422, "No pudimos leer texto en ese PDF (¿es una foto o un escaneo?). Copia y pega el texto del contrato.")
         clauses = MOCK.clauses
     analysis_id = str(uuid.uuid4())
+    now = time.time()
+    for old_id, old in list(STORE.items()):
+        if now - old["created_at"] > ANALYSIS_TTL_SECONDS:
+            STORE.pop(old_id, None)
     if len(STORE) >= MAX_STORED:  # olvida el análisis más viejo
         STORE.pop(next(iter(STORE)))
-    STORE[analysis_id] = {"clauses": clauses, "pdf": pdf_bytes, "steps": [
+    STORE[analysis_id] = {"created_at": now, "clauses": clauses, "pdf": pdf_bytes, "steps": [
         AgentStep(agent="detector", action=f"Dividió el contrato en {len(clauses)} cláusulas")
     ]}
     return {"analysis_id": analysis_id, "clauses": clauses}
+
+
+@app.delete("/analysis/{analysis_id}", status_code=204)
+def delete_analysis(analysis_id: str):
+    """Elimina de la memoria del proceso el PDF, las cláusulas y los resultados del análisis."""
+    if STORE.pop(analysis_id, None) is None:
+        raise HTTPException(404, "Análisis no encontrado o ya eliminado.")
+    return Response(status_code=204)
 
 
 @app.post("/risks")
