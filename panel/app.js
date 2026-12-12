@@ -647,12 +647,27 @@ function labelTheme() {
 $("theme-toggle").addEventListener("click", () => {
   const next = currentTheme() === "dark" ? "light" : "dark";
   const root = document.documentElement;
-  root.classList.add("theme-switching");          // sin transiciones durante el cambio
-  root.dataset.theme = next;
-  try { localStorage.setItem("cb-theme", next); } catch { /* sin almacenamiento */ }
-  labelTheme();
-  void root.offsetWidth;
-  requestAnimationFrame(() => root.classList.remove("theme-switching"));
+  const apply = () => {
+    root.dataset.theme = next;
+    try { localStorage.setItem("cb-theme", next); } catch { /* sin almacenamiento */ }
+    labelTheme();
+  };
+  root.classList.add("theme-switching");          // sin transiciones de color durante el cambio
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduce) {  // navegador sin soporte o movimiento reducido: cambio directo
+    apply();
+    void root.offsetWidth;
+    requestAnimationFrame(() => root.classList.remove("theme-switching"));
+    return;
+  }
+  // El tema nuevo se revela en un círculo que crece desde el botón (View Transitions + clip-path en mono.css)
+  const r = $("theme-toggle").getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  root.style.setProperty("--vt-x", `${x}px`);
+  root.style.setProperty("--vt-y", `${y}px`);
+  root.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+  const vt = document.startViewTransition(apply);
+  vt.finished.finally(() => root.classList.remove("theme-switching"));
 });
 labelTheme();
 
