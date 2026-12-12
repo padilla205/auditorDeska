@@ -175,13 +175,22 @@ document.querySelectorAll(".choice-grid[data-bind]").forEach((grid) => {
 // ---------- 2. Agentes trabajando ----------
 function setProgress(pct, text) {
   $("progress-bar").style.setProperty("--pct", pct + "%");
+  $("progress-meter").setAttribute("aria-valuenow", pct);
   if (text) $("progress-status").textContent = text;
 }
 function setAgent(name, status) {
   const li = document.querySelector(`[data-agent="${name}"]`);
   if (!li) return;
-  li.dataset.status = status; // working | done
-  li.querySelector(".state").textContent = status === "working" ? "Trabajando…" : status === "done" ? "Listo" : "En espera";
+  li.dataset.status = status;
+  const badge = li.querySelector(".state");
+  badge.textContent = status === "working" ? "Trabajando…" : status === "done" ? "Listo" : "En espera";
+  if (status === "working") li.setAttribute("aria-current", "step");
+  else li.removeAttribute("aria-current");
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    badge.getAnimations().forEach((animation) => animation.cancel());
+    badge.animate([{ opacity: .55, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }],
+      { duration: 180, easing: "cubic-bezier(.2,0,0,1)" });
+  }
 }
 function log(name, steps) {
   const box = document.querySelector(`[data-agent="${name}"] .agent-log`);
@@ -200,11 +209,12 @@ function resetAgents() {
   state.steps = [];
   document.querySelectorAll("[data-agent]").forEach((li) => {
     delete li.dataset.status;
+    li.removeAttribute("aria-current");
     li.querySelector(".state").textContent = "En espera";
     li.querySelector(".agent-log").innerHTML = "";
   });
   $("log").innerHTML = "";
-  setProgress(12, "Leyendo tu contrato y separando cláusulas…");
+  setProgress(0, state.file ? "Leyendo el PDF y separando cláusulas…" : "Leyendo el texto y separando cláusulas…");
 }
 
 $("analyze").addEventListener("click", async () => {
@@ -223,18 +233,19 @@ $("analyze").addEventListener("click", async () => {
     state.analysisId = ex.analysis_id;
     const body = { analysis_id: ex.analysis_id, user_role: role, tone };
 
-    setProgress(32, `Encontramos ${ex.clauses.length} cláusulas. Buscando riesgos legales…`);
+    log("detector", ex.steps || []);
+    setProgress(25, `Encontramos ${ex.clauses.length} cláusulas. Buscando riesgos legales…`);
     const risks = await postJson("/risks", body);
     log("detector", risks.steps);
     setAgent("detector", "done");
 
-    setProgress(58, "Comparando precio y condiciones con el mercado en México…");
+    setProgress(50, "Comparando precio y condiciones con el mercado en México…");
     setAgent("mercado", "working");
     const market = await postJson("/market", body);
     log("mercado", market.steps);
     setAgent("mercado", "done");
 
-    setProgress(82, "Redactando contrapropuestas justas y argumentos…");
+    setProgress(75, "Redactando contrapropuestas justas y argumentos…");
     setAgent("negociador", "working");
     const neg = await postJson("/negotiate", body);
     log("negociador", neg.steps);
@@ -246,7 +257,6 @@ $("analyze").addEventListener("click", async () => {
     state.proposals = neg.counterproposals;
     renderResults(ex.clauses, risks, market.market);
     notify("Contrato revisado", `${risks.risks.length} cláusulas con riesgo`);
-    await new Promise((r) => setTimeout(r, 420)); // deja ver el último "Listo"
     show("results");
   } catch (err) {
     show("input");
@@ -321,7 +331,7 @@ function renderMarket(m) {
         </div>
         ${hasRange ? `
           <div class="stat-box">
-            <span class="stat-label">Lo normal en México</span>
+            <span class="stat-label">Rango orientativo en México</span>
             <span class="stat-val">${money(m.market_min)} – ${money(m.market_max)}</span>
             <span class="stat-sub muted">${esc(m.currency)} (referencia)</span>
           </div>` : ""}
@@ -383,19 +393,21 @@ function renderResults(clauses, risks, market) {
         </div>
         <p class="clause-text">${text}</p>
         ${rs.map((r) => `
-          <div class="note">
+          <details class="note finding">
+            <summary class="note-title">${esc(r.title)}</summary>
+            <div class="finding-content">
             <div class="note-badges">
               <span class="badge ${r.level}">${esc(LEVEL[r.level] || r.level)}</span>
               ${r.possibly_void ? `<span class="badge void">Posiblemente nula</span>` : ""}
             </div>
-            <strong class="note-title">${esc(r.title)}</strong>
             <p class="note-body">${esc(r.explanation)}</p>
             <div class="note-actions">
               <button type="button" class="chip-btn see-quote" data-risk="${risks.risks.indexOf(r)}">${icon("search")} Ver en el contrato</button>
               ${r.legal_basis.map((l) =>
                 `<button type="button" class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}
             </div>
-          </div>`).join("")}
+            </div>
+          </details>`).join("")}
         ${p ? `
           <div class="proposal-card">
             <div class="proposal-top">
