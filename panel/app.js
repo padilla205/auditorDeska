@@ -5,6 +5,7 @@
 
 import { enableWebModal, openModal, closeModal } from "./web-modal.js";
 import { SAMPLE } from "./sample.js";
+import { icon } from "./icons.js";
 
 const API = window.API_URL;
 const $ = (id) => document.getElementById(id);
@@ -95,7 +96,7 @@ function pickFile(file) {
   if (file.type !== "application/pdf") return showError("Por ahora solo aceptamos PDF. También puedes pegar el texto abajo.");
   showError("");
   state.file = file;
-  $("file-name").textContent = "📄 " + file.name + " · listo";
+  $("file-name").innerHTML = icon("file") + " " + esc(file.name);
 }
 $("example").addEventListener("click", () => {
   $("text").value = SAMPLE;
@@ -107,7 +108,7 @@ function setAgent(name, status) {
   const li = document.querySelector(`[data-agent="${name}"]`);
   if (!li) return;
   li.dataset.status = status; // working | done
-  li.querySelector(".state").textContent = status === "working" ? "Trabajando…" : status === "done" ? "Listo ✓" : "En espera";
+  li.querySelector(".state").textContent = status === "working" ? "Trabajando…" : status === "done" ? "Listo" : "En espera";
 }
 function log(name, steps) {
   const box = document.querySelector(`[data-agent="${name}"] .agent-log`);
@@ -161,7 +162,7 @@ $("analyze").addEventListener("click", async () => {
     state.proposals = neg.counterproposals;
     renderResults(ex.clauses, risks, market.market);
     notify("Contrato revisado", `${risks.risks.length} cláusulas con riesgo`);
-    await new Promise((r) => setTimeout(r, 450)); // deja ver el último "Listo ✓"
+    await new Promise((r) => setTimeout(r, 450)); // deja ver el último "Listo"
     show("results");
   } catch (err) {
     show("input");
@@ -194,13 +195,13 @@ function renderMarket(m) {
   const word = { bajo: "por debajo del mercado", justo: "dentro del mercado", alto: "por encima del mercado" }[m.verdict] || m.verdict;
   const hasRange = m.market_min != null && m.market_max != null && m.offered_price != null;
   box.innerHTML = `
-    <h3 class="section-title">📊 Tu precio</h3>
+    <h3 class="section-title">${icon("chart")} Tu precio</h3>
     <p class="big-line"><b>${money(m.offered_price)} ${esc(m.currency)}</b>: <b class="verdict-${esc(m.verdict)}">${esc(word)}</b></p>
     ${hasRange ? `<div class="range" aria-hidden="true">
       <div class="band"><span>Normal: ${money(m.market_min)}–${money(m.market_max)}</span></div>
       <div class="pin"><span>Tú: ${money(m.offered_price)}</span></div>
     </div>` : ""}
-    <ul class="terms">${(m.typical_terms || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <ul class="terms">${(m.typical_terms || []).map((t) => `<li>${icon("check")}${esc(t)}</li>`).join("")}</ul>
     ${m.sources?.length ? `<p class="source">Fuente: ${m.sources.map(esc).join(" · ")}</p>` : ""}`;
   if (hasRange) {
     const range = box.querySelector(".range");
@@ -232,21 +233,48 @@ function renderResults(clauses, risks, market) {
             <strong class="note-title">${esc(r.title)}</strong>
             <p>${esc(r.explanation)}</p>
             <div class="laws">${r.legal_basis.map((l) =>
-              `<button class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>
+              `<button class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>
           </div>`).join("")}
         ${p ? `
           <label class="proposal">
             <input type="checkbox" data-accept="${esc(c.id)}" checked aria-label="Pedir este cambio">
             <span><span class="lbl">Pedir cambio</span>${esc(p.proposed)}<span class="why">${esc(p.rationale)}</span></span>
-          </label>` : ""}
+          </label>
+          <button class="btn icon-btn mini copy-prop" data-clause="${esc(c.id)}" aria-label="Copiar la cláusula propuesta"><span class="i-copy">${icon("copy")} Copiar propuesta</span><span class="i-done">${icon("check")} Copiada</span></button>` : ""}
       </article>`;
   }).join("");
   // Las cláusulas entran una tras otra (máximo 6 escalones para no hacer esperar)
   $("clauses").querySelectorAll(".clause").forEach((el, i) => el.style.setProperty("--i", Math.min(i, 6)));
   replay($("clauses"));
+  $("clauses").classList.remove("only-risks");
+  $("only-risks").setAttribute("aria-pressed", "false");
+  updateDraftCount();
 }
 
+// ---------- Botones de la revisión ----------
+const boxes = () => [...document.querySelectorAll("[data-accept]")];
+function updateDraftCount() {
+  const n = boxes().filter((b) => b.checked).length;
+  $("make-draft").querySelector("span").textContent = n ? `Generar contrato con ${n} cambio${n === 1 ? "" : "s"}` : "Generar contrato sin cambios";
+  $("toggle-all").querySelector("span").textContent = n === boxes().length ? "Quitar todos" : "Marcar todos";
+}
+$("clauses").addEventListener("change", (e) => { if (e.target.matches("[data-accept]")) updateDraftCount(); });
+$("toggle-all").addEventListener("click", () => {
+  const all = boxes().every((b) => b.checked);
+  boxes().forEach((b) => (b.checked = !all));
+  updateDraftCount();
+});
+$("only-risks").addEventListener("click", (e) => {
+  const on = $("clauses").classList.toggle("only-risks");
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+});
+
 $("clauses").addEventListener("click", (e) => {
+  const cp = e.target.closest(".copy-prop");
+  if (cp) {
+    const p = state.proposals.find((x) => x.clause_id === cp.dataset.clause);
+    return copyWithFeedback(cp, p?.proposed || "");
+  }
   const chip = e.target.closest(".law");
   if (!chip) return;
   if (inDeska) return openUrl(chip.dataset.url); // en Deska: abre la ley oficial
@@ -262,7 +290,7 @@ $("pdf-marked").addEventListener("click", () => download(`/annotated/${state.ana
 $("make-draft").addEventListener("click", async () => {
   const accepted = [...document.querySelectorAll("[data-accept]:checked")].map((i) => i.dataset.accept);
   $("make-draft").disabled = true;
-  $("make-draft").textContent = "✍️ El Redactor está escribiendo…";
+  $("make-draft").querySelector("span").textContent = "El Redactor está escribiendo…";
   try {
     const out = await postJson("/draft", { analysis_id: state.analysisId, accepted_clause_ids: accepted, tone: $("tone").value });
     state.pkg = out.package;
@@ -273,7 +301,7 @@ $("make-draft").addEventListener("click", async () => {
     showError("No se pudo generar: " + err.message);
   } finally {
     $("make-draft").disabled = false;
-    $("make-draft").textContent = "Generar contrato corregido";
+    updateDraftCount();
   }
 });
 
@@ -299,6 +327,7 @@ async function copyWithFeedback(btn, text) {
 $("copy-email").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg.email_message));
 $("copy-wa").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg.whatsapp_message));
 $("send-wa").addEventListener("click", () => openUrl("https://wa.me/?text=" + encodeURIComponent(state.pkg.whatsapp_message)));
+$("back").addEventListener("click", () => show("results"));
 $("restart").addEventListener("click", () => {
   Object.assign(state, { file: null, analysisId: null, risks: [], proposals: [], pkg: null });
   $("file-name").textContent = "";

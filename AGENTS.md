@@ -86,7 +86,7 @@ Un panel de Deska es una **carpeta estática** con `panel.json`. Por eso:
 - No cambies los `id` del HTML ni las llamadas a la API sin actualizar `app.js`.
 - Escapa siempre el texto de la API con `esc()` antes de meterlo en `innerHTML`.
 - **Sin `style=""` en el HTML ni dentro de `innerHTML`** (la CSP lo bloquea): usa clases, `data-*` y `el.style.setProperty()` desde JS.
-- Diseño: secciones redondeadas (`.section`), tipografía Montserrat incluida en `panel/fonts/` (OFL, no uses Google Fonts) y lo peligroso enmarcado en rojo. Textos cortos. Movimiento según `better-motion`: entradas escalonadas de 100 ms solo al cambiar de pantalla, botón presionado a 0.96 y todo detrás de `prefers-reduced-motion`.
+- Diseño: secciones redondeadas (`.section`), tipografía Montserrat incluida en `panel/fonts/` (OFL, no uses Google Fonts) y lo peligroso enmarcado en rojo. Textos cortos. **Sin emojis**: usa los íconos SVG de `panel/icons.js` (`icon("nombre")`). Movimiento según `better-motion`: entradas escalonadas de 100 ms solo al cambiar de pantalla, botón presionado a 0.96 y todo detrás de `prefers-reduced-motion`.
 - `panel/web-modal.js` (adaptado de PrettyModal, MIT) anima el cuadro del artículo de ley **solo en la web**: carga GSAP desde `panel/vendor/` cuando no está en Deska. En Deska, el botón de ley abre la ley oficial. No cargues GSAP dentro de Deska.
 - Las cláusulas de riesgo alto llevan **recuadro rojo** y conviene que tengan también una etiqueta de texto (no solo color).
 
