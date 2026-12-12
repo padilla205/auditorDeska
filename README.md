@@ -16,7 +16,7 @@
 Arrastras el PDF de tu contrato (o cuentas tu situación) y un equipo de **5 agentes de IA**:
 señala los posibles riesgos con un recuadro de color, te muestra **la frase exacta en tu documento** y la ley que conviene revisar,
 compara tu precio con el mercado, detecta las protecciones que **le faltan** a tu contrato, redacta la contrapropuesta
-y te entrega el contrato corregido en Word, el PDF marcado, el WhatsApp y el correo para tu cliente.
+y te entrega el contrato corregido en Word, el PDF marcado, un reporte de la revisión en PDF, el WhatsApp y el correo para tu cliente.
 Al final puedes **ensayar la negociación**: un agente se pone en los zapatos de la otra parte.
 
 > 🌐 **Demo en vivo:** https://auditordeska-panel.vercel.app/ · **API:** https://contratoblindado-api.onrender.com/docs
@@ -35,7 +35,7 @@ Al final puedes **ensayar la negociación**: un agente se pone en los zapatos de
 | ![Agentes trabajando](docs/capturas/02-agentes.jpg) | ![Resultados](docs/capturas/03-resultados.jpg) |
 | **3. Cada riesgo, enmarcado y con su ley**<br>La frase riesgosa se subraya en el texto; cada propuesta se puede activar, apagar o copiar | **4. "Ver en el contrato": la prueba en tu propio PDF**<br>Recorte real de la página con la cláusula enmarcada, para que compruebes que sí lo dice |
 | ![Cláusula en rojo](docs/capturas/04-clausula-en-rojo.jpg) | ![Ver en el contrato](docs/capturas/05-ver-en-el-contrato.jpg) |
-| **5. Lo que le falta a tu contrato**<br>Protecciones comunes en México que no aparecen (anticipo, alcance…), listas para agregarse | **6. Tu paquete listo**<br>Word corregido, PDF marcado, WhatsApp y correo |
+| **5. Lo que le falta a tu contrato**<br>Protecciones comunes en México que no aparecen (anticipo, alcance…), listas para agregarse | **6. Tu paquete listo**<br>Word corregido, PDF marcado, reporte PDF, WhatsApp y correo |
 | ![Lo que falta](docs/capturas/06-lo-que-falta.jpg) | ![Paquete final](docs/capturas/07-paquete-final.jpg) |
 | **7. Ensaya la negociación**<br>Qué te van a responder y cómo contestar, con la ley que te respalda | **8. Modo claro y oscuro, también en celular** |
 | ![Ensaya la negociación](docs/capturas/08-ensaya-la-negociacion.jpg) | ![Celular en modo oscuro](docs/capturas/10-celular-oscuro-resultados.jpg) |
@@ -135,7 +135,7 @@ cd panel
 python -m http.server 5173    # abre http://localhost:5173
 ```
 
-Pruebas: `cd backend && pytest` (19 pruebas; las de agentes usan una IA simulada y no gastan).
+Pruebas: `cd backend && pytest` (20 pruebas; las de agentes usan una IA simulada y no gastan).
 
 ## Estructura
 
@@ -143,6 +143,7 @@ Pruebas: `cd backend && pytest` (19 pruebas; las de agentes usan una IA simulada
 panel/                  Panel de Deska (HTML/CSS/JS estático, sin build)
   panel.json            Manifiesto del panel
   index.html, app.js    Interfaz y flujo
+  terminos.html, privacidad.html, politicas.html   Páginas legales enlazadas en el pie
   app.css, mono.css     Estilos (mono.css: diseño en cuadros, temas, fondos y animaciones)
   theme.js              Modo claro/oscuro sin parpadeo
   icons.js, web-modal.js, sample.js, config.js
@@ -153,10 +154,11 @@ backend/
   app/prompts/          Prompts de cada agente
   app/legal/            mx_laws.json (39 artículos oficiales), loader (buscar_ley), check_sources
   app/market/           tarifas_mx.json (rangos de referencia con fuente)
-  app/services/         pdf_extractor, pdf_annotator (recuadros y recortes), llm (único punto para Claude)
+  app/services/         pdf_extractor, pdf_annotator (recuadros y recortes), review_report (reporte PDF), llm (único punto para Claude)
   app/mock_response.json Respuesta de ejemplo (modo mock)
 docs/                   API.md, LEYES_MX.md, ESTUDIO_MERCADO.md, capturas/
 samples/                Contratos de ejemplo con cláusulas riesgosas (PDF y texto)
+video/                  Respaldo del video de presentación (MP4)
 ```
 
 ## Tecnologías
