@@ -513,7 +513,7 @@ $("clauses").addEventListener("click", onReviewClick);
 $("missing").addEventListener("click", onReviewClick);
 $("missing").addEventListener("change", (e) => { if (e.target.matches("[data-accept]")) updateDraftCount(); });
 
-$("pdf-marked").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf", e.currentTarget));
+$("pdf-marked").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "ContratoBlindado_Reporte_Revision.pdf", e.currentTarget));
 
 $("make-draft").addEventListener("click", async () => {
   const accepted = [...document.querySelectorAll("[data-accept]:checked")].map((i) => i.dataset.accept);
@@ -542,7 +542,7 @@ $("make-draft").addEventListener("click", async () => {
 
 // ---------- 4. Final ----------
 $("dl-docx").addEventListener("click", (e) => download(`/download/${state.analysisId}`, "contrato_corregido.docx", e.currentTarget));
-$("dl-pdf-final").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf", e.currentTarget));
+$("dl-pdf-final").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "ContratoBlindado_Reporte_Revision.pdf", e.currentTarget));
 
 async function download(path, name, btn) {
   const label = btn?.querySelector("span");

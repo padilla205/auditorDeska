@@ -117,7 +117,7 @@ textarea, select { border-radius: var(--r-btn); border-color: oklch(0.64 0 0 / .
 .missing-item { background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--green) 55%, transparent), var(--shadow-sm); border-radius: 16px; }
 
 /* Agentes: lista sobria y barra de progreso negra */
-.agents li { border-radius: 16px; }
+.agents > li { border-radius: 16px; }
 .progress-track { background: var(--fill-strong); border-radius: 999px; }
 .progress-bar { background: var(--ink) !important; }
 
@@ -286,7 +286,7 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
 #view-input > [data-i="3"] .fineprint { margin-top: 10px; }
 
 /* Agentes como cuadros */
-.agents li { background: var(--surface); box-shadow: var(--shadow-sm); border-radius: var(--r); }
+.agents > li { background: var(--surface); box-shadow: var(--shadow-sm); border-radius: var(--r); }
 
 @media (min-width: 960px) {
   .shell { max-width: 1120px; padding: 24px 28px 44px; }
@@ -443,7 +443,7 @@ h1, h2, h3 { font-weight: 500; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .brand-mark { stroke: #fff; }
 }
-.section, .card, .verdict-card, .market, .agents li, #view-input > .hero {
+.section, .card, .verdict-card, .market, .agents > li, #view-input > .hero {
   min-width: 0;
   box-shadow: var(--module-depth);
 }
@@ -459,4 +459,36 @@ h1, h2, h3 { font-weight: 500; }
 }
 @media (max-width: 400px) {
   .pillars { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Elevación en los módulos. Las entradas de la bitácora son texto. */
+.agents > li { align-self: stretch; }
+.agents .agent-log > li {
+  display: list-item;
+  padding: 0;
+  margin-block: 4px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+.topbar.scrolled { box-shadow: 0 6px 18px -8px rgb(0 0 0 / .28); }
+.actionbar { background: transparent; }
+.actionbar-card { box-shadow: 0 4px 16px -8px rgb(0 0 0 / .25); }
+.topbar h1, .hero h2, .section-title, .verdict-title, .message h3 {
+  font-family: var(--sans);
+  font-weight: 450;
+}
+.hero h2 em { font-weight: inherit; }
+html { scroll-padding-block-start: 100px; }
+
+@media (max-width: 700px) {
+  .bg { background-size: 100% auto; }
+  .topbar { position: relative; top: auto; gap: 10px; }
+  .topbar-end { inline-size: 100%; justify-content: space-between; }
+  .topbar .steps { flex-wrap: wrap; }
+  .agents { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .agents > li > div { min-inline-size: 0; }
+  .actionbar { position: static; }
+  html { scroll-padding-block-start: 16px; }
 }
