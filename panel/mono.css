@@ -410,3 +410,53 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
    un filtro persistente crea capas que algunos navegadores pintan encima del encabezado fijo. */
 .view.entering [data-i], .paper.entering .clause, .chat.entering .turn,
 .view.first.entering .hero > *, .topbar .brand, .topbar .steps { animation-fill-mode: backwards !important; }
+
+/* Ilustraciones locales para cada tema y proporción de pantalla. */
+:root {
+  --justice-art: url("backgrounds/light-desktop.webp");
+  --module-depth: 0 2px 5px rgb(0 0 0 / .08), 0 16px 32px -8px rgb(0 0 0 / .24);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --justice-art: url("backgrounds/dark-desktop.webp");
+    --module-depth: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 34px -6px rgb(0 0 0 / .75);
+  }
+}
+:root[data-theme="dark"] {
+  --justice-art: url("backgrounds/dark-desktop.webp");
+  --module-depth: 0 0 0 1px rgb(255 255 255 / .09), 0 16px 34px -6px rgb(0 0 0 / .75);
+}
+.bg { background: var(--justice-art) left top / cover no-repeat; }
+body { font-weight: 350; }
+h1, h2, h3 { font-weight: 500; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:root[data-theme="dark"] .brand-mark { stroke: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .brand-mark { stroke: #fff; }
+}
+.section, .card, .verdict-card, .market, .agents li, #view-input > .hero {
+  min-width: 0;
+  box-shadow: var(--module-depth);
+}
+.section-head, .topbar-end { flex-wrap: wrap; }
+@media (max-width: 700px) {
+  :root { --justice-art: url("backgrounds/light-mobile.webp"); }
+  :root[data-theme="dark"] { --justice-art: url("backgrounds/dark-mobile.webp"); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { --justice-art: url("backgrounds/dark-mobile.webp"); }
+  }
+  .shell { padding-inline: 16px; }
+  .actionbar { margin-inline: 0; }
+}
+@media (max-width: 400px) {
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+}
