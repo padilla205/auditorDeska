@@ -642,6 +642,14 @@ $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("s
 $("view-input").classList.add("first");   // secuencia de carga (solo la primera vez, ver mono.css)
 replay($("view-input"));
 
+// ---------- Encabezado ----------
+$("repo-link").addEventListener("click", () => openUrl("https://github.com/padilla205/auditorDeska"));
+// Sombra del encabezado solo cuando la página ya se desplazó
+const topbar = document.querySelector(".topbar");
+const onScroll = () => topbar.classList.toggle("scrolled", scrollY > 8);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
 // ---------- Modo claro / oscuro ----------
 function currentTheme() { return document.documentElement.dataset.theme || "light"; }
 function labelTheme() {

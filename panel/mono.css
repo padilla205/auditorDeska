@@ -371,3 +371,42 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
     100% { translate: -5vmax 8vmax; scale: .94; }
   }
 }
+
+/* =====================================================================
+   Encabezado de página: cuadro fijo arriba al hacer scroll
+   ===================================================================== */
+.topbar {
+  position: sticky; top: 10px; z-index: 30;
+  margin: 0 0 18px; padding: 10px 12px 10px 14px;
+  border-radius: 16px;
+  background: var(--surface);   /* opaco: el texto que pasa por detrás no se transparenta */
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 200ms ease-out, background-color 200ms ease-out;
+}
+/* Al desplazarse, una franja del color del fondo tapa el hueco de arriba y las esquinas */
+.topbar.scrolled { box-shadow: var(--shadow-md), 0 -18px 0 12px var(--bg); }
+.topbar .brand img { width: 30px; height: 30px; }
+.topbar h1 { font-size: 16px; }
+.topbar .tagline { font-size: 12px; }
+.header-link {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; flex: none;
+  border: 0; border-radius: var(--r-btn); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: scale 150ms ease-out, background-color 150ms ease-out;
+}
+.header-link .i { width: 16px; height: 16px; }
+.header-link:not(:disabled):active { scale: 0.96; }
+.header-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { .header-link:hover, .theme-toggle:hover { background: var(--fill); } }
+@media (prefers-reduced-motion: no-preference) { .topbar .header-link { animation: pop-in 300ms var(--ease-out) 120ms backwards; } }
+/* En pantallas angostas: solo el ícono */
+@media (max-width: 560px) {
+  .header-link { width: 34px; padding: 0; justify-content: center; }
+  .header-link span { display: none; }
+  .topbar { top: 6px; padding: 10px; }
+}
+
+/* Las entradas no dejan "filter: blur(0)" aplicado al terminar (fill backwards):
+   un filtro persistente crea capas que algunos navegadores pintan encima del encabezado fijo. */
+.view.entering [data-i], .paper.entering .clause, .chat.entering .turn,
+.view.first.entering .hero > *, .topbar .brand, .topbar .steps { animation-fill-mode: backwards !important; }
