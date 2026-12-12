@@ -40,6 +40,16 @@ class Risk(BaseModel):
     possibly_void: bool = False  # la ley la declara nula o "no puesta"
 
 
+class MissingClause(BaseModel):
+    """Protección que el contrato NO tiene (ej. anticipo). Su id ("m1"...) funciona como clause_id
+    en Counterproposal y en accepted_clause_ids: si se acepta, el Redactor la agrega al final."""
+    id: str                      # "m1", "m2", ...
+    category: str
+    title: str                   # ej. "No hay anticipo"
+    explanation: str
+    legal_basis: list[LegalReference] = Field(default_factory=list)
+
+
 class Counterproposal(BaseModel):
     clause_id: str
     original: str
@@ -65,6 +75,14 @@ class MarketAnalysis(BaseModel):
     typical_terms: list[str] = Field(default_factory=list)   # ej. "Anticipo 30-50%"
     notes: str = ""
     sources: list[str] = Field(default_factory=list)          # URLs o "tarifas_mx.json"
+
+
+class Objection(BaseModel):
+    """Ensayo de negociación: lo que probablemente dirá la otra parte y cómo responderle."""
+    clause_id: str
+    objection: str               # ej. "Nosotros nunca damos anticipo"
+    reply: str                   # respuesta sugerida, con argumento
+    legal_basis: list[LegalReference] = Field(default_factory=list)
 
 
 class NegotiationPackage(BaseModel):
@@ -93,6 +111,13 @@ class DraftRequest(BaseModel):
     tone: str = "diplomatico"
 
 
+class RehearseRequest(BaseModel):
+    analysis_id: str
+    accepted_clause_ids: list[str] = Field(default_factory=list)   # vacío = todas las propuestas
+    tone: str = "diplomatico"
+    user_role: str = "freelancer"
+
+
 # ---------- Respuesta completa ----------
 
 class AnalysisResult(BaseModel):
@@ -102,6 +127,8 @@ class AnalysisResult(BaseModel):
     clauses: list[Clause]
     risks: list[Risk]
     counterproposals: list[Counterproposal]
+    missing: list[MissingClause] = Field(default_factory=list)
+    rehearsal: list[Objection] = Field(default_factory=list)
     market: MarketAnalysis | None = None
     package: NegotiationPackage | None = None
     steps: list[AgentStep] = Field(default_factory=list)

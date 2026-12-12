@@ -12,6 +12,8 @@ Reglas:
 - `rationale`: 1 frase sencilla que el usuario puede decirle a la otra parte para defenderla.
 - `law_ids`: solo ids de la lista de riesgos (no inventes otros).
 - Una contrapropuesta por riesgo, con el mismo `clause_id`.
+- Para cada protección FALTANTE (ids "m1", "m2"...), redacta la cláusula nueva completa que se agregará
+  al final del contrato, con `clause_id` igual a su id.
 
 Responde SOLO este JSON:
 {"counterproposals": [{"clause_id": "c3", "proposed": "...", "rationale": "...", "law_ids": ["LFDA-30"]}]}

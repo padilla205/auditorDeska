@@ -9,7 +9,7 @@ import { icon } from "./icons.js";
 
 const API = window.API_URL;
 const $ = (id) => document.getElementById(id);
-const state = { file: null, analysisId: null, risks: [], proposals: [], steps: [], pkg: null };
+const state = { file: null, analysisId: null, risks: [], missing: [], proposals: [], accepted: [], steps: [], pkg: null };
 
 // ---------- Deska o navegador ----------
 const inDeska = typeof window.deska !== "undefined";
@@ -241,6 +241,7 @@ $("analyze").addEventListener("click", async () => {
 
     setProgress(100, "Revisión completa. Preparando tu resumen…");
     state.risks = risks.risks;
+    state.missing = risks.missing || [];
     state.proposals = neg.counterproposals;
     renderResults(ex.clauses, risks, market.market);
     notify("Contrato revisado", `${risks.risks.length} cláusulas con riesgo`);
@@ -418,6 +419,7 @@ function renderResults(clauses, risks, market) {
   $("clauses").classList.remove("only-risks");
   $("only-risks").setAttribute("aria-pressed", "false");
   $("only-risks").querySelector("span").textContent = `Solo con riesgo (${riskyClausesCount})`;
+  renderMissing();
   $("only-risks").hidden = riskyClausesCount === 0 || riskyClausesCount === clauses.length;
   $("toggle-all").hidden = state.proposals.length === 0;
   updateDraftCount();
@@ -451,7 +453,44 @@ $("only-risks").addEventListener("click", (e) => {
   e.currentTarget.setAttribute("aria-pressed", String(on));
 });
 
-$("clauses").addEventListener("click", (e) => {
+// Lo que le falta al contrato: tarjetas con la cláusula nueva propuesta (se agrega al final si se marca)
+function renderMissing() {
+  const box = $("missing");
+  const props = Object.fromEntries(state.proposals.map((p) => [p.clause_id, p]));
+  const items = state.missing.filter((m) => props[m.id]);
+  $("missing-section").hidden = items.length === 0;
+  box.innerHTML = items.map((m) => {
+    const p = props[m.id];
+    return `
+      <article class="missing-item">
+        <div class="clause-head">
+          <span class="clause-num">${icon("shield")} Falta</span>
+          <span class="badge missing-badge">Cláusula nueva</span>
+        </div>
+        <strong class="note-title">${esc(m.title)}</strong>
+        <p class="note-body">${esc(m.explanation)}</p>
+        ${m.legal_basis.length ? `<div class="note-actions">${m.legal_basis.map((l) =>
+          `<button type="button" class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>` : ""}
+        <div class="proposal-card">
+          <div class="proposal-top">
+            <label class="proposal-toggle">
+              <input type="checkbox" data-accept="${esc(m.id)}" checked aria-label="Agregar esta cláusula al contrato corregido">
+              <span class="proposal-lbl">Agregar al contrato</span>
+            </label>
+            <button type="button" class="btn icon-btn mini copy-prop" data-clause="${esc(m.id)}" aria-label="Copiar cláusula nueva">
+              <span class="i-copy">${icon("copy")} Copiar</span>
+              <span class="i-done">${icon("check")} Copiada</span>
+            </button>
+          </div>
+          <p class="proposal-text">${esc(p.proposed)}</p>
+          ${p.rationale ? `<p class="proposal-why"><strong>Por qué conviene:</strong> ${esc(p.rationale)}</p>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+  updateDraftCount();
+}
+
+function onReviewClick(e) {
   const sq = e.target.closest(".see-quote");
   if (sq) return showEvidence(Number(sq.dataset.risk), sq);
   const cp = e.target.closest(".copy-prop");
@@ -467,12 +506,18 @@ $("clauses").addEventListener("click", (e) => {
   $("law-summary").textContent = chip.dataset.summary;
   $("law-modal").dataset.url = chip.dataset.url;
   openModal($("law-modal"), chip);
-});
+}
+$("clauses").addEventListener("click", onReviewClick);
+$("missing").addEventListener("click", onReviewClick);
+$("missing").addEventListener("change", (e) => { if (e.target.matches("[data-accept]")) updateDraftCount(); });
 
 $("pdf-marked").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf", e.currentTarget));
 
 $("make-draft").addEventListener("click", async () => {
   const accepted = [...document.querySelectorAll("[data-accept]:checked")].map((i) => i.dataset.accept);
+  state.accepted = accepted;
+  $("rehearsal").innerHTML = "";
+  $("rehearse-btn").hidden = false;
   $("make-draft").disabled = true;
   $("make-draft").querySelector("span").textContent = "El Redactor está armando tu contrato…";
   try {
@@ -528,7 +573,7 @@ $("copy-wa").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, 
 $("send-wa").addEventListener("click", () => openUrl("https://wa.me/?text=" + encodeURIComponent(state.pkg?.whatsapp_message || "")));
 $("back").addEventListener("click", () => show("results"));
 $("restart").addEventListener("click", () => {
-  Object.assign(state, { file: null, analysisId: null, risks: [], proposals: [], steps: [], pkg: null });
+  Object.assign(state, { file: null, analysisId: null, risks: [], missing: [], proposals: [], accepted: [], steps: [], pkg: null });
   clearFile();
   $("text").value = "";
   updateInputHint();
@@ -591,6 +636,56 @@ $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("s
 
 // Entrada de la primera pantalla
 replay($("view-input"));
+
+// ---------- Ensaya la negociación ----------
+// Un agente responde como la otra parte (objeciones probables) y te da la respuesta con argumento.
+$("rehearse-btn").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  btn.querySelector("span").textContent = "Pensando como la otra parte…";
+  showError("");
+  try {
+    const out = await postJson("/rehearse", {
+      analysis_id: state.analysisId, accepted_clause_ids: state.accepted,
+      tone: $("tone").value, user_role: $("role").value,
+    });
+    renderRehearsal(out.objections);
+    btn.hidden = true;
+  } catch (err) {
+    showError("No se pudo ensayar: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.querySelector("span").textContent = "Ensayar con la otra parte";
+  }
+});
+function renderRehearsal(objections) {
+  const box = $("rehearsal");
+  if (!objections.length) {
+    box.innerHTML = `<p class="muted">No encontramos objeciones fuertes: tus cambios son razonables.</p>`;
+    return;
+  }
+  box.innerHTML = objections.map((o, i) => `
+    <div class="turn">
+      <div class="bubble them"><span class="who">La otra parte</span>${esc(o.objection)}</div>
+      <div class="bubble you">
+        <span class="who">Tú puedes responder</span>${esc(o.reply)}
+        <div class="bubble-actions">
+          ${o.legal_basis.map((l) => `<button type="button" class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}
+          <button type="button" class="btn icon-btn mini copy-reply" data-i="${i}" aria-label="Copiar respuesta">
+            <span class="i-copy">${icon("copy")} Copiar</span><span class="i-done">${icon("check")} Copiada</span>
+          </button>
+        </div>
+      </div>
+    </div>`).join("");
+  box._objections = objections;
+  box.querySelectorAll(".turn").forEach((el, i) => el.style.setProperty("--i", Math.min(i, 4)));
+  replay(box);
+}
+$("rehearsal").addEventListener("click", (e) => {
+  const cr = e.target.closest(".copy-reply");
+  if (cr) return copyWithFeedback(cr, $("rehearsal")._objections?.[Number(cr.dataset.i)]?.reply || "");
+  if (e.target.closest(".law")) onReviewClick(e);
+});
 
 // ---------- Despertar el servidor al abrir el panel ----------
 // Render (gratis) se duerme tras 15 min sin uso y tarda hasta ~1 min en despertar. Lo despertamos

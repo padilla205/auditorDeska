@@ -11,7 +11,7 @@ import re
 
 from app.agents._common import clauses_block, prompt, require_ai, run_agent, step
 from app.legal.loader import CATEGORIES, LEGAL_TOOL, run_legal_tool, to_reference
-from app.models.schemas import AgentStep, Clause, Risk, RiskLevel
+from app.models.schemas import AgentStep, Clause, MissingClause, Risk, RiskLevel
 
 CATEGORY_NAMES = {
     "alcance_cambios": "cambios y alcance", "arrendamiento": "arrendamiento", "confidencialidad": "confidencialidad",
@@ -43,8 +43,8 @@ def exact_quote(quote: str, text: str, limit: int = 220) -> str:
 
 def detect_risks(
     clauses: list[Clause], user_role: str
-) -> tuple[list[Risk], str, int, list[AgentStep]]:
-    """Devuelve (riesgos, resumen, puntaje 0-100, pasos)."""
+) -> tuple[list[Risk], str, int, list[AgentStep], list[MissingClause]]:
+    """Devuelve (riesgos, resumen, puntaje 0-100, pasos, protecciones que faltan)."""
     require_ai()
     by_id = {c.id: c for c in clauses}
     steps: list[AgentStep] = []
@@ -75,10 +75,21 @@ def detect_risks(
                 legal_basis=refs,
                 possibly_void=bool(r.get("possibly_void")) and bool(refs),
             ))
+        missing = []
+        for item in (data.get("missing") or [])[:4]:
+            title = str(item.get("title", "")).strip()
+            if not title:
+                continue
+            missing.append(MissingClause(
+                id=f"m{len(missing) + 1}",
+                category=item.get("category") if item.get("category") in CATEGORIES else "general",
+                title=title[:90], explanation=str(item.get("explanation", "")),
+                legal_basis=[ref for ref in (to_reference(i) for i in item.get("law_ids", []) or []) if ref],
+            ))
         score = max(0, min(100, int(data.get("score", 50))))
-        return risks, str(data.get("summary", "")).strip(), score
+        return risks, str(data.get("summary", "")).strip(), score, missing
 
-    risks, summary, score = run_agent(
+    risks, summary, score, missing = run_agent(
         system=prompt("risk_detector", user_role=user_role, categories=", ".join(CATEGORIES)),
         user=f"Contrato a revisar (cada cláusula con su id):\n\n{clauses_block(clauses)}",
         tools=[LEGAL_TOOL], handlers={"buscar_ley": run_legal_tool}, on_tool=on_tool,
@@ -86,6 +97,8 @@ def detect_risks(
     )
     altos = sum(r.level == RiskLevel.alto for r in risks)
     steps.append(step("detector", f"Encontró {len(risks)} cláusulas con riesgo ({altos} de riesgo alto)"))
+    if missing:
+        steps.append(step("detector", f"Detectó {len(missing)} protecciones que le faltan al contrato"))
     if not summary:
         summary = f"Encontramos {len(risks)} cláusulas que conviene revisar antes de firmar."
-    return risks, summary, score, steps
+    return risks, summary, score, steps, missing

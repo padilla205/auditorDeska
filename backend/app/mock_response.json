@@ -3,85 +3,287 @@
   "summary": "No firmes todavía: 4 cláusulas son de riesgo alto. Cedes tu código antes de cobrar, el pago depende solo de que el cliente quiera aprobar, la multa por retraso no tiene límite y pueden cancelar sin pagarte lo trabajado. Además, el precio está muy por debajo del mercado.",
   "score": 22,
   "clauses": [
-    {"id": "c1", "number": "PRIMERA", "text": "OBJETO. EL PRESTADOR desarrollará una aplicación móvil para EL CLIENTE según los requerimientos que EL CLIENTE indique en cualquier momento."},
-    {"id": "c2", "number": "SEGUNDA", "text": "PRECIO. EL CLIENTE pagará $35,000 MXN, que se liquidarán en una sola exhibición únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción."},
-    {"id": "c3", "number": "TERCERA", "text": "PROPIEDAD INTELECTUAL. Todo el código, diseños, ideas y materiales, incluidos los preexistentes del PRESTADOR, serán propiedad exclusiva de EL CLIENTE desde el primer día, aun si el pago no se ha realizado."},
-    {"id": "c4", "number": "CUARTA", "text": "CAMBIOS. EL PRESTADOR deberá realizar todos los cambios que EL CLIENTE solicite sin costo adicional."},
-    {"id": "c5", "number": "QUINTA", "text": "PENALIZACIONES. Por cada día de retraso EL PRESTADOR pagará el 10% del precio total, sin límite."},
-    {"id": "c6", "number": "SEXTA", "text": "TERMINACIÓN. EL CLIENTE podrá terminar el contrato en cualquier momento sin pago alguno por el trabajo realizado."},
-    {"id": "c7", "number": "SÉPTIMA", "text": "CONFIDENCIALIDAD. EL PRESTADOR no podrá mencionar el proyecto en su portafolio de forma indefinida."}
+    {
+      "id": "c1",
+      "number": "PRIMERA",
+      "text": "OBJETO. EL PRESTADOR desarrollará una aplicación móvil para EL CLIENTE según los requerimientos que EL CLIENTE indique en cualquier momento."
+    },
+    {
+      "id": "c2",
+      "number": "SEGUNDA",
+      "text": "PRECIO. EL CLIENTE pagará $35,000 MXN, que se liquidarán en una sola exhibición únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción."
+    },
+    {
+      "id": "c3",
+      "number": "TERCERA",
+      "text": "PROPIEDAD INTELECTUAL. Todo el código, diseños, ideas y materiales, incluidos los preexistentes del PRESTADOR, serán propiedad exclusiva de EL CLIENTE desde el primer día, aun si el pago no se ha realizado."
+    },
+    {
+      "id": "c4",
+      "number": "CUARTA",
+      "text": "CAMBIOS. EL PRESTADOR deberá realizar todos los cambios que EL CLIENTE solicite sin costo adicional."
+    },
+    {
+      "id": "c5",
+      "number": "QUINTA",
+      "text": "PENALIZACIONES. Por cada día de retraso EL PRESTADOR pagará el 10% del precio total, sin límite."
+    },
+    {
+      "id": "c6",
+      "number": "SEXTA",
+      "text": "TERMINACIÓN. EL CLIENTE podrá terminar el contrato en cualquier momento sin pago alguno por el trabajo realizado."
+    },
+    {
+      "id": "c7",
+      "number": "SÉPTIMA",
+      "text": "CONFIDENCIALIDAD. EL PRESTADOR no podrá mencionar el proyecto en su portafolio de forma indefinida."
+    }
   ],
   "risks": [
     {
-      "clause_id": "c2", "level": "alto", "category": "pagos",
+      "clause_id": "c2",
+      "level": "alto",
+      "category": "pagos",
       "title": "El pago depende solo de que el cliente quiera aprobar",
       "explanation": "\"A su entera satisfacción\" es subjetivo: el cliente podría no aprobar nunca y no pagarte. La ley prohíbe que el cumplimiento quede al arbitrio de una sola parte.",
       "quote": "únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción",
       "legal_basis": [
-        {"law_id": "CCF-1797", "law": "Código Civil Federal", "article": "1797", "summary": "Ninguna parte puede decidir sola si el contrato vale o si se cumple.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"},
-        {"law_id": "CCF-2613", "law": "Código Civil Federal", "article": "2613", "summary": "El profesional cobra sus honorarios sin importar el éxito del negocio, salvo pacto en contrario.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}
+        {
+          "law_id": "CCF-1797",
+          "law": "Código Civil Federal",
+          "article": "1797",
+          "summary": "Ninguna parte puede decidir sola si el contrato vale o si se cumple.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        },
+        {
+          "law_id": "CCF-2613",
+          "law": "Código Civil Federal",
+          "article": "2613",
+          "summary": "El profesional cobra sus honorarios sin importar el éxito del negocio, salvo pacto en contrario.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
       ],
       "possibly_void": false
     },
     {
-      "clause_id": "c3", "level": "alto", "category": "propiedad_intelectual",
+      "clause_id": "c3",
+      "level": "alto",
+      "category": "propiedad_intelectual",
       "title": "Cedes tu código (incluso el que ya tenías) antes de cobrar",
       "explanation": "Es normal que el cliente se quede con el código que encargó, pero la cesión debe ser pagada. Aquí cedes todo desde el día uno aunque no te paguen, incluyendo tus herramientas previas.",
       "quote": "incluidos los preexistentes del PRESTADOR, serán propiedad exclusiva de EL CLIENTE desde el primer día, aun si el pago no se ha realizado",
       "legal_basis": [
-        {"law_id": "LFDA-30", "law": "Ley Federal del Derecho de Autor", "article": "30", "summary": "Toda cesión de derechos patrimoniales debe ser onerosa (pagada) y temporal, y constar por escrito, o es nula de pleno derecho.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"},
-        {"law_id": "LFDA-83", "law": "Ley Federal del Derecho de Autor", "article": "83", "summary": "Obra por encargo: quien encarga y paga obtiene los derechos patrimoniales, salvo pacto en contrario.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"}
+        {
+          "law_id": "LFDA-30",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "30",
+          "summary": "Toda cesión de derechos patrimoniales debe ser onerosa (pagada) y temporal, y constar por escrito, o es nula de pleno derecho.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        },
+        {
+          "law_id": "LFDA-83",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "83",
+          "summary": "Obra por encargo: quien encarga y paga obtiene los derechos patrimoniales, salvo pacto en contrario.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        }
       ],
       "possibly_void": false
     },
     {
-      "clause_id": "c4", "level": "medio", "category": "alcance_cambios",
+      "clause_id": "c4",
+      "level": "medio",
+      "category": "alcance_cambios",
       "title": "Cambios ilimitados sin costo",
       "explanation": "Sin límite de cambios el proyecto nunca termina. La ley permite cobrar cambios al diseño si se autorizan por escrito y con precio.",
       "quote": "deberá realizar todos los cambios que EL CLIENTE solicite sin costo adicional",
       "legal_basis": [
-        {"law_id": "CCF-2627", "law": "Código Civil Federal", "article": "2627", "summary": "Los cambios o aumentos al diseño solo se cobran si el dueño los autoriza por escrito y con precio.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}
+        {
+          "law_id": "CCF-2627",
+          "law": "Código Civil Federal",
+          "article": "2627",
+          "summary": "Los cambios o aumentos al diseño solo se cobran si el dueño los autoriza por escrito y con precio.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
       ],
       "possibly_void": false
     },
     {
-      "clause_id": "c5", "level": "alto", "category": "penalizaciones",
+      "clause_id": "c5",
+      "level": "alto",
+      "category": "penalizaciones",
       "title": "Multa por retraso sin límite",
       "explanation": "Con 10 días de retraso deberías el 100% del precio, y después más. La ley dice que la pena no puede ser mayor que la obligación principal.",
       "quote": "pagará el 10% del precio total, sin límite",
       "legal_basis": [
-        {"law_id": "CCF-1843", "law": "Código Civil Federal", "article": "1843", "summary": "La pena nunca puede ser mayor que el valor de la obligación principal.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}
+        {
+          "law_id": "CCF-1843",
+          "law": "Código Civil Federal",
+          "article": "1843",
+          "summary": "La pena nunca puede ser mayor que el valor de la obligación principal.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
       ],
       "possibly_void": true
     },
     {
-      "clause_id": "c6", "level": "alto", "category": "terminacion",
+      "clause_id": "c6",
+      "level": "alto",
+      "category": "terminacion",
       "title": "Pueden cancelar sin pagarte lo trabajado",
       "explanation": "Si el cliente cancela una obra a precio fijo, la ley le obliga a pagarte gastos, trabajo hecho y la utilidad esperada.",
       "quote": "podrá terminar el contrato en cualquier momento sin pago alguno por el trabajo realizado",
       "legal_basis": [
-        {"law_id": "CCF-2635", "law": "Código Civil Federal", "article": "2635", "summary": "El dueño de una obra a precio fijo puede cancelarla, pero debe indemnizar gastos, trabajo y utilidad.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}
+        {
+          "law_id": "CCF-2635",
+          "law": "Código Civil Federal",
+          "article": "2635",
+          "summary": "El dueño de una obra a precio fijo puede cancelarla, pero debe indemnizar gastos, trabajo y utilidad.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
       ],
       "possibly_void": false
     },
     {
-      "clause_id": "c7", "level": "bajo", "category": "confidencialidad",
+      "clause_id": "c7",
+      "level": "bajo",
+      "category": "confidencialidad",
       "title": "No puedes mostrarlo en tu portafolio nunca",
       "explanation": "La confidencialidad indefinida te impide usar el proyecto para conseguir clientes. La ley te da derecho a ser mencionado como autor.",
       "quote": "no podrá mencionar el proyecto en su portafolio de forma indefinida",
       "legal_basis": [
-        {"law_id": "LFDA-83", "law": "Ley Federal del Derecho de Autor", "article": "83", "summary": "Quien participa en una obra por encargo tiene derecho a que se le mencione como autor.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"}
+        {
+          "law_id": "LFDA-83",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "83",
+          "summary": "Quien participa en una obra por encargo tiene derecho a que se le mencione como autor.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        }
       ],
       "possibly_void": false
     }
   ],
   "counterproposals": [
-    {"clause_id": "c2", "original": "EL CLIENTE pagará $35,000 MXN, que se liquidarán en una sola exhibición únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción.", "proposed": "EL CLIENTE pagará $35,000 MXN más IVA así: 40% al firmar, 30% al entregar el prototipo y 30% a la entrega final. Cada entrega se considerará aceptada si EL CLIENTE no presenta observaciones concretas por escrito en 5 días hábiles.", "rationale": "Divide el riesgo entre ambos y define una aceptación objetiva, como pide el art. 1797.", "legal_basis": [{"law_id": "CCF-1797", "law": "Código Civil Federal", "article": "1797", "summary": "Ninguna parte puede decidir sola si el contrato se cumple.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}]},
-    {"clause_id": "c3", "original": "Todo el código, diseños, ideas y materiales, incluidos los preexistentes del PRESTADOR, serán propiedad exclusiva de EL CLIENTE desde el primer día, aun si el pago no se ha realizado.", "proposed": "Los derechos patrimoniales sobre el código desarrollado para este proyecto se transmitirán a EL CLIENTE al recibir el pago total. EL PRESTADOR conserva sus herramientas y código preexistente, y otorga a EL CLIENTE una licencia de uso no exclusiva sobre ellos.", "rationale": "Es la práctica estándar: la propiedad se transfiere contra pago (LFDA art. 30).", "legal_basis": [{"law_id": "LFDA-30", "law": "Ley Federal del Derecho de Autor", "article": "30", "summary": "Toda cesión debe ser onerosa y temporal.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"}]},
-    {"clause_id": "c4", "original": "EL PRESTADOR deberá realizar todos los cambios que EL CLIENTE solicite sin costo adicional.", "proposed": "El precio incluye 2 rondas de ajustes sobre lo acordado. Cambios adicionales o nuevas funciones se cotizarán y autorizarán por escrito antes de realizarse.", "rationale": "Pone un límite claro y deja por escrito el costo de lo extra.", "legal_basis": [{"law_id": "CCF-2627", "law": "Código Civil Federal", "article": "2627", "summary": "Cambios al diseño se cobran si se autorizan por escrito y con precio.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}]},
-    {"clause_id": "c5", "original": "Por cada día de retraso EL PRESTADOR pagará el 10% del precio total, sin límite.", "proposed": "Por retrasos imputables a EL PRESTADOR se aplicará una pena del 1% diario, con un máximo del 10% del precio total. No habrá pena por retrasos causados por EL CLIENTE.", "rationale": "Mantiene el incentivo sin exceder la obligación principal (art. 1843).", "legal_basis": [{"law_id": "CCF-1843", "law": "Código Civil Federal", "article": "1843", "summary": "La pena no puede exceder la obligación principal.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}]},
-    {"clause_id": "c6", "original": "EL CLIENTE podrá terminar el contrato en cualquier momento sin pago alguno por el trabajo realizado.", "proposed": "Cualquiera de las partes podrá terminar el contrato con 10 días de aviso por escrito. EL CLIENTE pagará el trabajo realizado hasta esa fecha y los gastos comprobables.", "rationale": "Es lo que la ley ya exige al cancelar una obra (art. 2635).", "legal_basis": [{"law_id": "CCF-2635", "law": "Código Civil Federal", "article": "2635", "summary": "Quien cancela una obra a precio fijo indemniza trabajo y gastos.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"}]},
-    {"clause_id": "c7", "original": "EL PRESTADOR no podrá mencionar el proyecto en su portafolio de forma indefinida.", "proposed": "EL PRESTADOR podrá mencionar el proyecto y mostrar capturas en su portafolio a partir del lanzamiento público, sin revelar información confidencial.", "rationale": "Protege la información del cliente y respeta tu derecho a ser reconocido como autor.", "legal_basis": [{"law_id": "LFDA-83", "law": "Ley Federal del Derecho de Autor", "article": "83", "summary": "Derecho a ser mencionado como autor.", "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"}]}
+    {
+      "clause_id": "c2",
+      "original": "EL CLIENTE pagará $35,000 MXN, que se liquidarán en una sola exhibición únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción.",
+      "proposed": "EL CLIENTE pagará $35,000 MXN más IVA así: 40% al firmar, 30% al entregar el prototipo y 30% a la entrega final. Cada entrega se considerará aceptada si EL CLIENTE no presenta observaciones concretas por escrito en 5 días hábiles.",
+      "rationale": "Divide el riesgo entre ambos y define una aceptación objetiva, como pide el art. 1797.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-1797",
+          "law": "Código Civil Federal",
+          "article": "1797",
+          "summary": "Ninguna parte puede decidir sola si el contrato se cumple.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c3",
+      "original": "Todo el código, diseños, ideas y materiales, incluidos los preexistentes del PRESTADOR, serán propiedad exclusiva de EL CLIENTE desde el primer día, aun si el pago no se ha realizado.",
+      "proposed": "Los derechos patrimoniales sobre el código desarrollado para este proyecto se transmitirán a EL CLIENTE al recibir el pago total. EL PRESTADOR conserva sus herramientas y código preexistente, y otorga a EL CLIENTE una licencia de uso no exclusiva sobre ellos.",
+      "rationale": "Es la práctica estándar: la propiedad se transfiere contra pago (LFDA art. 30).",
+      "legal_basis": [
+        {
+          "law_id": "LFDA-30",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "30",
+          "summary": "Toda cesión debe ser onerosa y temporal.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c4",
+      "original": "EL PRESTADOR deberá realizar todos los cambios que EL CLIENTE solicite sin costo adicional.",
+      "proposed": "El precio incluye 2 rondas de ajustes sobre lo acordado. Cambios adicionales o nuevas funciones se cotizarán y autorizarán por escrito antes de realizarse.",
+      "rationale": "Pone un límite claro y deja por escrito el costo de lo extra.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-2627",
+          "law": "Código Civil Federal",
+          "article": "2627",
+          "summary": "Cambios al diseño se cobran si se autorizan por escrito y con precio.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c5",
+      "original": "Por cada día de retraso EL PRESTADOR pagará el 10% del precio total, sin límite.",
+      "proposed": "Por retrasos imputables a EL PRESTADOR se aplicará una pena del 1% diario, con un máximo del 10% del precio total. No habrá pena por retrasos causados por EL CLIENTE.",
+      "rationale": "Mantiene el incentivo sin exceder la obligación principal (art. 1843).",
+      "legal_basis": [
+        {
+          "law_id": "CCF-1843",
+          "law": "Código Civil Federal",
+          "article": "1843",
+          "summary": "La pena no puede exceder la obligación principal.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c6",
+      "original": "EL CLIENTE podrá terminar el contrato en cualquier momento sin pago alguno por el trabajo realizado.",
+      "proposed": "Cualquiera de las partes podrá terminar el contrato con 10 días de aviso por escrito. EL CLIENTE pagará el trabajo realizado hasta esa fecha y los gastos comprobables.",
+      "rationale": "Es lo que la ley ya exige al cancelar una obra (art. 2635).",
+      "legal_basis": [
+        {
+          "law_id": "CCF-2635",
+          "law": "Código Civil Federal",
+          "article": "2635",
+          "summary": "Quien cancela una obra a precio fijo indemniza trabajo y gastos.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c7",
+      "original": "EL PRESTADOR no podrá mencionar el proyecto en su portafolio de forma indefinida.",
+      "proposed": "EL PRESTADOR podrá mencionar el proyecto y mostrar capturas en su portafolio a partir del lanzamiento público, sin revelar información confidencial.",
+      "rationale": "Protege la información del cliente y respeta tu derecho a ser reconocido como autor.",
+      "legal_basis": [
+        {
+          "law_id": "LFDA-83",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "83",
+          "summary": "Derecho a ser mencionado como autor.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "m1",
+      "original": "",
+      "proposed": "EL CLIENTE entregará un anticipo del 40% del precio a la firma de este contrato. EL PRESTADOR iniciará los trabajos al recibirlo.",
+      "rationale": "Es la práctica normal y reparte el riesgo entre ambos.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-2606",
+          "law": "Código Civil Federal",
+          "article": "2606",
+          "summary": "Las partes fijan de común acuerdo los honorarios por servicios profesionales.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "m2",
+      "original": "",
+      "proposed": "El alcance del proyecto se describe en el Anexo A (pantallas, funciones y plataformas). Cualquier función adicional se cotizará por escrito antes de realizarse.",
+      "rationale": "Deja claro qué se paga y evita discusiones al final.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-2627",
+          "law": "Código Civil Federal",
+          "article": "2627",
+          "summary": "Los cambios o aumentos al diseño solo se cobran si el dueño los autoriza por escrito y con precio. Por eso \"todos los cambios sin costo\" debe limitarse por escrito.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    }
   ],
   "market": {
     "service_type": "Desarrollo de app móvil sencilla",
@@ -90,17 +292,129 @@
     "market_min": 160000,
     "market_max": 300000,
     "verdict": "bajo",
-    "typical_terms": ["Anticipo de 30% a 50% al firmar", "Pagos por entregables", "2 a 3 rondas de cambios incluidas", "Propiedad del código al pago total"],
+    "typical_terms": [
+      "Anticipo de 30% a 50% al firmar",
+      "Pagos por entregables",
+      "2 a 3 rondas de cambios incluidas",
+      "Propiedad del código al pago total"
+    ],
     "notes": "El precio ofrecido está muy por debajo del rango de referencia para una app sencilla. Los rangos son orientativos (cotizaciones de plataformas, no cifras oficiales).",
-    "sources": ["https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"]
+    "sources": [
+      "https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"
+    ]
   },
   "package": null,
   "steps": [
-    {"agent": "detector", "action": "Dividió el contrato en 7 cláusulas"},
-    {"agent": "detector", "action": "Consultó leyes de pagos: CCF-1797, CCF-2613"},
-    {"agent": "detector", "action": "Consultó leyes de propiedad intelectual: LFDA-30, LFDA-83"},
-    {"agent": "detector", "action": "Consultó leyes de penalizaciones: CCF-1843"},
-    {"agent": "mercado", "action": "Comparó $35,000 MXN con el rango de app sencilla ($160,000-$300,000)"},
-    {"agent": "negociador", "action": "Redactó 6 contrapropuestas en tono diplomático"}
+    {
+      "agent": "detector",
+      "action": "Dividió el contrato en 7 cláusulas"
+    },
+    {
+      "agent": "detector",
+      "action": "Consultó leyes de pagos: CCF-1797, CCF-2613"
+    },
+    {
+      "agent": "detector",
+      "action": "Consultó leyes de propiedad intelectual: LFDA-30, LFDA-83"
+    },
+    {
+      "agent": "detector",
+      "action": "Consultó leyes de penalizaciones: CCF-1843"
+    },
+    {
+      "agent": "mercado",
+      "action": "Comparó $35,000 MXN con el rango de app sencilla ($160,000-$300,000)"
+    },
+    {
+      "agent": "negociador",
+      "action": "Redactó 6 contrapropuestas en tono diplomático"
+    },
+    {
+      "agent": "simulador",
+      "action": "Simuló la respuesta del cliente: 3 objeciones probables"
+    }
+  ],
+  "missing": [
+    {
+      "id": "m1",
+      "category": "pagos",
+      "title": "No hay anticipo",
+      "explanation": "Trabajas todo el proyecto sin recibir nada. Lo usual en México es cobrar de 30% a 50% al firmar.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-2606",
+          "law": "Código Civil Federal",
+          "article": "2606",
+          "summary": "Las partes fijan de común acuerdo los honorarios por servicios profesionales.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "category": "alcance_cambios",
+      "title": "No dice qué incluye el proyecto",
+      "explanation": "Sin una lista de pantallas y funciones, el cliente puede pedir cada vez más por el mismo precio.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-2627",
+          "law": "Código Civil Federal",
+          "article": "2627",
+          "summary": "Los cambios o aumentos al diseño solo se cobran si el dueño los autoriza por escrito y con precio. Por eso \"todos los cambios sin costo\" debe limitarse por escrito.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    }
+  ],
+  "rehearsal": [
+    {
+      "clause_id": "c2",
+      "objection": "Nosotros nunca damos anticipo, pagamos todo al final cuando vemos que funciona.",
+      "reply": "Entiendo. Propongo pagos por entregables: así ustedes pagan solo lo que ya vieron funcionando y yo no financio todo el proyecto. Además, la ley no permite que el pago dependa solo de que una parte quede satisfecha.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-1797",
+          "law": "Código Civil Federal",
+          "article": "1797",
+          "summary": "Ninguna parte puede decidir sola si el contrato vale o si se cumple. Aplica a \"te pago cuando yo apruebe\" o \"a mi entera satisfacción\".",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c3",
+      "objection": "Si no nos quedamos con el código desde el inicio, ¿cómo sabemos que no lo vas a revender?",
+      "reply": "El código del proyecto será suyo en cuanto quede pagado, y puedo firmar confidencialidad desde hoy. Lo que conservo son mis herramientas previas, que les doy con licencia de uso.",
+      "legal_basis": [
+        {
+          "law_id": "LFDA-30",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "30",
+          "summary": "Toda cesión de derechos patrimoniales debe ser onerosa (pagada) y temporal, y constar por escrito, o es nula de pleno derecho.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        },
+        {
+          "law_id": "LFDA-83",
+          "law": "Ley Federal del Derecho de Autor",
+          "article": "83",
+          "summary": "Obra por encargo: salvo pacto en contrario, quien encarga y paga la obra obtiene los derechos patrimoniales. El autor conserva el derecho a ser mencionado. Por eso ceder el código encargado no es abusivo en sí; lo abusivo es cederlo antes de cobrar o ceder también el material preexistente.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf"
+        }
+      ]
+    },
+    {
+      "clause_id": "c5",
+      "objection": "La multa es para asegurarnos de que entregues a tiempo.",
+      "reply": "De acuerdo con tener una pena por retraso, pero con tope: la ley dice que no puede ser mayor que el valor del contrato. Propongo 1% diario con máximo 10%.",
+      "legal_basis": [
+        {
+          "law_id": "CCF-1843",
+          "law": "Código Civil Federal",
+          "article": "1843",
+          "summary": "La pena nunca puede ser mayor que el valor de la obligación principal. Una multa \"sin límite\" o mayor al precio total es contraria a la ley.",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf"
+        }
+      ]
+    }
   ]
 }

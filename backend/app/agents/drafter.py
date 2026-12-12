@@ -10,8 +10,13 @@ TONES = {"diplomatico": "diplomático", "firme": "firme"}
 
 
 def corrected_contract(clauses: list[Clause], accepted: list[Counterproposal]) -> str:
+    """Sustituye las cláusulas aceptadas y agrega al final las nuevas (ids "m1"...)."""
+    ids = {c.id for c in clauses}
     new = {p.clause_id: p.proposed for p in accepted}
-    return "\n\n".join(f"{c.number + '. ' if c.number else ''}{new.get(c.id, c.text)}" for c in clauses)
+    parts = [f"{c.number + '. ' if c.number else ''}{new.get(c.id, c.text)}" for c in clauses]
+    extra = [p for p in accepted if p.clause_id not in ids]
+    parts += [f"CLÁUSULA ADICIONAL{' ' + str(i) if len(extra) > 1 else ''}. {p.proposed}" for i, p in enumerate(extra, 1)]
+    return "\n\n".join(parts)
 
 
 def draft(
@@ -20,7 +25,7 @@ def draft(
     require_ai()
     by_id = {c.id: c for c in clauses}
     changes = "\n".join(
-        f"- {(by_id[p.clause_id].number or p.clause_id) if p.clause_id in by_id else p.clause_id}: {p.proposed} (motivo: {p.rationale})"
+        f"- {(by_id[p.clause_id].number or p.clause_id) if p.clause_id in by_id else 'Cláusula nueva'}: {p.proposed} (motivo: {p.rationale})"
         for p in accepted
     ) or "- Ningún cambio: solo confirmar que está de acuerdo con el contrato."
 

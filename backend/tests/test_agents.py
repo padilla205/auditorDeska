@@ -10,6 +10,7 @@ import app.agents._common as common
 from app.agents.drafter import draft
 from app.agents.market_analyst import analyze_market
 from app.agents.negotiator import negotiate
+from app.agents.rehearsal import rehearse
 from app.agents.risk_detector import detect_risks, exact_quote
 from app.main import app
 from app.services.pdf_extractor import split_clauses
@@ -53,13 +54,19 @@ DETECTOR_JSON = json.dumps({
         {"clause_id": "c7", "level": "rarisimo", "category": "inventada", "title": "Portafolio", "explanation": "",
          "quote": "texto que no está", "law_ids": ["INVENTADA-1"], "possibly_void": True},
     ],
+    "missing": [
+        {"category": "pagos", "title": "No hay anticipo", "explanation": "Trabajas sin cobrar.", "law_ids": ["CCF-2606", "FALSA-1"]},
+        {"category": "pagos", "title": "", "explanation": "sin título: se descarta"},
+    ],
 })
 
 
 def test_detector_uses_tools_and_never_invents(fake_ai):
     script, seen = fake_ai
     script += [tools(("buscar_ley", {"categoria": "pagos"}), ("buscar_ley", {"categoria": "penalizaciones"})), text(DETECTOR_JSON)]
-    risks, summary, score, steps = detect_risks(CLAUSES, "freelancer")
+    risks, summary, score, steps, missing = detect_risks(CLAUSES, "freelancer")
+    assert [m.id for m in missing] == ["m1"] and [b.law_id for b in missing[0].legal_basis] == ["CCF-2606"]
+    assert any("protecciones que le faltan" in s.action for s in steps)
     assert [r.clause_id for r in risks] == ["c2", "c5", "c7"]          # c99 no existe: descartado
     texts = {c.id: c.text for c in CLAUSES}
     assert all(r.quote in texts[r.clause_id] for r in risks)          # citas exactas siempre
@@ -114,12 +121,28 @@ def test_negotiator_and_drafter(fake_ai):
         {"clause_id": "c5", "proposed": "Pena de 1% diario con tope de 10%.", "rationale": "Art. 1843.", "law_ids": ["NOPE-1"]},
         {"clause_id": "c1", "proposed": "No había riesgo aquí", "rationale": "", "law_ids": []},
     ]}))]
-    props, steps = negotiate(CLAUSES, risks, None, "diplomatico")
-    assert [p.clause_id for p in props] == ["c2", "c5"]
+    from app.models.schemas import MissingClause
+    missing = [MissingClause(id="m1", category="pagos", title="No hay anticipo", explanation="x")]
+    script[-1] = text(json.dumps({"counterproposals": json.loads(script[-1].content[0].text)["counterproposals"] + [
+        {"clause_id": "m1", "proposed": "EL CLIENTE entregará 40% de anticipo.", "rationale": "Es lo usual.", "law_ids": []}]}))
+    props, steps = negotiate(CLAUSES, risks, None, "diplomatico", missing)
+    assert [p.clause_id for p in props] == ["c2", "c5", "m1"]
+    assert "1 cláusulas nuevas" in steps[0].action
     assert [b.law_id for b in props[1].legal_basis] == ["CCF-1843"]  # id inventado → usa la ley del riesgo
     script += [text(json.dumps({"email_message": "Asunto: Ajustes\n\nHola...", "whatsapp_message": "Hola, te propongo..."}))]
-    pkg, _ = draft(CLAUSES, props[:1], "firme")
+    pkg, _ = draft(CLAUSES, [props[0], props[2]], "firme")
     assert "40% al firmar" in pkg.corrected_contract and "sin límite" in pkg.corrected_contract  # solo cambia lo aceptado
+    assert pkg.corrected_contract.endswith("CLÁUSULA ADICIONAL. EL CLIENTE entregará 40% de anticipo.")
+
+    # Ensayo: objeciones solo de cambios propuestos y leyes reales
+    script += [tools(("buscar_ley", {"categoria": "pagos"})), text(json.dumps({"objections": [
+        {"clause_id": "c2", "objection": "Nunca damos anticipo.", "reply": "Propongo pagos por entregables.", "law_ids": ["CCF-1797", "INVENTADA"]},
+        {"clause_id": "c4", "objection": "No se propuso cambio aquí", "reply": "x", "law_ids": []},
+        {"clause_id": "m1", "objection": "", "reply": "vacía"},
+    ]}))]
+    objections, rsteps = rehearse(CLAUSES, props, "diplomatico", "freelancer")
+    assert [o.clause_id for o in objections] == ["c2"] and [b.law_id for b in objections[0].legal_basis] == ["CCF-1797"]
+    assert any("Simuló" in s.action for s in rsteps) and any("Consultó" in s.action for s in rsteps)
 
 
 def test_endpoint_returns_502_if_ai_breaks(fake_ai, monkeypatch):

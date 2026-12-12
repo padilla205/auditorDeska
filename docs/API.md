@@ -10,7 +10,7 @@ Acuerdo entre backend, agentes y panel. Si cambias un campo, cámbialo aquí, en
 El panel llama a los agentes **uno por uno** para mostrar en vivo qué hace cada uno:
 
 ```
-POST /extract → POST /risks → POST /market → POST /negotiate → (usuario acepta) → POST /draft
+POST /extract → POST /risks → POST /market → POST /negotiate → (usuario acepta) → POST /draft → POST /rehearse (opcional)
                                                      GET /annotated/{id}   GET /download/{id}
 ```
 
@@ -18,10 +18,11 @@ POST /extract → POST /risks → POST /market → POST /negotiate → (usuario 
 |---|---|---|---|
 | GET | `/health` | | `{status, mock}` |
 | POST | `/extract` | multipart: `file` (PDF) y/o `text` | `{analysis_id, clauses: Clause[]}` |
-| POST | `/risks` | JSON `StepRequest` | `{summary, score, risks: Risk[], steps}` |
+| POST | `/risks` | JSON `StepRequest` | `{summary, score, risks: Risk[], missing: MissingClause[], steps}`. `missing` = protecciones que el contrato NO tiene (ids `m1`, `m2`…) |
 | POST | `/market` | JSON `StepRequest` | `{market: MarketAnalysis, steps}` |
-| POST | `/negotiate` | JSON `StepRequest` | `{counterproposals: Counterproposal[], steps}` |
-| POST | `/draft` | JSON `DraftRequest` | `{package: NegotiationPackage, steps}` |
+| POST | `/negotiate` | JSON `StepRequest` | `{counterproposals: Counterproposal[], steps}`. Incluye propuestas para los faltantes con `clause_id` = `m1`… |
+| POST | `/draft` | JSON `DraftRequest` | `{package: NegotiationPackage, steps}`. Los ids `m*` aceptados se agregan al final como "CLÁUSULA ADICIONAL" |
+| POST | `/rehearse` | JSON `RehearseRequest` `{analysis_id, accepted_clause_ids, tone, user_role}` | `{objections: Objection[], steps}`: lo que probablemente dirá la otra parte (`objection`) y cómo responder (`reply`, `legal_basis`) |
 | GET | `/analysis/{id}` | | `AnalysisResult` completo |
 | GET | `/annotated/{id}` | | PDF con cláusulas **enmarcadas en rojo** |
 | GET | `/evidence/{id}/{i}` | | Prueba visual del riesgo `i` (posición en `risks`): `{found, quote, page, pages, image}`, donde `image` es un PNG `data:` del pedazo de página con la cita enmarcada. El panel lo muestra en "Ver en el contrato" |

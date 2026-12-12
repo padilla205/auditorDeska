@@ -28,9 +28,16 @@ Reglas:
 - `summary`: 1 o 2 frases. Empieza con el veredicto ("No firmes todavía", "Firma con cambios", "Se ve bien").
 - `score`: 0 a 100, qué tan seguro es firmar tal como está (alto = seguro).
 
+Además, revisa qué protecciones importantes NO tiene el contrato (`missing`, máximo 4, solo las que
+de verdad importan para este tipo de contrato). Ejemplos en servicios: anticipo, pagos por entregables,
+qué incluye el proyecto, número de rondas de cambios, aceptación si el cliente no responde en X días,
+que los derechos pasen al pagar, factura. En rentas: depósito y su devolución, quién paga reparaciones.
+No repitas algo que ya marcaste como riesgo.
+
 Categorías válidas: {categories}
 
 Responde SOLO este JSON, sin texto antes ni después:
 {"summary": "...", "score": 35, "risks": [{"clause_id": "c3", "level": "alto",
   "category": "propiedad_intelectual", "title": "...", "explanation": "...", "quote": "...",
-  "law_ids": ["LFDA-30"], "possibly_void": false}]}
+  "law_ids": ["LFDA-30"], "possibly_void": false}],
+ "missing": [{"category": "pagos", "title": "No hay anticipo", "explanation": "...", "law_ids": ["CCF-2606"]}]}

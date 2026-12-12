@@ -73,3 +73,18 @@ def test_evidence_shows_where_contract_says_it():
     assert ev["found"] and ev["page"] == 1 and ev["image"].startswith("data:image/png;base64,")
     assert ev["quote"] == risks[0]["quote"]
     assert client.get(f"/evidence/{aid}/99").status_code == 404
+
+
+def test_missing_and_rehearse_in_mock_mode():
+    """Sin clave: /risks trae protecciones faltantes, /draft las agrega y /rehearse da objeciones."""
+    sample = open("../samples/contrato_desarrollo_app.txt", encoding="utf-8").read()
+    aid = client.post("/extract", data={"text": sample}).json()["analysis_id"]
+    body = {"analysis_id": aid, "user_role": "freelancer", "tone": "diplomatico"}
+    assert [m["id"] for m in client.post("/risks", json=body).json()["missing"]] == ["m1", "m2"]
+    client.post("/market", json=body)
+    props = client.post("/negotiate", json=body).json()["counterproposals"]
+    assert {"m1", "m2"} <= {p["clause_id"] for p in props}
+    pkg = client.post("/draft", json={"analysis_id": aid, "accepted_clause_ids": ["c2", "m1"], "tone": "diplomatico"}).json()["package"]
+    assert "CLÁUSULA ADICIONAL. EL CLIENTE entregará un anticipo" in pkg["corrected_contract"]
+    ob = client.post("/rehearse", json={"analysis_id": aid, "accepted_clause_ids": ["c2", "m1"]}).json()
+    assert [o["clause_id"] for o in ob["objections"]] == ["c2"] and ob["steps"]
