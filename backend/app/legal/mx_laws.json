@@ -1,0 +1,528 @@
+{
+  "nota": "Textos extraídos de los PDF oficiales de la Cámara de Diputados (diputados.gob.mx/LeyesBiblio). Consultados el 2026-12-11. El campo texto_oficial puede estar recortado; ver url_oficial. En arrendamiento de vivienda aplica además el Código Civil del estado donde está el inmueble.",
+  "articulos": [
+    {
+      "id": "CCF-1796",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "1796",
+      "texto_oficial": "Los contratos se perfeccionan por el mero consentimiento, excepto aquellos que deben revestir una forma establecida por la ley. Desde que se perfeccionan obligan a los contratantes, no sólo al cumplimiento de lo expresamente pactado, sino también a las consecuencias que, según su naturaleza, son conforme a la buena fe, al uso o a la ley.",
+      "resumen": "Los contratos obligan a lo pactado y también a lo que exige la buena fe, el uso o la ley.",
+      "aplica_a": [
+        "general"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-1797",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "1797",
+      "texto_oficial": "La validez y el cumplimiento de los contratos no puede dejarse al arbitrio de uno de los contratantes.",
+      "resumen": "Ninguna parte puede decidir sola si el contrato vale o si se cumple. Aplica a \"te pago cuando yo apruebe\" o \"a mi entera satisfacción\".",
+      "aplica_a": [
+        "pagos",
+        "terminacion",
+        "alcance_cambios"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-1840",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "1840",
+      "texto_oficial": "Pueden los contratantes estipular cierta prestación como pena para el caso de que la obligación no se cumpla o no se cumpla de la manera convenida. Si tal estipulación se hace, no podrán reclamarse, además, daños y perjuicios.",
+      "resumen": "Se puede pactar una pena por incumplimiento, pero entonces no se cobran además daños y perjuicios.",
+      "aplica_a": [
+        "penalizaciones"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-1843",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "1843",
+      "texto_oficial": "La cláusula penal no puede exceder ni en valor ni en cuantía a la obligación principal.",
+      "resumen": "La pena nunca puede ser mayor que el valor de la obligación principal. Una multa \"sin límite\" o mayor al precio total es contraria a la ley.",
+      "aplica_a": [
+        "penalizaciones"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-1846",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "1846",
+      "texto_oficial": "El acreedor puede exigir el cumplimiento de la obligación o el pago de la pena, pero no ambos; a menos que aparezca haber estipulado la pena por el simple retardo en el cumplimiento de la obligación, o porque ésta no se preste de la manera convenida.",
+      "resumen": "Se exige el cumplimiento o la pena, no ambos (salvo pena por simple retraso).",
+      "aplica_a": [
+        "penalizaciones"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-1949",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "1949",
+      "texto_oficial": "La facultad de resolver las obligaciones se entiende implícita en las recíprocas, para el caso de que uno de los obligados no cumpliere lo que le incumbe. El perjudicado podrá escoger entre exigir el cumplimiento o la resolución de la obligación, con el resarcimiento de daños y perjuicios en ambos casos. También podrá pedir la resolución aún después de haber optado por el cumplimiento, cuando éste resultare imposible.",
+      "resumen": "Si una parte no cumple, la otra puede exigir el cumplimiento o terminar el contrato, más daños y perjuicios.",
+      "aplica_a": [
+        "terminacion",
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2395",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2395",
+      "texto_oficial": "El interés legal es el nueve por ciento anual. El interés convencional es el que fijen los contratantes, y puede ser mayor o menor que el interés legal; pero cuando el interés sea tan desproporcionado que haga fundadamente creer que se ha abusado del apuro pecuniario, de la inexperiencia o de la ignorancia del deudor, a petición de éste el juez, teniendo en cuenta las especiales circunstancias del caso, podrá reducir equitativamente el interés hasta el tipo legal.",
+      "resumen": "Interés legal del 9% anual. Un interés desproporcionado que abuse del apuro o la inexperiencia del deudor puede reducirse por un juez.",
+      "aplica_a": [
+        "intereses"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2398",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2398",
+      "texto_oficial": "Hay arrendamiento cuando las dos partes contratantes se obligan recíprocamente, una, a conceder el uso o goce temporal de una cosa, y la otra, a pagar por ese uso o goce un precio cierto. El arrendamiento no puede exceder de diez años para las fincas destinadas a habitación y de veinte años para las fincas destinadas al comercio o a la industria.",
+      "resumen": "Define el arrendamiento. Máximo 10 años para vivienda y 20 para comercio o industria.",
+      "aplica_a": [
+        "arrendamiento"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2412",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2412",
+      "texto_oficial": "El arrendador está obligado, aunque no haya pacto expreso: I. A entregar al arrendatario la finca arrendada con todas sus pertenencias y en estado de servir para el uso convenido; y si no hubo convenido expreso, para aquél a que por su misma naturaleza estuviere destinada; así como en condiciones que ofrezcan al arrendatario la higiene y seguridad del inmueble;II. A conservar la cosa arrendada en el mismo estado, durante el arrendamiento, haciendo para ello todas las reparaciones necesarias; III. A no estorbar ni embarazar de manera alguna el uso de la cosa arrendada, a no ser por causa de reparaciones urgentes e indispensables; IV. A garantizar el uso o goce pacífico de la cosa por todo el […]",
+      "resumen": "El arrendador debe entregar el inmueble en condiciones de uso, higiene y seguridad, y hacer las reparaciones necesarias aunque no se pacte.",
+      "aplica_a": [
+        "arrendamiento"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2416",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2416",
+      "texto_oficial": "Si el arrendador no cumpliere con hacer las reparaciones necesarias para el uso a que esté destinada la cosa, quedará a elección del arrendatario rescindir el arrendamiento u ocurrir al juez para que estreche al arrendador al cumplimiento de su obligación, mediante el procedimiento rápido que se establezca en el Código Nacional de Procedimientos Civiles y Familiares.",
+      "resumen": "Si el arrendador no hace las reparaciones necesarias, el arrendatario puede rescindir o acudir al juez.",
+      "aplica_a": [
+        "arrendamiento"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2425",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2425",
+      "texto_oficial": "El arrendatario está obligado: I. A satisfacer la renta en la forma y tiempo convenidos; II. A responder de los perjuicios que la cosa arrendada sufra por su culpa o negligencia, la de sus familiares, sirvientes o subarrendatarios; III. A servirse de la cosa solamente para el uso convenido o conforme a la naturaleza y destino de ella.",
+      "resumen": "Obligaciones del arrendatario: pagar la renta, cuidar el inmueble y usarlo para lo convenido.",
+      "aplica_a": [
+        "arrendamiento"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2478",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2478",
+      "texto_oficial": "Todos los arrendamientos que no se hayan celebrado por tiempo expresamente determinado, concluirán a voluntad de cualquiera de las partes contratantes, previo aviso por escrito dada la otra parte con quince días de anticipación, si el predio es urbano, y con un año si es rústico.",
+      "resumen": "Arrendamientos sin plazo determinado: terminan con aviso por escrito de 15 días (urbano) o un año (rústico).",
+      "aplica_a": [
+        "arrendamiento",
+        "terminacion"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2606",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2606",
+      "texto_oficial": "El que presta y el que recibe los servicios profesionales; pueden fijar, de común acuerdo, retribución debida por ellos. Cuando se trate de profesionistas que estuvieren sindicalizados, se observarán las disposiciones relativas establecidas en el respectivo contrato colectivo de trabajo.",
+      "resumen": "Las partes fijan de común acuerdo los honorarios por servicios profesionales.",
+      "aplica_a": [
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2607",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2607",
+      "texto_oficial": "Cuando no hubiere habido convenio, los honorarios se regularán atendiendo juntamente a las costumbre del lugar, a la importancia de los trabajos prestados, a la del asunto o caso en que se prestaren, a las facultades pecuniarias del que recibe el servicio y a la reputación profesional que tenga adquirida el que lo ha prestado. Si los servicios prestados estuvieren regulados por arancel, éste servirá de norma para fijar el importe de los honorarios reclamados.",
+      "resumen": "Si no se pactaron honorarios, se fijan según la costumbre del lugar, la importancia del trabajo y la reputación del profesional. Sirve como base para comparar con el mercado.",
+      "aplica_a": [
+        "pagos",
+        "mercado"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2613",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2613",
+      "texto_oficial": "Los profesores tienen derecho de exigir sus honorarios, cualquiera que sea el éxito del negocio o trabajo que se les encomiende, salvo convenio en contrario.",
+      "resumen": "El profesional cobra sus honorarios sin importar el éxito del negocio, salvo pacto en contrario.",
+      "aplica_a": [
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2614",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2614",
+      "texto_oficial": "Siempre que un profesor no pueda continuar prestando sus servicios, deberá avisar oportunamente a la persona que lo ocupe, quedando obligado a satisfacer los daños y perjuicios que se causen, cuando no diere este aviso con oportunidad. Respecto de los abogados se observará, además, lo dispuesto en el artículo 2589.",
+      "resumen": "Quien deja de prestar el servicio debe avisar a tiempo, o responde por daños y perjuicios.",
+      "aplica_a": [
+        "terminacion"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2626",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2626",
+      "texto_oficial": "El empresario que se encargue de ejecutar alguna obra por precio determinado, no tiene derecho de exigir después ningún aumento, aunque lo haya tenido el precio de los materiales o el de los jornales.",
+      "resumen": "En obra a precio fijo no se puede exigir aumento después, aunque suban materiales o mano de obra.",
+      "aplica_a": [
+        "alcance_cambios",
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2627",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2627",
+      "texto_oficial": "Lo dispuesto en el artículo anterior, se observará también cuando haya habido algún cambio o aumento en el plano o diseño, a no ser que sean autorizados por escrito por el dueño y con expresa designación del precio.",
+      "resumen": "Los cambios o aumentos al diseño solo se cobran si el dueño los autoriza por escrito y con precio. Por eso \"todos los cambios sin costo\" debe limitarse por escrito.",
+      "aplica_a": [
+        "alcance_cambios"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCF-2635",
+      "ley": "Código Civil Federal",
+      "abreviatura": "CCF",
+      "articulo": "2635",
+      "texto_oficial": "El dueño de una obra ajustada por un precio fijo, puede desistir de la empresa comenzada, con tal que indemnice al empresario de todos lo gastos y trabajos y de la utilidad que pudiera haber sacado de la obra.",
+      "resumen": "El dueño de una obra a precio fijo puede cancelarla, pero debe indemnizar los gastos, el trabajo y la utilidad esperada. \"Terminar sin pagar lo trabajado\" va en contra de esto.",
+      "aplica_a": [
+        "terminacion",
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "LFDA-24",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "24",
+      "texto_oficial": "En virtud del derecho patrimonial, corresponde al autor el derecho de explotar de manera exclusiva sus obras, o de autorizar a otros su explotación, en cualquier forma, dentro de los límites que establece la presente Ley y sin menoscabo de la titularidad de los derechos morales a que se refiere el artículo 21 de la misma.",
+      "resumen": "El autor tiene el derecho exclusivo de explotar su obra o autorizar a otros.",
+      "aplica_a": [
+        "propiedad_intelectual"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-30",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "30",
+      "texto_oficial": "El titular de los derechos patrimoniales puede, libremente, conforme a lo establecido por esta Ley, transferir sus derechos patrimoniales u otorgar licencias de uso exclusivas o no exclusivas. Toda transmisión de derechos patrimoniales de autor será onerosa y temporal. En ausencia de acuerdo sobre el monto de la remuneración o del procedimiento para fijarla, así como sobre los términos para su pago, la determinarán los tribunales competentes. Los actos, convenios y contratos por los cuales se transmitan derechos patrimoniales y las licencias de uso deberán celebrarse, invariablemente, por escrito, de lo contrario serán nulos de pleno derecho.",
+      "resumen": "Toda cesión de derechos patrimoniales debe ser onerosa (pagada) y temporal, y constar por escrito, o es nula de pleno derecho.",
+      "aplica_a": [
+        "propiedad_intelectual"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-31",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "31",
+      "texto_oficial": "Toda transmisión de derechos patrimoniales deberá prever en favor del autor o del titular del derecho patrimonial, en su caso, una participación proporcional en los ingresos de la explotación de que se trate, o una remuneración fija y determinada. Este derecho es irrenunciable.",
+      "resumen": "Toda cesión debe prever una regalía proporcional o una remuneración fija y determinada. Es irrenunciable.",
+      "aplica_a": [
+        "propiedad_intelectual",
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-33",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "33",
+      "texto_oficial": "A falta de estipulación expresa, toda transmisión de derechos patrimoniales se considera por el término de 5 años. Soló (sic DOF 24-12-1996) podrá pactarse excepcionalmente por más de 15 años cuando la naturaleza de la obra o la magnitud de la inversión requerida así lo justifique.",
+      "resumen": "Si no se pacta plazo, la cesión dura 5 años. Más de 15 años solo excepcionalmente.",
+      "aplica_a": [
+        "propiedad_intelectual"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-83",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "83",
+      "texto_oficial": "Salvo pacto en contrario, la persona física o moral que comisione la producción de una obra o que la produzca con la colaboración remunerada de otras, gozará de la titularidad de los derechos patrimoniales sobre la misma y le corresponderán las facultades relativas a la divulgación, integridad de la obra y de colección sobre este tipo de creaciones. La persona que participe en la realización de la obra, en forma remunerada, tendrá el derecho a que se le mencione expresamente su calidad de autor, artista, intérprete o ejecutante sobre la parte o partes en cuya creación haya participado.",
+      "resumen": "Obra por encargo: salvo pacto en contrario, quien encarga y paga la obra obtiene los derechos patrimoniales. El autor conserva el derecho a ser mencionado. Por eso ceder el código encargado no es abusivo en sí; lo abusivo es cederlo antes de cobrar o ceder también el material preexistente.",
+      "aplica_a": [
+        "propiedad_intelectual",
+        "confidencialidad"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-84",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "84",
+      "texto_oficial": "Cuando se trate de una obra realizada como consecuencia de una relación laboral establecida a través de un contrato individual de trabajo que conste por escrito, a falta de pacto en contrario, se presumirá que los derechos patrimoniales se dividen por partes iguales entre empleador y empleado. El empleador podrá divulgar la obra sin autorización del empleado, pero no al contrario. A falta de contrato individual de trabajo por escrito, los derechos patrimoniales corresponderán al empleado.",
+      "resumen": "Obra hecha bajo contrato laboral escrito: salvo pacto, los derechos se dividen por partes iguales entre empleador y empleado.",
+      "aplica_a": [
+        "propiedad_intelectual",
+        "relacion_laboral"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-101",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "101",
+      "texto_oficial": "Se entiende por programa de computación la expresión original en cualquier forma, lenguaje o código, de un conjunto de instrucciones que, con una secuencia, estructura y organización determinada, tiene como propósito que una computadora o dispositivo realice una tarea o función específica.",
+      "resumen": "Define qué es un programa de computación.",
+      "aplica_a": [
+        "propiedad_intelectual"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-102",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "102",
+      "texto_oficial": "Los programas de computación, incluidos los de inteligencia artificial, se protegen en los mismos términos que las obras literarias. Dicha protección se extiende tanto a los programas operativos como a los programas aplicativos, ya sea en forma de código fuente o de código objeto. Se exceptúan aquellos programas de cómputo o inteligencia artificial, que tengan por objeto causar efectos nocivos a otros programas o equipos o que violen los derechos de terceros tutelados por esta Ley.",
+      "resumen": "El software (incluida la inteligencia artificial) se protege como obra literaria, tanto en código fuente como en código objeto.",
+      "aplica_a": [
+        "propiedad_intelectual"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFDA-103",
+      "ley": "Ley Federal del Derecho de Autor",
+      "abreviatura": "LFDA",
+      "articulo": "103",
+      "texto_oficial": "Salvo pacto en contrario, los derechos patrimoniales sobre un programa de computación y su documentación, cuando hayan sido creados por uno o varios empleados en el ejercicio de sus funciones o siguiendo las instrucciones del empleador, corresponden a éste. Como excepción a lo previsto por el artículo 33 de la presente Ley, el plazo de la cesión de derechos en materia de programas de computación no está sujeto a limitación alguna.",
+      "resumen": "El software creado por empleados en sus funciones pertenece al empleador, y esa cesión no tiene límite de plazo. Aplica a empleados, no a freelancers independientes.",
+      "aplica_a": [
+        "propiedad_intelectual",
+        "relacion_laboral"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDA.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFT-8",
+      "ley": "Ley Federal del Trabajo",
+      "abreviatura": "LFT",
+      "articulo": "8",
+      "texto_oficial": "Trabajador es la persona física que presta a otra, física o moral, un trabajo personal subordinado. Para los efectos de esta disposición, se entiende por trabajo toda actividad humana, intelectual o material, independientemente del grado de preparación técnica requerido por cada profesión u oficio.",
+      "resumen": "Trabajador es quien presta un trabajo personal subordinado.",
+      "aplica_a": [
+        "relacion_laboral"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFT-20",
+      "ley": "Ley Federal del Trabajo",
+      "abreviatura": "LFT",
+      "articulo": "20",
+      "texto_oficial": "Se entiende por relación de trabajo, cualquiera que sea el acto que le dé origen, la prestación de un trabajo personal subordinado a una persona, mediante el pago de un salario. Contrato individual de trabajo, cualquiera que sea su forma o denominación, es aquel por virtud del cual una persona se obliga a prestar a otra un trabajo personal subordinado, mediante el pago de un salario. La prestación de un trabajo a que se refiere el párrafo primero y el contrato celebrado producen los mismos efectos.",
+      "resumen": "Hay relación laboral si hay trabajo personal subordinado y pago de salario, sin importar cómo se llame el contrato. Un contrato \"por honorarios\" con horario, jefe y exclusividad puede ser una relación laboral disfrazada.",
+      "aplica_a": [
+        "relacion_laboral"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFT-21",
+      "ley": "Ley Federal del Trabajo",
+      "abreviatura": "LFT",
+      "articulo": "21",
+      "texto_oficial": "Se presumen la existencia del contrato y de la relación de trabajo entre el que presta un trabajo personal y el que lo recibe.",
+      "resumen": "Se presume que existe relación de trabajo entre quien presta un trabajo personal y quien lo recibe.",
+      "aplica_a": [
+        "relacion_laboral"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFT-13",
+      "ley": "Ley Federal del Trabajo",
+      "abreviatura": "LFT",
+      "articulo": "13",
+      "texto_oficial": "Se permite la subcontratación de servicios especializados o de ejecución de obras especializadas que no formen parte del objeto social ni de la actividad económica preponderante de la beneficiaria de estos, siempre que el contratista esté registrado en el padrón público a que se refiere el artículo 15 de esta Ley. Los servicios u obras complementarias o compartidas prestadas entre empresas de un mismo grupo empresarial, también serán considerados como especializados siempre y cuando no formen parte del objeto social ni de la actividad económica preponderante de la empresa que los reciba. Se entenderá por grupo empresarial lo establecido en el artículo 2, fracción X de la Ley del Mercado de […]",
+      "resumen": "Solo se permite subcontratar servicios especializados que no sean la actividad principal de la empresa, con contratista registrado (REPSE).",
+      "aplica_a": [
+        "relacion_laboral"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+      "ultima_reforma_dof": "14-05-2026"
+    },
+    {
+      "id": "LFPC-85",
+      "ley": "Ley Federal de Protección al Consumidor",
+      "abreviatura": "LFPC",
+      "articulo": "85",
+      "texto_oficial": "Para los efectos de esta ley, se entiende por contrato de adhesión el documento elaborado unilateralmente por el proveedor, para establecer en formatos uniformes los términos y condiciones aplicables a la adquisición de un producto o la prestación de un servicio, aun cuando dicho documento no contenga todas las cláusulas ordinarias de un contrato. Todo contrato de adhesión celebrado en territorio nacional, para su validez, deberá estar escrito en idioma español y sus caracteres tendrán que ser legibles a simple vista y en un tamaño y tipo de letra uniforme. Además, no podrá implicar prestaciones desproporcionadas a cargo de los consumidores, obligaciones inequitativas o abusivas, o […]",
+      "resumen": "Contratos de adhesión (formatos del proveedor): deben estar en español, ser legibles y no imponer obligaciones desproporcionadas, inequitativas o abusivas al consumidor.",
+      "aplica_a": [
+        "consumidor",
+        "arrendamiento"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+      "ultima_reforma_dof": "12-12-2025"
+    },
+    {
+      "id": "LFPC-90",
+      "ley": "Ley Federal de Protección al Consumidor",
+      "abreviatura": "LFPC",
+      "articulo": "90",
+      "texto_oficial": "No serán válidas y se tendrán por no puestas las siguientes cláusulas de los contratos de adhesión ni se inscribirán en el registro cuando: I. Permitan al proveedor modificar unilateralmente el contenido del contrato, o sustraerse unilateralmente de sus obligaciones; II. Liberen al proveedor de su responsabilidad civil, excepto cuando el consumidor incumpla el contrato; III. Trasladen al consumidor o a un tercero que no sea parte del contrato la responsabilidad civil del proveedor; IV. Prevengan términos de prescripción inferiores a los legales; V. Prescriban el cumplimiento de ciertas formalidades para la procedencia de las acciones que se promuevan contra el proveedor; y VI. Obliguen al […]",
+      "resumen": "En contratos de adhesión no valen las cláusulas que permitan al proveedor cambiar el contrato por su cuenta, librarse de su responsabilidad, acortar plazos de prescripción o someter al consumidor a tribunales extranjeros.",
+      "aplica_a": [
+        "consumidor",
+        "terminacion",
+        "jurisdiccion"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf",
+      "ultima_reforma_dof": "12-12-2025"
+    },
+    {
+      "id": "CCom-78",
+      "ley": "Código de Comercio",
+      "abreviatura": "CCom",
+      "articulo": "78",
+      "texto_oficial": "En las convenciones mercantiles cada uno se obliga en la manera y términos que aparezca que quiso obligarse, sin que la validez del acto comercial dependa de la observancia de formalidades o requisitos determinados.",
+      "resumen": "En contratos mercantiles cada parte se obliga en los términos en que quiso obligarse; no se requieren formalidades especiales.",
+      "aplica_a": [
+        "general"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCom-362",
+      "ley": "Código de Comercio",
+      "abreviatura": "CCom",
+      "articulo": "362",
+      "texto_oficial": "Los deudores que demoren el pago de sus deudas, deberán satisfacer, desde el día siguiente al del vencimiento, el interés pactado para este caso, o en su defecto el seis por ciento anual. Si el préstamo consistiere en especies, para computar el rédito se graduará su valor por los precios que las mercaderías prestadas tengan en la plaza en que deba hacerse la devolución, el día siguiente al del vencimiento, o por el que determinen peritos sí la mercadería estuviere extinguida al tiempo de hacerse su valuación. Y si consistiere el préstamo en títulos o valores, el rédito por mora será el que los mismos títulos o valores devenguen, o en su defecto el 6 por 100 anual, determinándose el precio […]",
+      "resumen": "En deudas mercantiles se debe el interés moratorio pactado o, si no hay pacto, el 6% anual.",
+      "aplica_a": [
+        "intereses",
+        "pagos"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "CCom-1093",
+      "ley": "Código de Comercio",
+      "abreviatura": "CCom",
+      "articulo": "1093",
+      "texto_oficial": "Hay sumisión expresa cuando los interesados renuncien clara y terminantemente al fuero que la ley les concede, y para el caso de controversia, señalan como tribunales competentes a los del domicilio de cualquiera de las partes, del lugar de cumplimiento de alguna de las obligaciones contraídas, o de la ubicación de la cosa. En el caso de que se acuerden pluralidad de jurisdicciones, el actor podrá elegir a un tribunal competente entre cualquiera de ellas.",
+      "resumen": "Las partes pueden elegir los tribunales del domicilio de cualquiera de ellas, del lugar de cumplimiento o de la ubicación de la cosa.",
+      "aplica_a": [
+        "jurisdiccion"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "LFPDPPP-7",
+      "ley": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+      "abreviatura": "LFPDPPP",
+      "articulo": "7",
+      "texto_oficial": "Todo tratamiento de datos personales estará sujeto al consentimiento de la persona titular, salvo las excepciones previstas por la presente Ley. El consentimiento podrá manifestarse de forma expresa o tácita. Se deberá entender que el consentimiento es expreso cuando la voluntad de la persona titular se manifieste verbalmente, por escrito, por medios electrónicos, ópticos, signos inequívocos o por cualquier otra tecnología. El consentimiento será tácito cuando habiéndose puesto a disposición de la persona titular el aviso de privacidad, esta no manifieste su voluntad en sentido contrario. Por regla general será válido el consentimiento tácito, salvo que las disposiciones jurídicas […]",
+      "resumen": "Todo tratamiento de datos personales requiere el consentimiento del titular. Los datos financieros o patrimoniales requieren consentimiento expreso, y se puede revocar.",
+      "aplica_a": [
+        "datos_personales",
+        "confidencialidad"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    },
+    {
+      "id": "LFPDPPP-15",
+      "ley": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+      "abreviatura": "LFPDPPP",
+      "articulo": "15",
+      "texto_oficial": "El aviso de privacidad deberá contener, al menos, la siguiente información: I. La identidad y domicilio del responsable; II. Los datos personales que serán sometidos a tratamiento, identificando aquéllos que son sensibles; III. Las finalidades del tratamiento de datos personales, distinguiendo aquéllas que requieren el consentimiento de la persona titular; IV. Las opciones y medios que el responsable ofrezca a las personas titulares para limitar el uso o divulgación de los datos; V. Los mecanismos, medios y procedimientos para ejercer los derechos ARCO, de conformidad con lo dispuesto en esta Ley, y VI. El procedimiento y medio por el cual el responsable comunicará a las personas titulares […]",
+      "resumen": "Contenido mínimo del aviso de privacidad: responsable, datos tratados, finalidades y cómo limitar su uso.",
+      "aplica_a": [
+        "datos_personales"
+      ],
+      "url_oficial": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+      "ultima_reforma_dof": "14-11-2025"
+    }
+  ]
+}

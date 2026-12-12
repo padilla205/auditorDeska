@@ -1,9 +1,13 @@
 """Responsable: gosum. Agente Negociador.
 
-Por cada riesgo, redacta la contrapropuesta exacta de la cláusula y el argumento para defenderla.
+Por cada riesgo redacta la cláusula alternativa exacta y el argumento para defenderla,
+citando la ley (legal_basis) y, si sirve, el análisis de mercado
+("lo normal en México es 30-50% de anticipo").
 """
-from app.models.schemas import Clause, Counterproposal, Risk
+from app.models.schemas import AgentStep, Clause, Counterproposal, MarketAnalysis, Risk
 
 
-def negotiate(clauses: list[Clause], risks: list[Risk], tone: str) -> list[Counterproposal]:
+def negotiate(
+    clauses: list[Clause], risks: list[Risk], market: MarketAnalysis | None, tone: str
+) -> tuple[list[Counterproposal], list[AgentStep]]:
     raise NotImplementedError

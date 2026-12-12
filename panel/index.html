@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContratoBlindado</title>
+  <link rel="stylesheet" href="app.css">
+  <!-- SDK de Deska: lo sirve Deska. Fuera de Deska no existe y app.js usa alternativas del navegador. -->
+  <script src="/__deska/sdk.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon.svg" alt="" width="28" height="28">
+    <div>
+      <h1>ContratoBlindado</h1>
+      <p class="muted">Revisa tu contrato con leyes mexicanas antes de firmar</p>
+    </div>
+  </header>
+  <p id="error" class="error" hidden></p>
+
+  <!-- 1. Subir contrato -->
+  <section id="view-input">
+    <label id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" accept="application/pdf" hidden>
+      <strong>Arrastra aquí el PDF del contrato</strong>
+      <span class="muted">o haz clic para elegirlo</span>
+      <span id="file-name" class="file-name"></span>
+    </label>
+    <p class="or">o pega el texto / cuéntanos tu situación</p>
+    <textarea id="text" rows="5" placeholder="Me quieren contratar para desarrollar una app por $35,000 MXN, pero dicen que el código es suyo desde el día uno y me pagan hasta que ellos aprueben…"></textarea>
+    <div class="row">
+      <label>Soy
+        <select id="role">
+          <option value="freelancer">Freelancer</option>
+          <option value="agencia">Agencia</option>
+          <option value="pyme">PyME</option>
+          <option value="arrendatario">Arrendatario</option>
+        </select>
+      </label>
+      <label>Tono
+        <select id="tone">
+          <option value="diplomatico">Diplomático</option>
+          <option value="firme">Firme</option>
+        </select>
+      </label>
+    </div>
+    <button id="analyze" class="primary">Revisar contrato</button>
+  </section>
+
+  <!-- 2. Agentes trabajando -->
+  <section id="view-progress" hidden>
+    <h2>Tus agentes están trabajando</h2>
+    <ol id="agents" class="agents">
+      <li data-agent="detector">🔍 Detector de Riesgos</li>
+      <li data-agent="mercado">📊 Agente de Mercado</li>
+      <li data-agent="negociador">🤝 Negociador</li>
+    </ol>
+    <ul id="log" class="log"></ul>
+  </section>
+
+  <!-- 3. Resultados -->
+  <section id="view-results" hidden>
+    <div class="score-card">
+      <div id="score" class="score"></div>
+      <p id="summary"></p>
+    </div>
+    <div id="market" class="card"></div>
+    <h2>Tu contrato</h2>
+    <p class="muted">Las cláusulas peligrosas están enmarcadas en <b class="red">rojo</b>. Marca las contrapropuestas que quieres enviar.</p>
+    <div id="clauses"></div>
+    <button id="make-draft" class="primary">Generar contrato corregido</button>
+    <button id="pdf-marked" class="secondary">Descargar PDF marcado en rojo</button>
+  </section>
+
+  <!-- 4. Listo para enviar -->
+  <section id="view-final" hidden>
+    <h2>Listo para enviar ✅</h2>
+    <button id="dl-docx" class="primary">Descargar contrato corregido (Word)</button>
+    <h3>Correo</h3>
+    <pre id="email"></pre>
+    <button id="copy-email" class="secondary">Copiar correo</button>
+    <h3>WhatsApp</h3>
+    <pre id="whatsapp"></pre>
+    <div class="row">
+      <button id="copy-wa" class="secondary">Copiar</button>
+      <button id="send-wa" class="whatsapp">Enviar por WhatsApp</button>
+    </div>
+    <button id="restart" class="link">Revisar otro contrato</button>
+  </section>
+
+  <footer class="muted">Herramienta de apoyo. No sustituye la asesoría de un abogado.</footer>
+</body>
+</html>

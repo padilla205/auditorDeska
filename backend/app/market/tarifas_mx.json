@@ -1,0 +1,21 @@
+{
+  "nota": "Rangos orientativos para México (MXN). Son cotizaciones de plataformas comerciales, no cifras oficiales: el agente debe decirlo así. Consultado 2026-12-11. Si se activa la búsqueda web, preferir datos más recientes y citar la URL.",
+  "servicios": [
+    {"id": "app_movil_sencilla", "servicio": "Desarrollo de app móvil sencilla", "min": 160000, "max": 300000, "unidad": "proyecto", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"},
+    {"id": "app_movil_media", "servicio": "Desarrollo de app móvil de complejidad media", "min": 300000, "max": 600000, "unidad": "proyecto", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"},
+    {"id": "pwa_media", "servicio": "Aplicación web progresiva (PWA) media", "min": 240000, "max": 800000, "unidad": "proyecto", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"},
+    {"id": "ux_ui", "servicio": "Diseño UX/UI", "min": 40000, "max": 200000, "unidad": "proyecto", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"},
+    {"id": "dev_hora_cdmx", "servicio": "Desarrollador freelance en CDMX", "min": 800, "max": 1200, "unidad": "hora", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/desarrollo-app"},
+    {"id": "web_simple", "servicio": "Página web simple", "min": 7000, "max": 14000, "unidad": "proyecto", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/disenar-pagina-web"},
+    {"id": "web_completa", "servicio": "Página web completa", "min": 14500, "max": 22000, "unidad": "proyecto", "fuente": "https://www.cronoshare.com.mx/cuanto-cuesta/disenar-pagina-web"}
+  ],
+  "condiciones_usuales": [
+    "Anticipo de 30% a 50% al firmar y el resto por entregables (hitos)",
+    "Aceptación tácita si el cliente no responde en 5 a 10 días hábiles",
+    "Número limitado de rondas de cambios; cambios extra se cotizan por escrito (CCF art. 2627)",
+    "La propiedad del código se transfiere al recibir el pago total (LFDA arts. 30 y 83)",
+    "Penalización por retraso con tope, nunca mayor al precio (CCF art. 1843)",
+    "Derecho a mostrar el proyecto en portafolio, salvo información confidencial",
+    "Facturación con CFDI; las personas morales pueden retener ISR e IVA a personas físicas"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "contrato-blindado",
+  "name": "ContratoBlindado",
+  "version": "0.1.0",
+  "description": "Revisa tu contrato con leyes mexicanas, marca en rojo lo abusivo y redacta tu contrapropuesta.",
+  "author": "chinaski, gosum y alanem",
+  "icon": "icon.svg",
+  "color": "#dc2626",
+  "category": "productivity",
+  "sdk": 1,
+  "permissions": ["clipboard-write", "open-url", "notify"],
+  "network": ["contratoblindado-api.onrender.com"],
+  "contributes": {
+    "panel": {
+      "entry": "index.html",
+      "size": { "width": 520, "height": 760 }
+    }
+  }
+}

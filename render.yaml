@@ -1,0 +1,13 @@
+# Deploy del backend en Render (https, gratis). chinaski: New > Blueprint > este repo.
+services:
+  - type: web
+    name: contratoblindado-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-5-5
