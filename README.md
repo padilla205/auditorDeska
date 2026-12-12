@@ -3,7 +3,7 @@
 **Auditor y negociador de contratos para freelancers y PyMEs, con leyes mexicanas. Panel para Deska.**
 
 Arrastras el PDF de tu contrato (o cuentas tu situación) y un equipo de agentes de IA:
-marca en **rojo** las cláusulas abusivas con el artículo de ley que te protege, compara tu precio con el
+señala posibles riesgos para revisar, muestra las referencias legales disponibles, compara tu precio con el
 mercado, redacta la contrapropuesta exacta y te entrega el contrato corregido más el WhatsApp para tu cliente.
 
 > 🌐 **Demo en vivo:** https://auditordeska-panel.vercel.app/
@@ -50,7 +50,7 @@ flowchart LR
 
 - Los agentes **deciden qué consultar**. El Detector llama a la herramienta `buscar_ley` por cada tipo de cláusula y solo puede citar artículos que existen en la base legal.
 - Cada agente devuelve una **bitácora** (`steps`) que el panel muestra en vivo, para que se vea quién hace qué.
-- El PDF marcado se genera con PyMuPDF: busca la cita exacta de cada riesgo y dibuja un recuadro rojo con una nota de la ley violada.
+- El PDF marcado se genera con PyMuPDF: busca la cita exacta de cada riesgo y dibuja un recuadro de color con una nota de revisión y sus referencias disponibles.
 
 ## Base legal mexicana
 
@@ -73,7 +73,7 @@ Los artículos vienen del texto oficial de la Cámara de Diputados. Guía comple
 4. Arrastra un contrato al panel. Puedes probar con los de [`samples/`](samples/).
 
 El panel usa estos permisos: `clipboard-write` (copiar el correo y el WhatsApp), `open-url` (abrir WhatsApp y las leyes oficiales) y `notify` (avisar cuando termina el análisis).
-Se conecta solo al backend declarado en `network`. El contrato se procesa para el análisis y no se guarda de forma permanente.
+Se conecta solo al backend declarado en `network`. El contrato se envía al backend y al proveedor de IA configurado (Anthropic en el deploy descrito aquí). El backend lo conserva temporalmente en memoria hasta 30 minutos o hasta que se elimine el análisis; reiniciar el proceso también borra esa memoria. Esto no controla los registros o políticas de retención de proveedores externos. No subas documentos confidenciales ni datos de terceros sin autorización.
 
 **Fuera de Deska:** el mismo panel funciona como página web (ver "Correr en local").
 
@@ -129,5 +129,4 @@ Plan de trabajo: [PLAN.md](PLAN.md) · Cómo colaborar: [CONTRIBUTING.md](CONTRI
 
 ## Aviso legal
 
-ContratoBlindado es una herramienta de apoyo informativo y **no sustituye la asesoría de un abogado**.
-Las tarifas de mercado son orientativas. Ante riesgos altos, consulta a un profesional.
+ContratoBlindado ofrece una revisión informativa y preliminar; **no determina si un contrato es válido, ilegal o nulo y no sustituye la asesoría de un abogado**. La base legal es parcial y puede requerir reglas estatales, jurisdicción, hechos y contexto que la herramienta no conoce. Revisa la cita en la fuente oficial y consulta a un profesional antes de firmar o negociar cambios importantes. Las tarifas son orientativas, no una valuación.

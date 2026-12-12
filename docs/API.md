@@ -18,6 +18,7 @@ POST /extract → POST /risks → POST /market → POST /negotiate → (usuario 
 |---|---|---|---|
 | GET | `/health` | | `{status, mock}` |
 | POST | `/extract` | multipart: `file` (PDF) y/o `text` | `{analysis_id, clauses: Clause[]}` |
+| DELETE | `/analysis/{id}` | | Elimina de la memoria del proceso el PDF, las cláusulas y resultados. Los análisis vencen después de 30 minutos (`ANALYSIS_TTL_SECONDS` configurable). |
 | POST | `/risks` | JSON `StepRequest` | `{summary, score, risks: Risk[], missing: MissingClause[], steps}`. `missing` = protecciones que el contrato NO tiene (ids `m1`, `m2`…) |
 | POST | `/market` | JSON `StepRequest` | `{market: MarketAnalysis, steps}` |
 | POST | `/negotiate` | JSON `StepRequest` | `{counterproposals: Counterproposal[], steps}`. Incluye propuestas para los faltantes con `clause_id` = `m1`… |
@@ -36,10 +37,21 @@ POST /extract → POST /risks → POST /market → POST /negotiate → (usuario 
 
 | `level` | Recuadro | Significa |
 |---|---|---|
-| `alto` | **rojo** | Ilegal, posiblemente nula o te puede costar mucho dinero |
+| `alto` | **rojo** | Posible impacto económico importante o fundamento que requiere revisión |
 | `medio` | naranja | Ambigua o desequilibrada |
 | `bajo` | amarillo | Detalle a mejorar |
 
 ## CORS y Deska
 Los paneles de Deska mandan `Origin: null`, así que el backend responde `Access-Control-Allow-Origin: *`.
 En Deska el backend debe ser **https** y su host debe estar en `network` de `panel/panel.json`.
+
+## Verificación de fuentes legales
+
+Antes de una entrega o actualización de `backend/app/legal/mx_laws.json`, ejecuta desde `backend/`:
+
+```sh
+python -m app.legal.check_sources
+python -m app.legal.check_sources --strict
+```
+
+El verificador descarga los PDF oficiales de Cámara de Diputados, confirma que respondan como PDF y que contengan los encabezados de los artículos citados; también alerta si la fecha de reforma difiere de los metadatos locales. No modifica la base ni confirma que el artículo aplique al caso. Toda actualización requiere revisión humana.

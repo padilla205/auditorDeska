@@ -574,6 +574,7 @@ $("copy-wa").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, 
 $("send-wa").addEventListener("click", () => openUrl("https://wa.me/?text=" + encodeURIComponent(state.pkg?.whatsapp_message || "")));
 $("back").addEventListener("click", () => show("results"));
 $("restart").addEventListener("click", () => {
+  if (state.analysisId) api(`/analysis/${encodeURIComponent(state.analysisId)}`, { method: "DELETE" }).catch(() => {});
   Object.assign(state, { file: null, analysisId: null, risks: [], missing: [], proposals: [], accepted: [], steps: [], pkg: null });
   clearFile();
   $("text").value = "";
