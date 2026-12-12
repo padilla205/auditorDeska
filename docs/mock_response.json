@@ -1,0 +1,21 @@
+{
+  "analysis_id": "demo-123",
+  "summary": "El contrato tiene 3 cláusulas de riesgo alto: cedes el código antes de cobrar, el pago depende de una aprobación subjetiva y las penalizaciones no tienen límite.",
+  "score": 28,
+  "clauses": [
+    {"id": "c2", "number": "SEGUNDA", "text": "EL CLIENTE pagará $35,000 MXN, que se liquidarán en una sola exhibición únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción."},
+    {"id": "c3", "number": "TERCERA", "text": "Todo el código, diseños, ideas y materiales, incluidos los preexistentes del PRESTADOR, serán propiedad exclusiva de EL CLIENTE desde el primer día, aun si el pago no se ha realizado."},
+    {"id": "c5", "number": "QUINTA", "text": "Por cada día de retraso EL PRESTADOR pagará el 10% del precio total, sin límite."}
+  ],
+  "risks": [
+    {"clause_id": "c2", "level": "alto", "category": "pagos", "explanation": "El pago depende de que el cliente quede 'satisfecho', lo cual es subjetivo: podrían no pagarte nunca.", "quote": "únicamente cuando EL CLIENTE apruebe el proyecto a su entera satisfacción"},
+    {"clause_id": "c3", "level": "alto", "category": "propiedad_intelectual", "explanation": "Cedes tu código, incluso el que ya tenías, antes de recibir un solo peso.", "quote": "desde el primer día, aun si el pago no se ha realizado"},
+    {"clause_id": "c5", "level": "alto", "category": "penalizaciones", "explanation": "En 10 días de retraso deberías el 100% del precio.", "quote": "sin límite"}
+  ],
+  "counterproposals": [
+    {"clause_id": "c2", "original": "…", "proposed": "EL CLIENTE pagará $35,000 MXN así: 40% al firmar, 30% al entregar el prototipo y 30% a la entrega final. La entrega se considerará aceptada si EL CLIENTE no presenta observaciones por escrito en 5 días hábiles.", "rationale": "Divide el riesgo y define una aceptación objetiva."},
+    {"clause_id": "c3", "original": "…", "proposed": "Los derechos patrimoniales del código desarrollado se transferirán a EL CLIENTE al recibir el pago total. EL PRESTADOR conserva la propiedad de sus herramientas y código preexistente, y otorga a EL CLIENTE una licencia de uso sobre ellos.", "rationale": "Es la práctica estándar: la propiedad se transfiere contra pago."},
+    {"clause_id": "c5", "original": "…", "proposed": "Por retrasos imputables al PRESTADOR se aplicará una penalización del 1% diario, con un máximo del 10% del precio total.", "rationale": "Mantiene el incentivo sin poner en riesgo todo el pago."}
+  ],
+  "package": null
+}
