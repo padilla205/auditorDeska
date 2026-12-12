@@ -492,3 +492,22 @@ html { scroll-padding-block-start: 100px; }
   .actionbar { position: static; }
   html { scroll-padding-block-start: 16px; }
 }
+
+.agents .agent-log > li { display: block; position: relative; padding: 0 0 0 14px; }
+.agents .agent-log > li::before { left: 0; top: 0; }
+.agents > li > div { min-width: 0; overflow-wrap: anywhere; }
+.topbar { position: relative; top: auto; }
+.site-footer {
+  margin-block-start: 32px; padding: clamp(20px, 4vw, 48px);
+  border-radius: 32px 32px 12px 12px; background: #151517; color: #f8f8f9;
+  overflow: hidden;
+}
+.footer-content { display: flex; gap: 24px; justify-content: space-between; flex-wrap: wrap; }
+.footer-content p { max-width: 38ch; margin-top: 8px; color: #bdbdc3; }
+.footer-content nav { display: grid; align-content: start; gap: 10px; }
+.site-footer a { color: inherit; text-underline-offset: 4px; }
+.footer-brand { margin-top: 36px; font-size: clamp(1.4rem, 8vw, 7.5rem); font-weight: 500; line-height: 1; letter-spacing: -.055em; color: #aaaab2; }
+.legal-page { max-width: 780px; margin-inline: auto; padding: 24px 16px; }
+.legal-page article { background: var(--surface); padding: clamp(20px, 5vw, 48px); border-radius: 24px; margin-top: 18px; }
+.legal-page h2 { margin-block: 24px 6px; }
+.legal-page a { color: var(--ink); }
