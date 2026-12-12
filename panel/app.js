@@ -71,6 +71,7 @@ function replay(el) {
   el.classList.add("entering");
 }
 function show(view) {
+  $("view-input").classList.remove("first");
   for (const v of ["input", "progress", "results", "final"]) $("view-" + v).hidden = v !== view;
   replay($("view-" + view));
   const current = ORDER.indexOf(STEP_OF[view]);
@@ -637,6 +638,7 @@ $("law-modal").addEventListener("click", (e) => { if (e.target === $("law-modal"
 $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("style"));
 
 // Entrada de la primera pantalla
+$("view-input").classList.add("first");   // secuencia de carga (solo la primera vez, ver mono.css)
 replay($("view-input"));
 
 // ---------- Modo claro / oscuro ----------

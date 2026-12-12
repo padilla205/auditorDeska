@@ -238,3 +238,92 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
   from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 0px)); }
   to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0px)); }
 }
+
+/* ---------- Entrada al cargar la página (una sola vez) ----------
+   Fondo que aparece despacio, barra superior y luego el contenido en bloques de 100 ms (better-motion). */
+@media (prefers-reduced-motion: no-preference) {
+  .bg { animation: bg-in 900ms ease-out both; }
+  @keyframes bg-in { from { opacity: 0; } }
+  .topbar .brand { animation: enter 300ms var(--ease-out) both; }
+  .topbar .steps { animation: enter 300ms var(--ease-out) 100ms both; }
+  .topbar .theme-toggle { animation: pop-in 300ms var(--ease-out) 150ms backwards; }
+  @keyframes pop-in { from { opacity: 0; scale: .96; filter: blur(4px); } }
+
+  .view.first.entering .hero[data-i="0"] { animation: none; }
+  .view.first.entering .hero > * { animation: enter 300ms var(--ease-out) both; }
+  .view.first.entering .hero > h2 { animation-delay: 200ms; }
+  .view.first.entering .hero > .lede { animation-delay: 300ms; }
+  .view.first.entering .hero > .pillars { animation-delay: 400ms; }
+  .view.first.entering [data-i]:not(.hero) { animation-delay: calc(var(--i) * 100ms + 400ms); }
+}
+
+/* =====================================================================
+   Diseño en cuadros (bento). Todo es un cuadro redondeado con el mismo
+   anillo de sombra; en pantallas anchas los cuadros se acomodan en rejilla.
+   En Deska (520 px) y celular queda en una columna. Solo CSS: no cambia ids.
+   ===================================================================== */
+
+/* Cuadro base para los bloques que antes iban sueltos */
+#view-input .hero, #view-progress .hero, #view-final .hero,
+#view-input > [data-i="3"] {
+  background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow-sm);
+  padding: 22px; margin: 0 0 14px;
+}
+#view-input .hero h2 { font-size: clamp(25px, 6.4vw, 34px); line-height: 1.12; }
+
+/* Etiquetas del inicio como mini cuadros */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.pillars li {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px;
+  min-height: 78px; padding: 12px; border-radius: var(--r-inner);
+  background: var(--surface-soft) !important; box-shadow: inset 0 0 0 1px var(--line) !important;
+  font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--ink);
+}
+.pillars li .i { width: 20px; height: 20px; }
+
+/* Cuadro del botón principal */
+#view-input > [data-i="3"] { padding: 16px; }
+#view-input > [data-i="3"] .fineprint { margin-top: 10px; }
+
+/* Agentes como cuadros */
+.agents li { background: var(--surface); box-shadow: var(--shadow-sm); border-radius: var(--r); }
+
+@media (min-width: 960px) {
+  .shell { max-width: 1120px; padding: 24px 28px 44px; }
+  .view { margin-inline: auto; }
+  #view-results { max-width: 760px; }          /* cláusulas: líneas cómodas de leer */
+
+  /* Inicio: título | subir contrato  /  rol y tono | subir contrato  /  botón */
+  #view-input:not([hidden]) {
+    display: grid; gap: 16px; align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "hero upload" "role upload" "go go";
+  }
+  #view-input > * { margin: 0 !important; }
+  #view-input .hero { grid-area: hero; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; }
+  #view-input .hero h2 { font-size: 40px; }
+  #view-input > section[data-i="1"] { grid-area: upload; display: flex; flex-direction: column; }
+  #view-input > section[data-i="1"] .drop { flex: 1; min-height: 220px; justify-content: center; }
+  #view-input > section[data-i="2"] { grid-area: role; }
+  #view-input > [data-i="3"] { grid-area: go; display: flex; align-items: center; gap: 18px; }
+  #view-input > [data-i="3"] .btn { flex: 1; }
+  #view-input > [data-i="3"] .fineprint { margin: 0; flex: none; }
+
+  /* Agentes: tres cuadros lado a lado */
+  #view-progress { max-width: 1000px; }
+  .agents { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+
+  /* Final: título arriba; documentos | mensajes; ensayo y enlaces a lo ancho */
+  #view-final:not([hidden]) {
+    display: grid; gap: 16px; align-items: start; max-width: 1000px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "hero hero" "docs wa" "reh mail" "links links";
+  }
+  #view-final > * { margin: 0 !important; }
+  #view-final > [data-i="0"] { grid-area: hero; }
+  #view-final > [data-i="1"] { grid-area: docs; }
+  #view-final > [data-i="2"] { grid-area: wa; }
+  #view-final > [data-i="3"] { grid-area: mail; }
+  #view-final > [data-i="4"] { grid-area: reh; }
+  #view-final > [data-i="5"] { grid-area: links; }
+}
