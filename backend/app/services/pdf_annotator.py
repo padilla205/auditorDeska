@@ -40,30 +40,52 @@ def text_to_pdf(clauses: list[Clause], title: str = "Contrato analizado") -> byt
     return out.getvalue()
 
 
+def _find_box(page, quote: str):
+    """Rectángulo que cubre la cita en la página, o None. search_for falla con citas largas que cruzan
+    líneas: probamos completa y luego el inicio."""
+    quads = page.search_for(quote, quads=True) or page.search_for(quote[:60], quads=True)
+    if not quads:
+        return None
+    box = quads[0].rect
+    for q in quads[1:]:
+        box |= q.rect
+    return box + (-4, -1, 4, 1)
+
+
+def _draw(page, box, risk: Risk) -> None:
+    frame = page.add_rect_annot(box)
+    frame.set_colors(stroke=COLORS.get(risk.level.value, COLORS["alto"]))
+    frame.set_border(width=2)
+    laws = ", ".join(f"{r.law} art. {r.article}" for r in risk.legal_basis)
+    frame.set_info(title=f"Riesgo {risk.level.value}", content=f"{risk.title}\n{risk.explanation}\n{laws}")
+    frame.update()
+
+
 def annotate(pdf_bytes: bytes, risks: list[Risk]) -> tuple[bytes, list[str]]:
     """Devuelve (pdf_marcado, ids de riesgos cuya cita no se encontró)."""
     doc = fitz.open(stream=pdf_bytes, filetype="pdf")
     not_found = []
     for risk in risks:
-        color = COLORS.get(risk.level.value, COLORS["alto"])
-        found = False
         for page in doc:
-            # search_for falla con citas muy largas que cruzan líneas: probamos completa y luego el inicio
-            quads = page.search_for(risk.quote, quads=True) or page.search_for(risk.quote[:60], quads=True)
-            if not quads:
-                continue
-            found = True
-            box = quads[0].rect
-            for q in quads[1:]:
-                box |= q.rect
-            box = box + (-4, -1, 4, 1)
-            frame = page.add_rect_annot(box)
-            frame.set_colors(stroke=color)
-            frame.set_border(width=2)
-            laws = ", ".join(f"{r.law} art. {r.article}" for r in risk.legal_basis)
-            frame.set_info(title=f"Riesgo {risk.level.value}", content=f"{risk.title}\n{risk.explanation}\n{laws}")
-            frame.update()
-            break
-        if not found:
+            box = _find_box(page, risk.quote)
+            if box:
+                _draw(page, box, risk)
+                break
+        else:
             not_found.append(risk.clause_id)
     return doc.tobytes(), not_found
+
+
+def evidence(pdf_bytes: bytes, risk: Risk, dpi: int = 144) -> tuple[bytes, int, int] | None:
+    """Recorte PNG de la página donde aparece la cita, con su recuadro de color.
+    Sirve para que el usuario compruebe que el contrato sí lo dice. Devuelve (png, página, total) o None."""
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    for page in doc:
+        box = _find_box(page, risk.quote)
+        if not box:
+            continue
+        _draw(page, box, risk)
+        clip = fitz.Rect(page.rect.x0 + 24, box.y0 - 46, page.rect.x1 - 24, box.y1 + 46) & page.rect
+        pix = page.get_pixmap(dpi=dpi, clip=clip, annots=True)
+        return pix.tobytes("png"), page.number + 1, len(doc)
+    return None

@@ -176,6 +176,19 @@
       </section>
     </main>
 
+    <!-- Prueba: muestra el pedazo real del documento donde aparece la cláusula marcada -->
+    <dialog id="quote-modal" class="law-modal quote-modal">
+      <p class="eyebrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Así dice tu contrato</p>
+      <h3 id="quote-title"></h3>
+      <p id="quote-page" class="muted quote-page"></p>
+      <div id="quote-shot" class="quote-shot"><img id="quote-img" alt="Fragmento de tu contrato con la cláusula enmarcada"></div>
+      <blockquote id="quote-text" class="quote-text"></blockquote>
+      <div class="row">
+        <button id="quote-goto" class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg> Ver en la lista</button>
+        <button id="quote-close" class="btn primary">Entendido</button>
+      </div>
+    </dialog>
+
     <!-- Cuadro del artículo de ley (en la web se abre animado; en Deska se abre la ley oficial) -->
     <dialog id="law-modal" class="law-modal">
       <p class="eyebrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg> Fundamento legal</p>

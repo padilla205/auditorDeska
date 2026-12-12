@@ -337,3 +337,18 @@ pre { margin: 0; white-space: pre-wrap; font: 14px/1.6 var(--sans); background: 
 .btn.mini { margin-top: 8px; padding: 5px 12px; font-size: 12px; }
 .links { justify-content: center; gap: 4px; margin-top: 6px; }
 .links > * { flex: none; }
+
+/* ---------- "Ver en el contrato": prueba con el recorte real del documento ---------- */
+.see-quote { margin-top: 10px; }
+.quote-modal { width: min(520px, calc(100% - 24px)); }
+.quote-page { font-size: 13px; margin: -2px 0 10px; }
+.quote-shot { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 12px; }
+.quote-shot img { display: block; width: 100%; height: auto; }
+.quote-text { margin: 0 0 4px; padding: 12px 14px; border-radius: 14px; background: var(--red-wash); box-shadow: inset 3px 0 0 var(--red); font-size: 14px; font-weight: 500; }
+.quote-modal[data-level="medio"] .quote-text { background: var(--orange-wash); box-shadow: inset 3px 0 0 var(--orange); }
+.quote-modal[data-level="bajo"] .quote-text { background: var(--amber-wash); box-shadow: inset 3px 0 0 var(--amber); }
+mark.flash { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  mark.flash { animation: flash 1.6s ease-out both; }
+  @keyframes flash { 0%, 40% { outline-color: var(--red); } 100% { outline-color: transparent; } }
+}

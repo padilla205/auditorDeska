@@ -62,3 +62,14 @@ def test_budget_counter():
 
     usage = SimpleNamespace(input_tokens=60_000, output_tokens=15_000)
     assert abs(llm._cost("claude-haiku-5-5", usage) - 0.0135) < 1e-9
+
+
+def test_evidence_shows_where_contract_says_it():
+    """El botón 'Ver en el contrato' recibe un recorte PNG de la página con la cita."""
+    sample = open("../samples/contrato_desarrollo_app.txt", encoding="utf-8").read()
+    aid = client.post("/extract", data={"text": sample}).json()["analysis_id"]
+    risks = client.post("/risks", json={"analysis_id": aid, "user_role": "freelancer", "tone": "diplomatico"}).json()["risks"]
+    ev = client.get(f"/evidence/{aid}/0").json()
+    assert ev["found"] and ev["page"] == 1 and ev["image"].startswith("data:image/png;base64,")
+    assert ev["quote"] == risks[0]["quote"]
+    assert client.get(f"/evidence/{aid}/99").status_code == 404

@@ -221,7 +221,7 @@ function renderResults(clauses, risks, market) {
     const rs = byClause[c.id] || [];
     const level = ["alto", "medio", "bajo"].find((l) => rs.some((r) => r.level === l));
     let text = esc(c.text);
-    for (const r of rs) text = text.replace(esc(r.quote), `<mark class="m-${r.level}">${esc(r.quote)}</mark>`);
+    for (const r of rs) text = text.replace(esc(r.quote), `<mark id="q-${risks.risks.indexOf(r)}" class="m-${r.level}">${esc(r.quote)}</mark>`);
     const p = proposal[c.id];
     return `
       <article class="clause ${level ? "risk-" + level : ""}">
@@ -232,6 +232,7 @@ function renderResults(clauses, risks, market) {
             ${r.possibly_void ? `<span class="badge void">Posiblemente nula</span>` : ""}
             <strong class="note-title">${esc(r.title)}</strong>
             <p>${esc(r.explanation)}</p>
+            <button class="chip-btn see-quote" data-risk="${risks.risks.indexOf(r)}">${icon("search")} Ver en el contrato</button>
             <div class="laws">${r.legal_basis.map((l) =>
               `<button class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>
           </div>`).join("")}
@@ -270,6 +271,8 @@ $("only-risks").addEventListener("click", (e) => {
 });
 
 $("clauses").addEventListener("click", (e) => {
+  const sq = e.target.closest(".see-quote");
+  if (sq) return showEvidence(Number(sq.dataset.risk), sq);
   const cp = e.target.closest(".copy-prop");
   if (cp) {
     const p = state.proposals.find((x) => x.clause_id === cp.dataset.clause);
@@ -335,6 +338,50 @@ $("restart").addEventListener("click", () => {
   $("text").value = "";
   showError("");
   show("input");
+});
+
+// ---------- Prueba: "Ver en el contrato" ----------
+// Muestra el recorte real del documento (con su recuadro) para que el usuario compruebe que sí lo dice.
+async function showEvidence(i, origin) {
+  const r = state.risks[i];
+  if (!r) return;
+  const modal = $("quote-modal");
+  modal.dataset.risk = i;
+  modal.dataset.level = r.level;
+  $("quote-title").textContent = r.title;
+  $("quote-text").textContent = `“${r.quote}”`;
+  $("quote-page").textContent = "Buscando en tu documento…";
+  $("quote-shot").hidden = true;
+  $("quote-img").removeAttribute("src");
+  openModal(modal, origin);
+  try {
+    const ev = await api(`/evidence/${state.analysisId}/${i}`).then((x) => x.json());
+    if (modal.dataset.risk !== String(i)) return; // el usuario ya abrió otra
+    if (!ev.found) {
+      $("quote-page").textContent = "Esta es la frase exacta de tu contrato:";
+      return;
+    }
+    $("quote-page").textContent = `Página ${ev.page} de ${ev.pages} de tu documento`;
+    $("quote-img").onload = () => { $("quote-shot").hidden = false; };
+    $("quote-img").onerror = () => { $("quote-shot").hidden = true; };
+    $("quote-img").src = ev.image;
+  } catch {
+    $("quote-page").textContent = "Esta es la frase exacta de tu contrato:";
+  }
+}
+$("quote-close").addEventListener("click", () => closeModal($("quote-modal")));
+$("quote-modal").addEventListener("click", (e) => { if (e.target === $("quote-modal")) closeModal($("quote-modal")); });
+$("quote-modal").addEventListener("close", () => $("quote-modal").removeAttribute("style"));
+$("quote-goto").addEventListener("click", () => {
+  const mark = $("q-" + $("quote-modal").dataset.risk);
+  $("quote-modal").close();
+  $("quote-modal").removeAttribute("style");
+  if (!mark) return;
+  $("clauses").classList.remove("only-risks");
+  mark.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  mark.classList.remove("flash");
+  void mark.offsetWidth;
+  mark.classList.add("flash");
 });
 
 // ---------- Cuadro del artículo de ley (solo web) ----------

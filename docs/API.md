@@ -24,6 +24,7 @@ POST /extract → POST /risks → POST /market → POST /negotiate → (usuario 
 | POST | `/draft` | JSON `DraftRequest` | `{package: NegotiationPackage, steps}` |
 | GET | `/analysis/{id}` | | `AnalysisResult` completo |
 | GET | `/annotated/{id}` | | PDF con cláusulas **enmarcadas en rojo** |
+| GET | `/evidence/{id}/{i}` | | Prueba visual del riesgo `i` (posición en `risks`): `{found, quote, page, pages, image}`, donde `image` es un PNG `data:` del pedazo de página con la cita enmarcada. El panel lo muestra en "Ver en el contrato" |
 | GET | `/download/{id}` | | Contrato corregido `.docx` (después de `/draft`) |
 
 `StepRequest`: `{"analysis_id": "...", "user_role": "freelancer|agencia|pyme|arrendatario", "tone": "diplomatico|firme"}`

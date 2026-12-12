@@ -26,7 +26,7 @@ from app.agents.risk_detector import detect_risks
 from app.models.schemas import (
     AgentStep, AnalysisResult, Clause, DraftRequest, NegotiationPackage, StepRequest,
 )
-from app.services.pdf_annotator import annotate, text_to_pdf
+from app.services.pdf_annotator import annotate, evidence, text_to_pdf
 from app.services.llm import BUDGET_USD, MODEL, BudgetExceeded, spent_usd
 from app.services.pdf_extractor import extract_text, split_clauses
 
@@ -182,6 +182,25 @@ def analysis(analysis_id: str):
         counterproposals=a.get("counterproposals", []), market=a.get("market"),
         package=a.get("package"), steps=a["steps"],
     )
+
+
+@app.get("/evidence/{analysis_id}/{index}")
+def get_evidence(analysis_id: str, index: int):
+    """Prueba visual: recorte del documento donde aparece la cita del riesgo `index`, con su recuadro."""
+    import base64
+
+    a = _get(analysis_id)
+    risks = a.get("risks", [])
+    if not 0 <= index < len(risks):
+        raise HTTPException(404, "Ese riesgo no existe.")
+    risk = risks[index]
+    pdf = a["pdf"] or text_to_pdf(a["clauses"])
+    found = evidence(pdf, risk)
+    if not found:
+        return {"found": False, "quote": risk.quote, "page": None, "pages": None, "image": None}
+    png, page, pages = found
+    return {"found": True, "quote": risk.quote, "page": page, "pages": pages,
+            "image": "data:image/png;base64," + base64.b64encode(png).decode()}
 
 
 @app.get("/annotated/{analysis_id}")
