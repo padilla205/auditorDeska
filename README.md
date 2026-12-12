@@ -1,3 +1,11 @@
+# 🎬 ESTE ES EL VIDEO DE PRESENTACIÓN: [video/ContratoBlindado_video_presentacion.mp4](video/ContratoBlindado_video_presentacion.mp4)
+
+> **VER PRIMERO:** el video de presentación (1:58) está en la carpeta [`video/`](video/) de este repositorio.
+>
+> ⚠️ **Nota:** hubo un error con los links de entrega. Si algún enlace no abre, el video de presentación está aquí mismo, en [`video/ContratoBlindado_video_presentacion.mp4`](video/ContratoBlindado_video_presentacion.mp4).
+
+---
+
 # 🛡️ ContratoBlindado
 
 **Revisión de contratos para freelancers y PyMEs con referencias a leyes mexicanas. Panel para Deska.**
