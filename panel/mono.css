@@ -307,7 +307,7 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
   #view-input > section[data-i="2"] { grid-area: role; }
   #view-input > [data-i="3"] { grid-area: go; display: flex; align-items: center; gap: 18px; }
   #view-input > [data-i="3"] .btn { flex: 1; }
-  #view-input > [data-i="3"] .fineprint { margin: 0; flex: none; }
+  #view-input > [data-i="3"] .fineprint { margin: 0; flex: 0 1 420px; text-align: left; justify-content: flex-start; }
 
   /* Agentes: tres cuadros lado a lado */
   #view-progress { max-width: 1000px; }
