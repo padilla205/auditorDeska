@@ -59,7 +59,7 @@ const postJson = (path, body) =>
 // ---------- Utilidades de vista ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => (n == null ? "?" : "$" + Number(n).toLocaleString("es-MX"));
-const LEVEL = { alto: "Riesgo alto", medio: "Mejorable", bajo: "Detalle menor" };
+const LEVEL = { alto: "Riesgo alto", medio: "Riesgo medio", bajo: "Riesgo bajo" };
 const AGENT_LABEL = { detector: "Detector", mercado: "Mercado", negociador: "Negociador", redactor: "Redactor" };
 const STEP_OF = { input: "input", progress: "results", results: "results", final: "final" };
 const ORDER = ["input", "results", "final"];

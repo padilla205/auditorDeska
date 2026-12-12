@@ -1,0 +1,142 @@
+/* Propuesta 4 · "Monocromo preciso" aplicada al panel (capa encima de app.css).
+   La interfaz es gris (zinc, sin matiz) para que el ÚNICO color en pantalla sea el riesgo:
+   rojo, naranja, ámbar y verde, siempre con su etiqueta de texto. Valores de better-ui:
+   anillo de sombra sobre borde transparente y radios concéntricos.
+   Para volver al diseño anterior basta con quitar el <link> a mono.css en index.html. */
+
+:root {
+  --paper: oklch(0.985 0 0);
+  --bg: oklch(0.955 0 0);
+  --surface: oklch(1 0 0);
+  --surface-soft: oklch(0.975 0 0);
+  --ink: oklch(0.21 0 0);
+  --muted: oklch(0.45 0 0);
+  --faint: oklch(0.55 0 0);
+  --line: oklch(0.92 0 0);
+  --fill: oklch(0.967 0 0);
+  --fill-strong: oklch(0.92 0 0);
+
+  --red: oklch(0.577 0.245 27.325);
+  --red-text: oklch(0.505 0.213 27.518);
+  --red-wash: oklch(0.971 0.013 17.38);
+  --orange: oklch(0.646 0.222 41.116);
+  --orange-text: oklch(0.553 0.195 38.402);
+  --orange-wash: oklch(0.98 0.016 73.684);
+  --amber: oklch(0.769 0.188 70.08);
+  --amber-text: oklch(0.473 0.137 46.201);
+  --amber-wash: oklch(0.987 0.022 95.277);
+  --green: oklch(0.627 0.194 149.214);
+  --green-text: oklch(0.527 0.154 150.069);
+  --green-wash: oklch(0.982 0.018 155.826);
+
+  --shadow-sm: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04);
+  --shadow-md: 0 0 0 1px oklch(0 0 0 / .08), 0 1px 2px -1px oklch(0 0 0 / .08), 0 8px 24px -4px oklch(0 0 0 / .08);
+  --r: 20px;
+  --r-inner: 12px;
+  --r-btn: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(0.2 0 0);
+    --bg: oklch(0.145 0 0);
+    --surface: oklch(0.205 0 0);
+    --surface-soft: oklch(0.235 0 0);
+    --ink: oklch(0.96 0 0);
+    --muted: oklch(0.72 0 0);
+    --faint: oklch(0.6 0 0);
+    --line: oklch(0.3 0 0);
+    --fill: oklch(0.26 0 0);
+    --fill-strong: oklch(0.32 0 0);
+    --red: oklch(0.7 0.19 22);
+    --red-text: oklch(0.78 0.14 22);
+    --red-wash: oklch(0.26 0.05 22);
+    --orange: oklch(0.75 0.17 50);
+    --orange-text: oklch(0.82 0.13 55);
+    --orange-wash: oklch(0.27 0.05 50);
+    --amber: oklch(0.84 0.16 85);
+    --amber-text: oklch(0.88 0.12 90);
+    --amber-wash: oklch(0.27 0.05 85);
+    --green: oklch(0.75 0.17 150);
+    --green-text: oklch(0.82 0.13 150);
+    --green-wash: oklch(0.25 0.05 150);
+    --shadow-sm: 0 0 0 1px oklch(1 0 0 / .08), 0 1px 2px oklch(0 0 0 / .4);
+    --shadow-md: 0 0 0 1px oklch(1 0 0 / .1), 0 10px 28px oklch(0 0 0 / .5);
+  }
+}
+
+/* Fondo: sin brillos ni color; líneas y objetos casi imperceptibles */
+.bg-glow { display: none; }
+.bg-lines { opacity: .35; }
+.bg-lines::after { display: none; }
+.float { --c: var(--faint) !important; opacity: .16 !important; }
+
+/* Tipografía más sobria: menos peso en títulos y sin rojo decorativo */
+.hero h2 { font-weight: 700; letter-spacing: -0.02em; }
+.hero h2 em { color: var(--ink); }
+.eyebrow { color: var(--muted); }
+.section-title .i, .message h3 .i, .agents li strong .i, .missing-item .clause-num { color: var(--ink); }
+.section-title .n { background: var(--fill); color: var(--ink); }
+
+/* Barra superior y pasos: sin píldora, con conectores */
+.steps { background: transparent; box-shadow: none; padding: 0; gap: 8px; }
+.steps li { padding: 0; background: transparent !important; color: var(--muted); }
+.steps li + li::before { content: ""; width: 12px; height: 1px; background: var(--fill-strong); margin-right: 2px; }
+.steps li span { background: transparent; box-shadow: inset 0 0 0 1px var(--fill-strong); color: var(--muted); }
+.steps li[aria-current="step"] { color: var(--ink); }
+.steps li[aria-current="step"] span { background: var(--ink); color: var(--surface); box-shadow: none; }
+.steps li.done { color: var(--muted); }
+.steps li.done span { background: var(--fill); color: var(--ink); box-shadow: none; }
+
+/* Superficies */
+.section, .card, .verdict-card, .market { border-radius: var(--r); box-shadow: var(--shadow-sm); background: var(--surface); }
+.paper { border-radius: 16px; background: transparent; padding: 0; }
+.drop { border-radius: var(--r-inner); background: var(--surface-soft); border-color: var(--fill-strong); }
+.drop.over { background: var(--fill); border-color: var(--ink); }
+.drop-icon { stroke: var(--ink); }
+textarea, select { border-radius: var(--r-btn); border-color: oklch(0.64 0 0 / .55); }
+
+/* Botones: rectángulos de 8px, negro como acción principal */
+.btn, .link-btn, .chip-btn, .icon-btn { border-radius: var(--r-btn) !important; }
+.btn.primary { background: var(--ink); color: var(--surface); }
+@media (hover: hover) { .btn.primary:not(:disabled):hover { background: color-mix(in srgb, var(--ink) 86%, var(--surface)); } }
+.btn.ghost, .chip-btn { background: var(--surface); box-shadow: var(--shadow-sm); }
+.chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.link-btn { color: var(--ink); }
+.btn.whatsapp { background: var(--ink); color: var(--surface); }
+
+/* Cláusulas: tarjeta neutra; el color solo marca el riesgo */
+.clause { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-sm); }
+.clause.risk-alto { box-shadow: inset 0 0 0 1.5px var(--red), var(--shadow-sm); background: var(--surface); }
+.clause.risk-medio { box-shadow: inset 0 0 0 1.5px var(--orange), var(--shadow-sm); }
+.clause.risk-bajo { box-shadow: inset 0 0 0 1.5px var(--amber), var(--shadow-sm); }
+.note { background: var(--surface-soft); box-shadow: none; border-radius: var(--r-inner); }
+.proposal-card { border-radius: var(--r-inner); }
+.law { border-radius: 6px; background: var(--surface); }
+.law .i { color: var(--muted); }
+.badge { border-radius: 6px; }
+.missing-item { background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--green) 55%, transparent), var(--shadow-sm); border-radius: 16px; }
+
+/* Agentes: lista sobria y barra de progreso negra */
+.agents li { border-radius: 16px; }
+.progress-track { background: var(--fill-strong); border-radius: 999px; }
+.progress-bar { background: var(--ink) !important; }
+
+/* Calificación y mercado: tinta negra, el color queda en el veredicto */
+.server-status { border-radius: var(--r-btn); }
+.alert { border-radius: var(--r-inner); }
+
+/* Pantalla final, chat y ventanas: misma piel */
+.check { background: var(--fill); color: var(--ink); }
+.bubble { border-radius: 14px; }
+.bubble.them { background: var(--surface-soft); }
+.bubble.you { background: var(--fill); }
+.bubble.you .who { color: var(--ink); }
+pre { border-radius: var(--r-inner); background: var(--surface-soft); }
+.law-modal, .quote-modal { border-radius: var(--r); box-shadow: var(--shadow-md); }
+.quote-shot { border-radius: var(--r-inner); }
+.actionbar-card { border-radius: var(--r); }
+
+/* Sin rojo decorativo: el rojo queda solo para el riesgo */
+.pill-action { background: var(--surface) !important; color: var(--ink) !important; box-shadow: var(--shadow-sm); border-radius: var(--r-btn) !important; }
+.choice .i, .pillars .i, .chip .i, .eyebrow .i { color: var(--ink) !important; }
+.choice[aria-pressed="true"], .choice.active, .choice:has(input:checked) { border-color: var(--ink); }

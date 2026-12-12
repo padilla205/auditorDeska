@@ -7,6 +7,7 @@
   <title>ContratoBlindado</title>
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="mono.css">
   <!-- SDK de Deska: lo sirve Deska. Fuera de Deska no existe y app.js usa alternativas del navegador. -->
   <script src="/__deska/sdk.js"></script>
   <script src="config.js"></script>
@@ -90,7 +91,7 @@
           </div>
 
           <div class="or"><span>o pega el texto aquí</span></div>
-          <textarea id="text" rows="4" placeholder="Pega las cláusulas del contrato o cuéntanos el acuerdo (ej. monto, entregas y condiciones)…"></textarea>
+          <textarea id="text" rows="4" placeholder="Pega el contrato o describe el acuerdo: monto, entregas y condiciones."></textarea>
           <p id="input-hint" class="input-hint" aria-live="polite"></p>
         </section>
 
@@ -196,7 +197,7 @@
             <span class="state">En espera</span>
           </li>
         </ol>
-        <p class="fineprint" data-i="4">Esto suele tomar solo unos segundos.</p>
+        <p class="fineprint" data-i="4">Suele tardar unos segundos.</p>
         <ul id="log" class="sr-only" aria-live="polite"></ul>
       </section>
 
@@ -231,12 +232,12 @@
           <div class="section-head">
             <h3 class="section-title"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Revisa cada cláusula</h3>
           </div>
-          <p class="muted hint">Activamos los cambios sugeridos para protegerte. Puedes apagar los que prefieras dejar igual.</p>
+          <p class="muted hint">Todos los cambios vienen activados. Apaga los que quieras dejar igual.</p>
 
           <div class="legend" aria-label="Significado de colores">
             <span class="dot alto">Riesgo alto</span>
-            <span class="dot medio">Mejorable</span>
-            <span class="dot bajo">Detalle menor</span>
+            <span class="dot medio">Riesgo medio</span>
+            <span class="dot bajo">Riesgo bajo</span>
             <span class="dot ok">Sin problema</span>
           </div>
 
@@ -273,7 +274,7 @@
               </button>
               <button id="pdf-marked" class="btn ghost" type="button">
                 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-                <span>PDF marcado en rojo</span>
+                <span>PDF marcado</span>
               </button>
             </div>
           </div>
