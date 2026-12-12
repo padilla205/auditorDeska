@@ -420,6 +420,7 @@ function renderResults(clauses, risks, market) {
   $("only-risks").setAttribute("aria-pressed", "false");
   $("only-risks").querySelector("span").textContent = `Solo con riesgo (${riskyClausesCount})`;
   renderMissing();
+  setupTabs();
   $("only-risks").hidden = riskyClausesCount === 0 || riskyClausesCount === clauses.length;
   $("toggle-all").hidden = state.proposals.length === 0;
   updateDraftCount();
@@ -615,6 +616,7 @@ $("quote-x").addEventListener("click", () => closeModal($("quote-modal")));
 $("quote-modal").addEventListener("click", (e) => { if (e.target === $("quote-modal")) closeModal($("quote-modal")); });
 $("quote-modal").addEventListener("close", () => $("quote-modal").removeAttribute("style"));
 $("quote-goto").addEventListener("click", () => {
+  showTab("clauses");
   const mark = $("q-" + $("quote-modal").dataset.risk);
   $("quote-modal").close();
   $("quote-modal").removeAttribute("style");
@@ -636,6 +638,41 @@ $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("s
 
 // Entrada de la primera pantalla
 replay($("view-input"));
+
+// ---------- Pestañas de resultados (Cláusulas / Precio / Faltan) ----------
+// Solo muestran u ocultan secciones que ya existen (clase .tab-off); no cambian cómo se generan.
+const TABS = { clauses: "panel-clauses", market: "market", missing: "missing-section" };
+function showTab(name, focus = false) {
+  for (const [key, panel] of Object.entries(TABS)) {
+    const on = key === name;
+    $(panel).classList.toggle("tab-off", !on);
+    const tab = $("tab-" + key);
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
+    if (on && focus) tab.focus();
+  }
+  replay($(TABS[name]));
+}
+function setupTabs() {
+  const risky = new Set(state.risks.map((r) => r.clause_id)).size;
+  $("tab-count-clauses").textContent = risky || "";
+  const nMissing = $("missing").querySelectorAll(".missing-item").length;
+  $("tab-count-missing").textContent = nMissing || "";
+  $("tab-market").hidden = $("market").hidden;          // sin datos de mercado no hay pestaña
+  $("tab-missing").hidden = nMissing === 0;
+  showTab("clauses");
+}
+document.querySelector(".tabs").addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-tab]");
+  if (tab) showTab(tab.dataset.tab);
+});
+document.querySelector(".tabs").addEventListener("keydown", (e) => {
+  if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+  const tabs = [...document.querySelectorAll(".tabs [data-tab]")].filter((x) => !x.hidden);
+  const i = tabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
+  const next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+  showTab(next.dataset.tab, true);
+});
 
 // ---------- Ensaya la negociación ----------
 // Un agente responde como la otra parte (objeciones probables) y te da la respuesta con argumento.

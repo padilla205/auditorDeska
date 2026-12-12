@@ -140,3 +140,16 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
 .pill-action { background: var(--surface) !important; color: var(--ink) !important; box-shadow: var(--shadow-sm); border-radius: var(--r-btn) !important; }
 .choice .i, .pillars .i, .chip .i, .eyebrow .i { color: var(--ink) !important; }
 .choice[aria-pressed="true"], .choice.active, .choice:has(input:checked) { border-color: var(--ink); }
+
+/* ---------- Pestañas de resultados (control segmentado) ---------- */
+.tabs { display: flex; gap: 2px; padding: 3px; margin: 0 0 14px; border-radius: 11px; background: var(--fill-strong); }
+.tabs [data-tab] { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out; }
+.tabs [data-tab][hidden] { display: none; }
+.tabs [aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.tabs [data-tab]:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (hover: hover) { .tabs [aria-selected="false"]:hover { color: var(--ink); } }
+.tab-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab-count:empty { display: none; }
+.tab-off { display: none !important; }
