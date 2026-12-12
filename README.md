@@ -6,6 +6,8 @@ Arrastras el PDF de tu contrato (o cuentas tu situación) y un equipo de agentes
 marca en **rojo** las cláusulas abusivas con el artículo de ley que te protege, compara tu precio con el
 mercado, redacta la contrapropuesta exacta y te entrega el contrato corregido más el WhatsApp para tu cliente.
 
+> 🌐 **Demo en vivo:** https://auditordeska-panel.vercel.app/
+>
 > Proyecto del [Deskathon](https://deskathon.deska.dev/) (10-12 dic 2026), tema "Agentes para todos".
 
 ---

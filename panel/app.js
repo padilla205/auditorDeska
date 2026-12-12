@@ -30,7 +30,12 @@ function notify(title, body) {
 
 // ---------- API ----------
 async function api(path, options = {}) {
-  const res = await fetch(API + path, options);
+  let res;
+  try {
+    res = await fetch(API + path, options);
+  } catch {
+    throw new Error("no hay conexión con el servidor. Si es la primera vez en un rato, espera un minuto (se está despertando) y vuelve a intentar.");
+  }
   if (!res.ok) {
     const detail = await res.json().then((j) => j.detail).catch(() => res.statusText);
     throw new Error(detail || "Error del servidor");
