@@ -121,7 +121,7 @@ Contratos de prueba con cláusulas abusivas: `samples/contrato_desarrollo_app.tx
 5. Prueba con los 3 contratos de `samples/` desde http://localhost:8000/docs.
 
 ## Documentos del repo
-- `PLAN.md`: cronograma hasta la entrega, tareas por persona, guion del video y checklist de entrega.
+- `docs/PLAN.md`: cronograma hasta la entrega, tareas por persona, guion del video y checklist de entrega.
 - `CONTRIBUTING.md`: flujo de git.
 - `docs/API.md`: endpoints y formatos.
 - `docs/LEYES_MX.md`: guía de cláusula → ley.
