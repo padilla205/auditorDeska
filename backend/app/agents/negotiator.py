@@ -1,4 +1,4 @@
-"""Responsable: alanem. Agente Negociador.
+"""Responsable: gosum. Agente Negociador.
 
 Por cada riesgo, redacta la contrapropuesta exacta de la cláusula y el argumento para defenderla.
 """

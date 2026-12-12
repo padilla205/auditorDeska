@@ -1,6 +1,6 @@
 # Frontend (Next.js): panel de Deska
 
-Responsable: por asignar. En tu branch `feature/frontend`, inicializa el proyecto aquí:
+Responsable: alanem. En tu rama `alanem/frontend`, inicializa el proyecto aquí:
 
 ```bash
 cd frontend

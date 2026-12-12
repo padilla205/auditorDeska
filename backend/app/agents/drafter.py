@@ -1,4 +1,4 @@
-"""Responsable: alanem. Agente Redactor.
+"""Responsable: chinaski. Agente Redactor.
 
 Arma el contrato corregido con las contrapropuestas que el usuario aceptó, más el
 correo y el mensaje de WhatsApp diplomáticos para el cliente.

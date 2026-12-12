@@ -5,16 +5,15 @@
 |---|---|
 | `main` | Solo versiones que funcionan (la demo). Nadie hace push directo. |
 | `develop` | Integración. Aquí se juntan los avances de todos. |
-| `chinaski/backend` | chinaski: API, PDF, orquestación |
-| `gosum/risk-detector` | gosum: Agente Detector de Riesgos |
-| `alanem/negotiator-drafter` | alanem: Agentes Negociador y Redactor |
-| `feature/frontend` | (por asignar): panel en Next.js |
+| `chinaski/backend` | chinaski: API, PDF, orquestación y Agente Redactor |
+| `gosum/agents` | gosum: Agentes Detector de Riesgos y Negociador |
+| `alanem/frontend` | alanem: panel en Next.js |
 
 ## Flujo diario
 ```bash
 git clone https://github.com/padilla205/auditorDeska.git
 cd auditorDeska
-git checkout <tu-rama>      # ej. gosum/risk-detector
+git checkout <tu-rama>      # ej. gosum/agents
 
 # antes de empezar, trae lo último de develop
 git pull origin develop
