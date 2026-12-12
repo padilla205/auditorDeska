@@ -4,6 +4,8 @@
 > Nadie presenta en vivo: el jurado solo ve **el video (máximo 2 min) y el repo**.
 > Regla de oro: **a las 2:00 a.m. el flujo completo funciona con IA real**, aunque se vea feo. Después se pule.
 
+> 🤖 **Antes de empezar, dile a tu IA que lea [AGENTS.md](AGENTS.md)** (Claude Code y Codex lo leen solos). Skills recomendadas por persona: [docs/SKILLS.md](docs/SKILLS.md).
+
 ## Qué ya está hecho (no lo rehagan)
 
 - ✅ Backend con todos los endpoints y **modo mock**: si un agente no está listo, responde con datos de ejemplo. El panel ya funciona de principio a fin.

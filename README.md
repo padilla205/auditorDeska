@@ -125,7 +125,7 @@ Claude Haiku 5.5 (Anthropic) con uso de herramientas · FastAPI · PyMuPDF · py
 | **gosum** | Agentes Detector de Riesgos, Negociador y Mercado |
 | **alanem** | Panel de Deska, diseño, video y estudio de mercado |
 
-Plan de trabajo: [PLAN.md](PLAN.md) · Cómo colaborar: [CONTRIBUTING.md](CONTRIBUTING.md)
+Plan de trabajo: [PLAN.md](PLAN.md) · Cómo colaborar: [CONTRIBUTING.md](CONTRIBUTING.md) · Contexto para asistentes de IA: [AGENTS.md](AGENTS.md) · Skills recomendadas: [docs/SKILLS.md](docs/SKILLS.md)
 
 ## Aviso legal
 
