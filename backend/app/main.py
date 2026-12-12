@@ -58,7 +58,13 @@ def _real_or_mock(fn, *args):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "mock": FORCE_MOCK}
+    # Solo dice si hay clave y qué modelo se usa; nunca muestra la clave.
+    return {
+        "status": "ok",
+        "mock": FORCE_MOCK,
+        "ai_key_configured": bool(os.getenv("ANTHROPIC_API_KEY")),
+        "model": os.getenv("CLAUDE_MODEL", "claude-haiku-5-5"),
+    }
 
 
 @app.post("/extract")
