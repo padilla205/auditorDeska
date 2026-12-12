@@ -2,6 +2,8 @@
 // Funciona dentro de Deska (window.deska) y en un navegador normal (alternativas abajo).
 // Formatos de datos: docs/API.md y backend/app/mock_response.json.
 
+import { enableWebModal, openModal, closeModal } from "./web-modal.js";
+
 const API = window.API_URL;
 const $ = (id) => document.getElementById(id);
 const state = { file: null, analysisId: null, risks: [], proposals: [], pkg: null };
@@ -9,6 +11,7 @@ const state = { file: null, analysisId: null, risks: [], proposals: [], pkg: nul
 // ---------- Deska o navegador ----------
 const inDeska = typeof window.deska !== "undefined";
 if (inDeska) await window.deska.ready();
+else enableWebModal(); // animación del cuadro de leyes solo en la web
 
 async function saveFile(blob, name) {
   if (inDeska) return window.deska.files.save(blob, name); // en Deska las descargas normales están bloqueadas
@@ -155,7 +158,7 @@ function renderResults(clauses, risks, market) {
             <b>${r.possibly_void ? "⚠️ Posiblemente nula · " : ""}${esc(r.title)}</b>
             <p>${esc(r.explanation)}</p>
             <div class="laws">${r.legal_basis.map((l) =>
-              `<button class="law" data-url="${esc(l.url)}" title="${esc(l.summary)}">${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>
+              `<button class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>
           </div>`).join("")}
         ${p ? `
           <label class="proposal">
@@ -169,8 +172,14 @@ function groupBy(list) {
   return list.reduce((acc, r) => ((acc[r.clause_id] ||= []).push(r), acc), {});
 }
 $("clauses").addEventListener("click", (e) => {
-  const url = e.target.closest(".law")?.dataset.url;
-  if (url) openUrl(url);
+  const chip = e.target.closest(".law");
+  if (!chip) return;
+  if (inDeska) return openUrl(chip.dataset.url); // en Deska: abre la ley oficial
+  // En la web: cuadro animado con el artículo
+  $("law-title").textContent = `${chip.dataset.law}, artículo ${chip.dataset.article}`;
+  $("law-summary").textContent = chip.dataset.summary;
+  $("law-modal").dataset.url = chip.dataset.url;
+  openModal($("law-modal"), chip);
 });
 
 $("pdf-marked").addEventListener("click", () => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf"));
@@ -212,3 +221,9 @@ $("restart").addEventListener("click", () => {
   $("text").value = "";
   show("input");
 });
+
+// ---------- Cuadro del artículo de ley (solo web) ----------
+$("law-close").addEventListener("click", () => closeModal($("law-modal")));
+$("law-open").addEventListener("click", () => openUrl($("law-modal").dataset.url));
+$("law-modal").addEventListener("click", (e) => { if (e.target === $("law-modal")) closeModal($("law-modal")); });
+$("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("style"));

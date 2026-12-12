@@ -60,3 +60,20 @@ button.law { width: auto; margin: 0; padding: 2px 8px; font-size: 11px; border-r
 .proposal input { margin-top: 3px; }
 pre { white-space: pre-wrap; font: inherit; background: var(--card); padding: 10px; border-radius: 8px; margin: 0; }
 footer { margin-top: 20px; font-size: 11px; text-align: center; }
+
+/* Cuadro del artículo de ley. Animación adaptada de PrettyModal (srdavo, MIT); solo se usa en la web. */
+.law-modal { border: none; border-radius: 20px; padding: 20px; width: min(420px, calc(100% - 32px)); background: var(--bg); color: var(--fg); box-shadow: 0 20px 60px rgb(0 0 0 / .25); }
+.law-modal h3 { margin: 6px 0 8px; font-size: 16px; }
+.law-modal::backdrop { background: rgb(0 0 0 / .35); }
+.law-modal .row button { margin-top: 12px; }
+.pretty-modal-opening { animation: pretty-modal-opening 500ms cubic-bezier(.56,.27,0,1); }
+@keyframes pretty-modal-opening { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+.pretty-modal-closing {
+  animation: pretty-modal-closing-radius 500ms cubic-bezier(.56,.27,0,1),
+             pretty-modal-closing-blur 500ms cubic-bezier(.37,.35,0,1),
+             pretty-modal-closing-fade 700ms cubic-bezier(.56,.27,0,1);
+}
+@keyframes pretty-modal-closing-radius { to { border-radius: 400px; } }
+@keyframes pretty-modal-closing-blur { from { filter: blur(0); } to { filter: blur(32px); } }
+@keyframes pretty-modal-closing-fade { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pretty-modal-opening, .pretty-modal-closing { animation: none; } }

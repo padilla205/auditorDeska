@@ -85,6 +85,7 @@ Un panel de Deska es una **carpeta estática** con `panel.json`. Por eso:
 - El backend debe ser https y su host debe estar en `network` de `panel.json`. La URL está en `panel/config.js`.
 - No cambies los `id` del HTML ni las llamadas a la API sin actualizar `app.js`.
 - Escapa siempre el texto de la API con `esc()` antes de meterlo en `innerHTML`.
+- `panel/web-modal.js` (adaptado de PrettyModal, MIT) anima el cuadro del artículo de ley **solo en la web**: carga GSAP desde `panel/vendor/` cuando no está en Deska. En Deska, el botón de ley abre la ley oficial. No cargues GSAP dentro de Deska.
 - Las cláusulas de riesgo alto llevan **recuadro rojo** y conviene que tengan también una etiqueta de texto (no solo color).
 
 ### Git
