@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisa tu contrato con leyes mexicanas: marca en rojo lo abusivo y redacta tu contrapropuesta.">
   <title>ContratoBlindado</title>
+  <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="app.css">
   <!-- SDK de Deska: lo sirve Deska. Fuera de Deska no existe y app.js usa alternativas del navegador. -->
   <script src="/__deska/sdk.js"></script>
@@ -11,96 +13,157 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header>
-    <img src="icon.svg" alt="" width="28" height="28">
-    <div>
-      <h1>ContratoBlindado</h1>
-      <p class="muted">Revisa tu contrato con leyes mexicanas antes de firmar</p>
-    </div>
-  </header>
-  <p id="error" class="error" hidden></p>
+  <!-- Sin atributos style="" en el HTML: la política de seguridad de Deska los bloquea. El escalonado usa data-i + CSS. -->
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="30" height="30">
+        <div>
+          <h1>ContratoBlindado</h1>
+          <p class="tagline">Firma tranquilo.</p>
+        </div>
+      </div>
+      <ol class="steps" aria-label="Progreso">
+        <li data-step="input" aria-current="step"><span>1</span> Sube</li>
+        <li data-step="results"><span>2</span> Revisa</li>
+        <li data-step="final"><span>3</span> Envía</li>
+      </ol>
+    </header>
 
-  <!-- 1. Subir contrato -->
-  <section id="view-input">
-    <label id="drop" class="drop" tabindex="0">
-      <input id="file" type="file" accept="application/pdf" hidden>
-      <strong>Arrastra aquí el PDF del contrato</strong>
-      <span class="muted">o haz clic para elegirlo</span>
-      <span id="file-name" class="file-name"></span>
-    </label>
-    <p class="or">o pega el texto / cuéntanos tu situación</p>
-    <textarea id="text" rows="5" placeholder="Me quieren contratar para desarrollar una app por $35,000 MXN, pero dicen que el código es suyo desde el día uno y me pagan hasta que ellos aprueben…"></textarea>
-    <div class="row">
-      <label>Soy
-        <select id="role">
-          <option value="freelancer">Freelancer</option>
-          <option value="agencia">Agencia</option>
-          <option value="pyme">PyME</option>
-          <option value="arrendatario">Arrendatario</option>
-        </select>
-      </label>
-      <label>Tono
-        <select id="tone">
-          <option value="diplomatico">Diplomático</option>
-          <option value="firme">Firme</option>
-        </select>
-      </label>
-    </div>
-    <button id="analyze" class="primary">Revisar contrato</button>
-  </section>
+    <p id="error" class="alert" role="alert" hidden></p>
 
-  <!-- 2. Agentes trabajando -->
-  <section id="view-progress" hidden>
-    <h2>Tus agentes están trabajando</h2>
-    <ol id="agents" class="agents">
-      <li data-agent="detector">🔍 Detector de Riesgos</li>
-      <li data-agent="mercado">📊 Agente de Mercado</li>
-      <li data-agent="negociador">🤝 Negociador</li>
-    </ol>
-    <ul id="log" class="log"></ul>
-  </section>
+    <main>
+      <!-- 1. Subir contrato -->
+      <section id="view-input" class="view">
+        <div class="hero" data-i="0">
+          <p class="eyebrow">Auditor de contratos · Leyes mexicanas</p>
+          <h2>¿Te mandaron un contrato?<br><em>Revísalo antes de firmar.</em></h2>
+          <p class="lede">Cuatro agentes de IA marcan en rojo lo abusivo, te dicen qué ley te protege y te dan el mensaje listo para tu cliente.</p>
+        </div>
 
-  <!-- 3. Resultados -->
-  <section id="view-results" hidden>
-    <div class="score-card">
-      <div id="score" class="score"></div>
-      <p id="summary"></p>
-    </div>
-    <div id="market" class="card"></div>
-    <h2>Tu contrato</h2>
-    <p class="muted">Las cláusulas peligrosas están enmarcadas en <b class="red">rojo</b>. Marca las contrapropuestas que quieres enviar.</p>
-    <div id="clauses"></div>
-    <button id="make-draft" class="primary">Generar contrato corregido</button>
-    <button id="pdf-marked" class="secondary">Descargar PDF marcado en rojo</button>
-  </section>
+        <label id="drop" class="drop" tabindex="0" data-i="1">
+          <input id="file" type="file" accept="application/pdf" hidden>
+          <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+          <strong>Arrastra aquí el PDF del contrato</strong>
+          <span class="muted">o haz clic para elegirlo · máximo 5 MB</span>
+          <span id="file-name" class="file-name"></span>
+        </label>
 
-  <!-- 4. Listo para enviar -->
-  <section id="view-final" hidden>
-    <h2>Listo para enviar ✅</h2>
-    <button id="dl-docx" class="primary">Descargar contrato corregido (Word)</button>
-    <h3>Correo</h3>
-    <pre id="email"></pre>
-    <button id="copy-email" class="secondary">Copiar correo</button>
-    <h3>WhatsApp</h3>
-    <pre id="whatsapp"></pre>
-    <div class="row">
-      <button id="copy-wa" class="secondary">Copiar</button>
-      <button id="send-wa" class="whatsapp">Enviar por WhatsApp</button>
-    </div>
-    <button id="restart" class="link">Revisar otro contrato</button>
-  </section>
+        <div class="or" data-i="2"><span>o pega el texto · cuéntanos tu situación</span></div>
+        <textarea id="text" rows="5" data-i="2" placeholder="Me quieren contratar para desarrollar una app por $35,000 MXN, pero dicen que el código es suyo desde el día uno y me pagan hasta que ellos aprueben…"></textarea>
+        <button id="example" class="link-btn" type="button" data-i="2">✨ Probar con un contrato de ejemplo</button>
 
-  <!-- Cuadro del artículo de ley (en la web se abre animado; en Deska se abre la ley oficial) -->
-  <dialog id="law-modal" class="law-modal">
-    <p class="muted small">⚖️ Fundamento legal</p>
-    <h3 id="law-title"></h3>
-    <p id="law-summary"></p>
-    <div class="row">
-      <button id="law-open" class="secondary">Ver ley oficial</button>
-      <button id="law-close" class="primary">Entendido</button>
-    </div>
-  </dialog>
+        <div class="row" data-i="3">
+          <label class="field">Soy
+            <select id="role">
+              <option value="freelancer">Freelancer</option>
+              <option value="agencia">Agencia</option>
+              <option value="pyme">PyME</option>
+              <option value="arrendatario">Arrendatario</option>
+            </select>
+          </label>
+          <label class="field">Tono del mensaje
+            <select id="tone">
+              <option value="diplomatico">Diplomático</option>
+              <option value="firme">Firme</option>
+            </select>
+          </label>
+        </div>
+        <button id="analyze" class="btn primary big" data-i="3">Revisar mi contrato</button>
+        <p class="fineprint" data-i="3">🔒 Tu contrato solo se usa para este análisis.</p>
+      </section>
 
-  <footer class="muted">Herramienta de apoyo. No sustituye la asesoría de un abogado.</footer>
+      <!-- 2. Agentes trabajando -->
+      <section id="view-progress" class="view" hidden>
+        <div class="hero compact" data-i="0">
+          <p class="eyebrow">Analizando</p>
+          <h2>Tus agentes están revisando el contrato</h2>
+        </div>
+        <ol id="agents" class="agents">
+          <li data-agent="detector" data-i="1">
+            <span class="status" aria-hidden="true"></span>
+            <div><strong>🔍 Detector de Riesgos</strong><p>Busca cláusulas abusivas y consulta la ley mexicana</p><ul class="agent-log"></ul></div>
+            <span class="state">En espera</span>
+          </li>
+          <li data-agent="mercado" data-i="2">
+            <span class="status" aria-hidden="true"></span>
+            <div><strong>📊 Agente de Mercado</strong><p>Compara tu precio con lo normal en México</p><ul class="agent-log"></ul></div>
+            <span class="state">En espera</span>
+          </li>
+          <li data-agent="negociador" data-i="3">
+            <span class="status" aria-hidden="true"></span>
+            <div><strong>🤝 Negociador</strong><p>Redacta una versión justa de cada cláusula</p><ul class="agent-log"></ul></div>
+            <span class="state">En espera</span>
+          </li>
+        </ol>
+        <ul id="log" class="sr-only" aria-live="polite"></ul>
+      </section>
+
+      <!-- 3. Resultados -->
+      <section id="view-results" class="view" hidden>
+        <div class="verdict card" data-i="0">
+          <div id="score" class="score" role="img"></div>
+          <div>
+            <p id="verdict-title" class="verdict-title"></p>
+            <p id="summary" class="summary"></p>
+            <div id="counts" class="counts"></div>
+          </div>
+        </div>
+
+        <div id="market" class="card market" data-i="1" hidden></div>
+
+        <div class="doc-head" data-i="2">
+          <h2>Tu contrato, revisado</h2>
+          <p class="muted">Lo marcado en <b class="ink-red">rojo</b> es lo que te perjudica. Elige qué cambios quieres pedir.</p>
+        </div>
+        <div id="clauses" class="paper" data-i="2"></div>
+
+        <div class="actionbar">
+          <button id="make-draft" class="btn primary big">Generar contrato corregido</button>
+          <button id="pdf-marked" class="btn ghost">⬇ PDF marcado en rojo</button>
+        </div>
+      </section>
+
+      <!-- 4. Listo para enviar -->
+      <section id="view-final" class="view" hidden>
+        <div class="hero compact success" data-i="0">
+          <span class="check" aria-hidden="true">✓</span>
+          <h2>Listo para enviar</h2>
+          <p class="lede">El Redactor armó tu contrato corregido y el mensaje para tu cliente.</p>
+        </div>
+        <button id="dl-docx" class="btn primary big" data-i="1">⬇ Descargar contrato corregido (Word)</button>
+
+        <article class="card message" data-i="2">
+          <header><h3>💬 WhatsApp</h3>
+            <button id="copy-wa" class="btn icon-btn" aria-label="Copiar mensaje de WhatsApp"><span class="i-copy">Copiar</span><span class="i-done">✓ Copiado</span></button>
+          </header>
+          <pre id="whatsapp"></pre>
+          <button id="send-wa" class="btn whatsapp">Enviar por WhatsApp</button>
+        </article>
+
+        <article class="card message" data-i="3">
+          <header><h3>✉️ Correo</h3>
+            <button id="copy-email" class="btn icon-btn" aria-label="Copiar correo"><span class="i-copy">Copiar</span><span class="i-done">✓ Copiado</span></button>
+          </header>
+          <pre id="email"></pre>
+        </article>
+
+        <button id="restart" class="link-btn" data-i="4">↺ Revisar otro contrato</button>
+      </section>
+    </main>
+
+    <!-- Cuadro del artículo de ley (en la web se abre animado; en Deska se abre la ley oficial) -->
+    <dialog id="law-modal" class="law-modal">
+      <p class="eyebrow">⚖️ Fundamento legal</p>
+      <h3 id="law-title"></h3>
+      <p id="law-summary"></p>
+      <div class="row">
+        <button id="law-open" class="btn ghost">Ver ley oficial</button>
+        <button id="law-close" class="btn primary">Entendido</button>
+      </div>
+    </dialog>
+
+    <footer class="footer">Herramienta de apoyo con leyes mexicanas vigentes. No sustituye la asesoría de un abogado.</footer>
+  </div>
 </body>
 </html>
