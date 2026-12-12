@@ -639,6 +639,23 @@ $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("s
 // Entrada de la primera pantalla
 replay($("view-input"));
 
+// ---------- Modo claro / oscuro ----------
+function currentTheme() { return document.documentElement.dataset.theme || "light"; }
+function labelTheme() {
+  $("theme-toggle").setAttribute("aria-label", currentTheme() === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+}
+$("theme-toggle").addEventListener("click", () => {
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  const root = document.documentElement;
+  root.classList.add("theme-switching");          // sin transiciones durante el cambio
+  root.dataset.theme = next;
+  try { localStorage.setItem("cb-theme", next); } catch { /* sin almacenamiento */ }
+  labelTheme();
+  void root.offsetWidth;
+  requestAnimationFrame(() => root.classList.remove("theme-switching"));
+});
+labelTheme();
+
 // ---------- Pestañas de resultados (Cláusulas / Precio / Faltan) ----------
 // Solo muestran u ocultan secciones que ya existen (clase .tab-off); no cambian cómo se generan.
 const TABS = { clauses: "panel-clauses", market: "market", missing: "missing-section" };

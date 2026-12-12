@@ -153,3 +153,79 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
 .tab-count { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tab-count:empty { display: none; }
 .tab-off { display: none !important; }
+
+/* ---------- Modo claro / oscuro elegido a mano (botón de la barra superior) ----------
+   theme.js pone data-theme en <html>; sin elección, se sigue al sistema (bloques de arriba). */
+:root[data-theme="light"] { color-scheme: light;
+  --paper: oklch(0.985 0 0);
+  --bg: oklch(0.955 0 0);
+  --surface: oklch(1 0 0);
+  --surface-soft: oklch(0.975 0 0);
+  --ink: oklch(0.21 0 0);
+  --muted: oklch(0.45 0 0);
+  --faint: oklch(0.55 0 0);
+  --line: oklch(0.92 0 0);
+  --fill: oklch(0.967 0 0);
+  --fill-strong: oklch(0.92 0 0);
+
+  --red: oklch(0.577 0.245 27.325);
+  --red-text: oklch(0.505 0.213 27.518);
+  --red-wash: oklch(0.971 0.013 17.38);
+  --orange: oklch(0.646 0.222 41.116);
+  --orange-text: oklch(0.553 0.195 38.402);
+  --orange-wash: oklch(0.98 0.016 73.684);
+  --amber: oklch(0.769 0.188 70.08);
+  --amber-text: oklch(0.473 0.137 46.201);
+  --amber-wash: oklch(0.987 0.022 95.277);
+  --green: oklch(0.627 0.194 149.214);
+  --green-text: oklch(0.527 0.154 150.069);
+  --green-wash: oklch(0.982 0.018 155.826);
+
+  --shadow-sm: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px 0 oklch(0 0 0 / .04);
+  --shadow-md: 0 0 0 1px oklch(0 0 0 / .08), 0 1px 2px -1px oklch(0 0 0 / .08), 0 8px 24px -4px oklch(0 0 0 / .08);
+  --r: 20px;
+  --r-inner: 12px;
+  --r-btn: 8px;
+}
+:root[data-theme="dark"] { color-scheme: dark;
+    --paper: oklch(0.2 0 0);
+    --bg: oklch(0.145 0 0);
+    --surface: oklch(0.205 0 0);
+    --surface-soft: oklch(0.235 0 0);
+    --ink: oklch(0.96 0 0);
+    --muted: oklch(0.72 0 0);
+    --faint: oklch(0.6 0 0);
+    --line: oklch(0.3 0 0);
+    --fill: oklch(0.26 0 0);
+    --fill-strong: oklch(0.32 0 0);
+    --red: oklch(0.7 0.19 22);
+    --red-text: oklch(0.78 0.14 22);
+    --red-wash: oklch(0.26 0.05 22);
+    --orange: oklch(0.75 0.17 50);
+    --orange-text: oklch(0.82 0.13 55);
+    --orange-wash: oklch(0.27 0.05 50);
+    --amber: oklch(0.84 0.16 85);
+    --amber-text: oklch(0.88 0.12 90);
+    --amber-wash: oklch(0.27 0.05 85);
+    --green: oklch(0.75 0.17 150);
+    --green-text: oklch(0.82 0.13 150);
+    --green-wash: oklch(0.25 0.05 150);
+    --shadow-sm: 0 0 0 1px oklch(1 0 0 / .08), 0 1px 2px oklch(0 0 0 / .4);
+    --shadow-md: 0 0 0 1px oklch(1 0 0 / .1), 0 10px 28px oklch(0 0 0 / .5);
+}
+:root[data-theme="dark"] .float { opacity: .12 !important; }
+:root[data-theme="dark"] .bg-lines { opacity: .2; }
+:root[data-theme="light"] .bg-lines { opacity: .35; }
+
+.theme-toggle { position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; padding: 0;
+  border: 0; border-radius: var(--r-btn); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); cursor: pointer;
+  transition: scale 150ms ease-out, background-color 150ms ease-out; }
+.theme-toggle:not(:disabled):active { scale: 0.96; }
+.theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.theme-toggle .i { grid-area: 1 / 1; width: 17px; height: 17px; transition: opacity 300ms var(--ease-out), scale 300ms var(--ease-out), filter 300ms var(--ease-out); }
+.theme-toggle .sun { opacity: 0; scale: .25; filter: blur(4px); }
+:root[data-theme="dark"] .theme-toggle .sun { opacity: 1; scale: 1; filter: blur(0); }
+:root[data-theme="dark"] .theme-toggle .moon { opacity: 0; scale: .25; filter: blur(4px); }
+.topbar-end { display: flex; align-items: center; gap: 12px; }
+/* Al cambiar de tema, sin transiciones (si no, todos los colores se arrastran a la vez) */
+.theme-switching, .theme-switching * { transition: none !important; }
