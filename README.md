@@ -1,8 +1,11 @@
-# 🎬 ESTE ES EL VIDEO DE PRESENTACIÓN: [video/ContratoBlindado_video_presentacion.mp4](video/ContratoBlindado_video_presentacion.mp4)
+# 🎬 ESTE ES EL VIDEO DE PRESENTACIÓN: [VER EN YOUTUBE](https://www.youtube.com/watch?v=JR-fBRdguL0)
 
-> **VER PRIMERO:** el video de presentación (1:58) está en la carpeta [`video/`](video/) de este repositorio.
+[![VER EL VIDEO DE PRESENTACIÓN EN YOUTUBE](https://img.youtube.com/vi/JR-fBRdguL0/maxresdefault.jpg)](https://www.youtube.com/watch?v=JR-fBRdguL0)
+
+> **▶️ HAZ CLIC AQUÍ PARA VER EL VIDEO DE PRESENTACIÓN: https://www.youtube.com/watch?v=JR-fBRdguL0**
 >
-> ⚠️ **Nota:** hubo un error con los links de entrega. Si algún enlace no abre, el video de presentación está aquí mismo, en [`video/ContratoBlindado_video_presentacion.mp4`](video/ContratoBlindado_video_presentacion.mp4).
+> ⚠️ **Nota:** hubo un error con los links de entrega. Este es el link correcto del video: https://www.youtube.com/watch?v=JR-fBRdguL0
+> (Respaldo: el mismo video también está en [`video/ContratoBlindado_video_presentacion.mp4`](video/ContratoBlindado_video_presentacion.mp4).)
 
 ---
 
