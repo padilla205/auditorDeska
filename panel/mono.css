@@ -512,6 +512,24 @@ html { scroll-padding-block-start: 100px; }
 .legal-page h2 { margin-block: 24px 6px; }
 .legal-page a { color: var(--ink); }
 
+/* La respuesta de cada etapa activa el movimiento correspondiente. */
+.agents > li[data-status="working"] { outline: 1px solid var(--ink); }
+.agents > li[data-status="done"] .state { color: var(--green-text); }
+.agents > li .state { min-inline-size: 8em; text-align: center; }
+.finding > summary { cursor: pointer; padding-block: 4px; }
+.finding-content { padding-block-start: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .paper.entering .clause { animation: review-arrival 200ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  .agents > li[data-status="working"] .agent-log > li,
+  #view-results.entering .market-stats,
+  #view-final.entering #final-subtitle { animation: review-arrival 200ms var(--ease-out) both; }
+  @keyframes review-arrival { from { opacity: .35; transform: translateY(4px); } }
+}
+@media (max-width: 460px) {
+  .agents > li .state { min-inline-size: 0; white-space: normal; }
+}
+
+
 
 /* El pie ocupa todo el ancho. Sus hombros enmarcan el borde rebajado. */
 .site-footer {
