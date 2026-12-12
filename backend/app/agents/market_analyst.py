@@ -41,6 +41,8 @@ def analyze_market(clauses: list[Clause], user_role: str) -> tuple[MarketAnalysi
     services = {s["id"]: s for s in tariffs()["servicios"]}
 
     def on_tool(name, args, out):
+        if steps:  # si consulta dos veces, se anota una sola
+            return
         steps.append(step("mercado", f"Consultó {len(services)} tarifas de referencia del mercado mexicano"))
 
     def validate(data: dict) -> MarketAnalysis:

@@ -13,135 +13,258 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <!-- Fondo animado: líneas que se desplazan y objetos de auditoría flotando (solo decorativo) -->
+  <!-- Fondo sutil decorativo: retícula tenue y acentos muy suaves (no compite con la lectura) -->
   <div class="bg" aria-hidden="true">
+    <div class="bg-glow"></div>
     <div class="bg-lines"></div>
-    <svg class="float f1" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
-    <svg class="float f2" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-    <svg class="float f3" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-    <svg class="float f4" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg>
-    <svg class="float f5" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="m14 6 3 3"/></svg>
-    <svg class="float f6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
-    <svg class="float f7" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>
-    <svg class="float f8" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg>
-    <svg class="float f9" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-    <svg class="float f10" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+    <svg class="float f1" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+    <svg class="float f2" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg>
+    <svg class="float f3" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+    <svg class="float f4" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="m14 6 3 3"/></svg>
   </div>
+
   <!-- Sin atributos style="" en el HTML: la política de seguridad de Deska los bloquea. El escalonado usa data-i + CSS. -->
   <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <img src="icon.svg" alt="" width="30" height="30">
+        <img src="icon.svg" alt="" width="32" height="32">
         <div>
           <h1>ContratoBlindado</h1>
-          <p class="tagline">Firma tranquilo</p>
+          <p class="tagline">Tu filtro legal en México</p>
         </div>
       </div>
-      <ol class="steps" aria-label="Progreso">
+      <ol class="steps" aria-label="Pasos de revisión">
         <li data-step="input" aria-current="step"><span>1</span> Sube</li>
         <li data-step="results"><span>2</span> Revisa</li>
         <li data-step="final"><span>3</span> Envía</li>
       </ol>
     </header>
 
-    <p id="error" class="alert" role="alert" hidden></p>
+    <div id="error" class="alert" role="alert" hidden>
+      <svg class="i alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></svg>
+      <span id="error-text"></span>
+      <button id="error-close" class="alert-close" type="button" aria-label="Cerrar aviso">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
 
     <main>
       <!-- 1. Subir contrato -->
       <section id="view-input" class="view">
         <div class="hero" data-i="0">
-          <h2>Revisa tu contrato <em>antes de firmar</em></h2>
-          <p class="lede">Marcamos en rojo lo abusivo con leyes mexicanas.</p>
+          <h2>Entiende tu contrato <em>antes de firmar</em></h2>
+          <p class="lede">Señalamos en rojo lo abusivo con leyes mexicanas, comparamos tu precio y redactamos los cambios por ti.</p>
+          <ul class="pillars" aria-label="Qué incluye">
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg> Leyes mexicanas</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Precio de mercado</li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="m14 6 3 3"/></svg> Cambios y mensajes</li>
+          </ul>
         </div>
 
         <section class="section" data-i="1">
-          <h3 class="section-title"><span class="n">1</span> Tu contrato</h3>
+          <div class="section-head">
+            <h3 class="section-title"><span class="n">1</span> Sube o pega tu contrato</h3>
+            <button id="example" class="pill-action" type="button">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>
+              Probar ejemplo
+            </button>
+          </div>
+
           <label id="drop" class="drop" tabindex="0">
-            <input id="file" type="file" accept="application/pdf" hidden>
-            <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
-            <strong>Sube el PDF</strong>
-            <span class="muted">Arrástralo o haz clic</span>
-            <span id="file-name" class="file-name"></span>
+            <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+            <span class="drop-badge" aria-hidden="true">
+              <svg class="drop-icon" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+            </span>
+            <strong>Arrastra tu PDF aquí o haz clic</strong>
+            <span class="muted">Formato PDF · hasta 5 MB</span>
           </label>
-          <div class="or"><span>o pega el texto</span></div>
-          <textarea id="text" rows="4" placeholder="Pega aquí el contrato o cuéntanos tu caso…"></textarea>
-          <button id="example" class="link-btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg> Usar un ejemplo</button>
+
+          <div id="file-pill" class="file-pill" hidden>
+            <span id="file-name" class="file-name"></span>
+            <button id="clear-file" class="clear-btn" type="button" aria-label="Quitar PDF">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Quitar
+            </button>
+          </div>
+
+          <div class="or"><span>o pega el texto aquí</span></div>
+          <textarea id="text" rows="4" placeholder="Pega las cláusulas del contrato o cuéntanos el acuerdo (ej. monto, entregas y condiciones)…"></textarea>
+          <p id="input-hint" class="input-hint" aria-live="polite"></p>
         </section>
 
         <section class="section" data-i="2">
-          <h3 class="section-title"><span class="n">2</span> Sobre ti</h3>
-          <div class="row">
-            <label class="field">Soy
-              <select id="role">
-                <option value="freelancer">Freelancer</option>
-                <option value="agencia">Agencia</option>
-                <option value="pyme">PyME</option>
-                <option value="arrendatario">Arrendatario</option>
-              </select>
-            </label>
-            <label class="field">Tono
-              <select id="tone">
-                <option value="diplomatico">Diplomático</option>
-                <option value="firme">Firme</option>
-              </select>
-            </label>
+          <h3 class="section-title"><span class="n">2</span> Cuéntanos tu rol y tono</h3>
+
+          <div class="group">
+            <p class="group-label" id="role-label">¿Desde qué lado firmas?</p>
+            <select id="role" class="sr-only" tabindex="-1" aria-hidden="true">
+              <option value="freelancer">Freelancer</option>
+              <option value="agencia">Agencia</option>
+              <option value="pyme">PyME</option>
+              <option value="arrendatario">Arrendatario</option>
+            </select>
+            <div class="choice-grid" role="group" aria-labelledby="role-label" data-bind="role">
+              <button type="button" class="choice" data-value="freelancer" aria-pressed="true">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                <span><strong>Freelancer</strong><small>Trabajo independiente</small></span>
+              </button>
+              <button type="button" class="choice" data-value="agencia" aria-pressed="false">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <span><strong>Agencia</strong><small>Equipo o estudio</small></span>
+              </button>
+              <button type="button" class="choice" data-value="pyme" aria-pressed="false">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span><strong>PyME</strong><small>Negocio o proveedor</small></span>
+              </button>
+              <button type="button" class="choice" data-value="arrendatario" aria-pressed="false">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>
+                <span><strong>Arrendatario</strong><small>Renta de casa o local</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="group">
+            <p class="group-label" id="tone-label">¿Cómo quieres pedir los cambios?</p>
+            <select id="tone" class="sr-only" tabindex="-1" aria-hidden="true">
+              <option value="diplomatico">Diplomático</option>
+              <option value="firme">Firme</option>
+            </select>
+            <div class="choice-grid" role="group" aria-labelledby="tone-label" data-bind="tone">
+              <button type="button" class="choice" data-value="diplomatico" aria-pressed="true">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.5 3.5 0 0 1 4.2-.5L17 7h4v8h-2M3 7h4l1 1M3 15h2l4 4a1.4 1.4 0 0 0 2-2"/></svg>
+                <span><strong>Diplomático</strong><small>Amable y colaborativo</small></span>
+              </button>
+              <button type="button" class="choice" data-value="firme" aria-pressed="false">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg>
+                <span><strong>Firme</strong><small>Directo y respaldado en ley</small></span>
+              </button>
+            </div>
           </div>
         </section>
 
-        <button id="analyze" class="btn primary big" data-i="3">Revisar mi contrato</button>
+        <div data-i="3">
+          <button id="analyze" class="btn primary big" type="button">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+            Revisar mi contrato
+          </button>
+          <p class="fineprint">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+            Tu documento solo se usa para generar esta revisión.
+          </p>
+        </div>
       </section>
 
       <!-- 2. Agentes trabajando -->
       <section id="view-progress" class="view" hidden>
         <div class="hero compact" data-i="0">
-                    <h2>Revisando tu contrato…</h2>
+          <p class="eyebrow">Revisión en curso</p>
+          <h2>Tus agentes están trabajando</h2>
+          <p id="progress-status" class="lede" aria-live="polite">Leyendo tu contrato y separando cláusulas…</p>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
         </div>
+
         <ol id="agents" class="agents">
           <li data-agent="detector" data-i="1">
             <span class="status" aria-hidden="true"></span>
-            <div><strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg> Detector de Riesgos</strong><p>Busca cláusulas abusivas</p><ul class="agent-log"></ul></div>
+            <div>
+              <strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg> Detector de Riesgos</strong>
+              <p>Busca cláusulas abusivas y consulta leyes mexicanas</p>
+              <ul class="agent-log"></ul>
+            </div>
             <span class="state">En espera</span>
           </li>
           <li data-agent="mercado" data-i="2">
             <span class="status" aria-hidden="true"></span>
-            <div><strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Agente de Mercado</strong><p>Compara tu precio</p><ul class="agent-log"></ul></div>
+            <div>
+              <strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Agente de Mercado</strong>
+              <p>Compara el precio y condiciones con lo normal en México</p>
+              <ul class="agent-log"></ul>
+            </div>
             <span class="state">En espera</span>
           </li>
           <li data-agent="negociador" data-i="3">
             <span class="status" aria-hidden="true"></span>
-            <div><strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.5 3.5 0 0 1 4.2-.5L17 7h4v8h-2M3 7h4l1 1M3 15h2l4 4a1.4 1.4 0 0 0 2-2"/></svg> Negociador</strong><p>Propone cambios justos</p><ul class="agent-log"></ul></div>
+            <div>
+              <strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a3.5 3.5 0 0 1 4.2-.5L17 7h4v8h-2M3 7h4l1 1M3 15h2l4 4a1.4 1.4 0 0 0 2-2"/></svg> Negociador</strong>
+              <p>Redacta cláusulas alternativas y argumentos para defenderlas</p>
+              <ul class="agent-log"></ul>
+            </div>
             <span class="state">En espera</span>
           </li>
         </ol>
+        <p class="fineprint" data-i="4">Esto suele tomar solo unos segundos.</p>
         <ul id="log" class="sr-only" aria-live="polite"></ul>
       </section>
 
       <!-- 3. Resultados -->
       <section id="view-results" class="view" hidden>
-        <div class="verdict section" data-i="0">
-          <div id="score" class="score" role="img"></div>
-          <div>
-            <p id="verdict-title" class="verdict-title"></p>
-            <p id="summary" class="summary"></p>
-            <div id="counts" class="counts"></div>
+        <section class="section verdict-card" data-i="0">
+          <div class="verdict">
+            <div id="score" class="score" role="img"></div>
+            <div class="verdict-body">
+              <p id="verdict-kicker" class="verdict-kicker"></p>
+              <p id="verdict-title" class="verdict-title"></p>
+              <p id="summary" class="summary"></p>
+              <div id="counts" class="counts"></div>
+            </div>
           </div>
-        </div>
+
+          <details id="steps-box" class="steps-box" hidden>
+            <summary>
+              <span class="steps-summary-label">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span id="steps-count">Ver qué revisaron tus agentes</span>
+              </span>
+              <svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <ul id="steps-list" class="steps-list"></ul>
+          </details>
+        </section>
 
         <div id="market" class="section market" data-i="1" hidden></div>
 
         <section class="section" data-i="2">
-          <h3 class="section-title"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Tu contrato</h3>
-          <p class="muted hint">En <b class="ink-red">rojo</b>, lo que te perjudica.</p>
-          <div class="toolbar">
-            <button id="only-risks" class="chip-btn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg> Solo riesgos</button>
-            <button id="toggle-all" class="chip-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg> <span>Quitar todos</span></button>
+          <div class="section-head">
+            <h3 class="section-title"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Revisa cada cláusula</h3>
           </div>
+          <p class="muted hint">Activamos los cambios sugeridos para protegerte. Puedes apagar los que prefieras dejar igual.</p>
+
+          <div class="legend" aria-label="Significado de colores">
+            <span class="dot alto">Riesgo alto</span>
+            <span class="dot medio">Mejorable</span>
+            <span class="dot bajo">Detalle menor</span>
+            <span class="dot ok">Sin problema</span>
+          </div>
+
+          <div class="toolbar">
+            <button id="only-risks" class="chip-btn" type="button" aria-pressed="false">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v5l-4 2v-7z"/></svg>
+              <span>Solo con riesgo</span>
+            </button>
+            <button id="toggle-all" class="chip-btn" type="button">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg>
+              <span>Quitar todos</span>
+            </button>
+          </div>
+
           <div id="clauses" class="paper"></div>
         </section>
 
         <div class="actionbar">
-          <button id="make-draft" class="btn primary big"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="m14 6 3 3"/></svg> <span>Generar contrato corregido</span></button>
-          <button id="pdf-marked" class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> PDF marcado</button>
+          <div class="actionbar-card">
+            <p id="selection-summary" class="selection-summary"></p>
+            <div class="actionbar-btns">
+              <button id="make-draft" class="btn primary big" type="button">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16z"/><path d="m14 6 3 3"/></svg>
+                <span>Generar contrato corregido</span>
+              </button>
+              <button id="pdf-marked" class="btn ghost" type="button">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                <span>PDF marcado en rojo</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -149,54 +272,101 @@
       <section id="view-final" class="view" hidden>
         <div class="hero compact success" data-i="0">
           <span class="check"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-          <h2>Listo para enviar</h2>
-          <p class="lede">Contrato corregido y mensaje listos.</p>
+          <h2>Tu paquete está listo</h2>
+          <p id="final-subtitle" class="lede">Descarga el contrato corregido y envía un mensaje amable para proponer los cambios.</p>
         </div>
-        <button id="dl-docx" class="btn primary big" data-i="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Descargar contrato (Word)</button>
+
+        <section class="section" data-i="1">
+          <h3 class="section-title"><span class="n">1</span> Tus documentos</h3>
+          <button id="dl-docx" class="btn primary big" type="button">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+            <span>Descargar contrato corregido (Word)</span>
+          </button>
+          <button id="dl-pdf-final" class="btn ghost" type="button">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            <span>Descargar PDF con marcas en rojo</span>
+          </button>
+
+          <details class="contract-preview">
+            <summary>
+              <span class="steps-summary-label">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                Ver texto del contrato corregido
+              </span>
+              <svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="preview-body">
+              <pre id="corrected-preview"></pre>
+              <button id="copy-contract" class="btn icon-btn mini" type="button" aria-label="Copiar texto del contrato corregido">
+                <span class="i-copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg> Copiar contrato</span>
+                <span class="i-done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Copiado</span>
+              </button>
+            </div>
+          </details>
+        </section>
 
         <article class="section message" data-i="2">
-          <header><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg> WhatsApp</h3>
-            <button id="copy-wa" class="btn icon-btn" aria-label="Copiar mensaje de WhatsApp"><span class="i-copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg> Copiar</span><span class="i-done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Copiado</span></button>
+          <header>
+            <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg> Mensaje de WhatsApp</h3>
+            <button id="copy-wa" class="btn icon-btn" type="button" aria-label="Copiar mensaje de WhatsApp">
+              <span class="i-copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg> Copiar</span>
+              <span class="i-done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Copiado</span>
+            </button>
           </header>
+          <p class="muted msg-tip">Corto y cordial para abrir la conversación sin fricción.</p>
           <pre id="whatsapp"></pre>
-          <button id="send-wa" class="btn whatsapp">Enviar por WhatsApp</button>
+          <button id="send-wa" class="btn whatsapp" type="button">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+            Abrir en WhatsApp
+          </button>
         </article>
 
         <article class="section message" data-i="3">
-          <header><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> Correo</h3>
-            <button id="copy-email" class="btn icon-btn" aria-label="Copiar correo"><span class="i-copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg> Copiar</span><span class="i-done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Copiado</span></button>
+          <header>
+            <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg> Correo formal</h3>
+            <button id="copy-email" class="btn icon-btn" type="button" aria-label="Copiar correo">
+              <span class="i-copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg> Copiar</span>
+              <span class="i-done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> Copiado</span>
+            </button>
           </header>
+          <p class="muted msg-tip">Listo para adjuntar el Word corregido y mandarlo por correo.</p>
           <pre id="email"></pre>
         </article>
 
         <div class="row links" data-i="4">
-          <button id="back" class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Cambiar selección</button>
-          <button id="restart" class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Otro contrato</button>
+          <button id="back" class="link-btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Ajustar cambios</button>
+          <button id="restart" class="link-btn" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Revisar otro contrato</button>
         </div>
       </section>
     </main>
 
     <!-- Prueba: muestra el pedazo real del documento donde aparece la cláusula marcada -->
     <dialog id="quote-modal" class="law-modal quote-modal">
-      <p class="eyebrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Así dice tu contrato</p>
+      <div class="modal-top">
+        <p class="eyebrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Así dice tu contrato</p>
+        <button id="quote-x" class="modal-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
       <h3 id="quote-title"></h3>
       <p id="quote-page" class="muted quote-page"></p>
       <div id="quote-shot" class="quote-shot"><img id="quote-img" alt="Fragmento de tu contrato con la cláusula enmarcada"></div>
       <blockquote id="quote-text" class="quote-text"></blockquote>
       <div class="row">
-        <button id="quote-goto" class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg> Ver en la lista</button>
-        <button id="quote-close" class="btn primary">Entendido</button>
+        <button id="quote-goto" class="btn ghost" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.5-4.5"/></svg> Ir a la cláusula</button>
+        <button id="quote-close" class="btn primary" type="button">Entendido</button>
       </div>
     </dialog>
 
     <!-- Cuadro del artículo de ley (en la web se abre animado; en Deska se abre la ley oficial) -->
     <dialog id="law-modal" class="law-modal">
-      <p class="eyebrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg> Fundamento legal</p>
+      <div class="modal-top">
+        <p class="eyebrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/></svg> Fundamento legal</p>
+        <button id="law-x" class="modal-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
       <h3 id="law-title"></h3>
-      <p id="law-summary"></p>
+      <p id="law-summary" class="law-summary"></p>
       <div class="row">
-        <button id="law-open" class="btn ghost"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> Ver ley oficial</button>
-        <button id="law-close" class="btn primary">Entendido</button>
+        <button id="law-open" class="btn ghost" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg> Ver ley oficial</button>
+        <button id="law-close" class="btn primary" type="button">Entendido</button>
       </div>
     </dialog>
 

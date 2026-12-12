@@ -9,7 +9,7 @@ import { icon } from "./icons.js";
 
 const API = window.API_URL;
 const $ = (id) => document.getElementById(id);
-const state = { file: null, analysisId: null, risks: [], proposals: [], pkg: null };
+const state = { file: null, analysisId: null, risks: [], proposals: [], steps: [], pkg: null };
 
 // ---------- Deska o navegador ----------
 const inDeska = typeof window.deska !== "undefined";
@@ -54,7 +54,8 @@ const postJson = (path, body) =>
 // ---------- Utilidades de vista ----------
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => (n == null ? "?" : "$" + Number(n).toLocaleString("es-MX"));
-const LEVEL = { alto: "Riesgo alto", medio: "Riesgo medio", bajo: "Riesgo bajo" };
+const LEVEL = { alto: "Riesgo alto", medio: "Mejorable", bajo: "Detalle menor" };
+const AGENT_LABEL = { detector: "Detector", mercado: "Mercado", negociador: "Negociador", redactor: "Redactor" };
 const STEP_OF = { input: "input", progress: "results", results: "results", final: "final" };
 const ORDER = ["input", "results", "final"];
 
@@ -76,11 +77,18 @@ function show(view) {
   window.scrollTo({ top: 0 });
 }
 function showError(msg) {
-  $("error").textContent = msg;
+  $("error-text").textContent = msg || "";
   $("error").hidden = !msg;
+  if (msg) {
+    $("error").scrollIntoView({
+      block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  }
 }
+$("error-close").addEventListener("click", () => showError(""));
 
-// ---------- 1. Subir ----------
+// ---------- 1. Subir y personalizar ----------
 const drop = $("drop");
 drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
 drop.addEventListener("dragleave", () => drop.classList.remove("over"));
@@ -91,19 +99,78 @@ drop.addEventListener("drop", (e) => {
 });
 drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
 $("file").addEventListener("change", (e) => pickFile(e.target.files[0]));
+
+function updateInputHint(customMsg = "") {
+  const hint = $("input-hint");
+  if (customMsg) {
+    hint.innerHTML = icon("check") + " " + esc(customMsg);
+    hint.className = "input-hint ready";
+    return;
+  }
+  const len = $("text").value.trim().length;
+  if (state.file) {
+    hint.innerHTML = icon("check") + " PDF listo para revisar.";
+    hint.className = "input-hint ready";
+  } else if (len > 0) {
+    hint.textContent = `${len.toLocaleString("es-MX")} caracteres escritos · listo para revisar.`;
+    hint.className = "input-hint ready";
+  } else {
+    hint.textContent = "";
+    hint.className = "input-hint";
+  }
+}
+
+function clearFile() {
+  state.file = null;
+  $("file").value = "";
+  $("file-name").textContent = "";
+  $("file-pill").hidden = true;
+  drop.classList.remove("has-file");
+  updateInputHint();
+}
+
 function pickFile(file) {
   if (!file) return;
-  if (file.type !== "application/pdf") return showError("Por ahora solo aceptamos PDF. También puedes pegar el texto abajo.");
+  const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  if (!isPdf) return showError("Por ahora solo aceptamos archivos PDF. También puedes pegar el texto abajo.");
+  if (file.size > 5 * 1024 * 1024) return showError("Ese PDF pesa más de 5 MB. Prueba con una versión más ligera o pega el texto.");
   showError("");
   state.file = file;
-  $("file-name").innerHTML = icon("file") + " " + esc(file.name);
+  const kb = Math.max(1, Math.round(file.size / 1024));
+  const sizeLabel = kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${kb} KB`;
+  $("file-name").innerHTML = `${icon("file")} <span>${esc(file.name)} (${sizeLabel})</span>`;
+  $("file-pill").hidden = false;
+  drop.classList.add("has-file");
+  updateInputHint();
 }
+
+$("clear-file").addEventListener("click", clearFile);
+$("text").addEventListener("input", () => updateInputHint());
+
 $("example").addEventListener("click", () => {
+  showError("");
+  clearFile();
   $("text").value = SAMPLE;
-  $("text").focus();
+  updateInputHint("Contrato de ejemplo cargado (app móvil con 7 cláusulas). Dale clic a Revisar.");
+  $("analyze").focus();
+});
+
+// Botones visuales sincronizados con #role y #tone
+document.querySelectorAll(".choice-grid[data-bind]").forEach((grid) => {
+  const select = $(grid.dataset.bind);
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".choice");
+    if (!btn || !select) return;
+    select.value = btn.dataset.value;
+    grid.querySelectorAll(".choice").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  });
 });
 
 // ---------- 2. Agentes trabajando ----------
+function setProgress(pct, text) {
+  $("progress-bar").style.setProperty("--pct", pct + "%");
+  if (text) $("progress-status").textContent = text;
+}
 function setAgent(name, status) {
   const li = document.querySelector(`[data-agent="${name}"]`);
   if (!li) return;
@@ -113,6 +180,7 @@ function setAgent(name, status) {
 function log(name, steps) {
   const box = document.querySelector(`[data-agent="${name}"] .agent-log`);
   for (const s of steps) {
+    state.steps.push(s);
     const li = document.createElement("li");
     li.textContent = s.action;
     box?.append(li);
@@ -123,21 +191,24 @@ function log(name, steps) {
   while (box && box.children.length > 3) box.firstElementChild.remove(); // solo las 3 últimas acciones
 }
 function resetAgents() {
+  state.steps = [];
   document.querySelectorAll("[data-agent]").forEach((li) => {
     delete li.dataset.status;
     li.querySelector(".state").textContent = "En espera";
     li.querySelector(".agent-log").innerHTML = "";
   });
   $("log").innerHTML = "";
+  setProgress(12, "Leyendo tu contrato y separando cláusulas…");
 }
 
 $("analyze").addEventListener("click", async () => {
   showError("");
   const text = $("text").value.trim();
-  if (!state.file && !text) return showError("Sube un PDF o pega el texto del contrato (o prueba el ejemplo).");
+  if (!state.file && !text) return showError("Sube un PDF o pega el texto del contrato (o pulsa «Probar ejemplo»).");
   const role = $("role").value, tone = $("tone").value;
   resetAgents();
   show("progress");
+  setAgent("detector", "working");
   try {
     const form = new FormData();
     if (state.file) form.append("file", state.file);
@@ -146,23 +217,29 @@ $("analyze").addEventListener("click", async () => {
     state.analysisId = ex.analysis_id;
     const body = { analysis_id: ex.analysis_id, user_role: role, tone };
 
-    setAgent("detector", "working");
+    setProgress(32, `Encontramos ${ex.clauses.length} cláusulas. Buscando riesgos legales…`);
     const risks = await postJson("/risks", body);
-    log("detector", risks.steps); setAgent("detector", "done");
+    log("detector", risks.steps);
+    setAgent("detector", "done");
 
+    setProgress(58, "Comparando precio y condiciones con el mercado en México…");
     setAgent("mercado", "working");
     const market = await postJson("/market", body);
-    log("mercado", market.steps); setAgent("mercado", "done");
+    log("mercado", market.steps);
+    setAgent("mercado", "done");
 
+    setProgress(82, "Redactando contrapropuestas justas y argumentos…");
     setAgent("negociador", "working");
     const neg = await postJson("/negotiate", body);
-    log("negociador", neg.steps); setAgent("negociador", "done");
+    log("negociador", neg.steps);
+    setAgent("negociador", "done");
 
+    setProgress(100, "Revisión completa. Preparando tu resumen…");
     state.risks = risks.risks;
     state.proposals = neg.counterproposals;
     renderResults(ex.clauses, risks, market.market);
     notify("Contrato revisado", `${risks.risks.length} cláusulas con riesgo`);
-    await new Promise((r) => setTimeout(r, 450)); // deja ver el último "Listo"
+    await new Promise((r) => setTimeout(r, 420)); // deja ver el último "Listo"
     show("results");
   } catch (err) {
     show("input");
@@ -173,38 +250,92 @@ $("analyze").addEventListener("click", async () => {
 // ---------- 3. Resultados ----------
 function renderVerdict(risks) {
   const s = Number(risks.score) || 0;
+  const tier = s < 40 ? "bad" : s < 70 ? "mid" : "good";
   const score = $("score");
-  score.dataset.score = s;
   score.style.setProperty("--score", s);
-  score.className = "score " + (s < 40 ? "bad" : s < 70 ? "mid" : "good");
+  score.className = "score " + tier;
   score.setAttribute("aria-label", `Calificación del contrato: ${s} de 100`);
-  $("verdict-title").textContent = s < 40 ? "No firmes así" : s < 70 ? "Firma con cambios" : "Se ve bien";
+  score.innerHTML = `<div class="score-inner"><span class="score-num">${s}</span><span class="score-max">de 100</span></div>`;
+
+  const kicker = $("verdict-kicker");
+  kicker.className = "verdict-kicker " + tier;
+  kicker.textContent = tier === "bad" ? "Alerta alta" : tier === "mid" ? "Requiere ajustes" : "Buen equilibrio";
+  $("verdict-title").textContent = tier === "bad" ? "No firmes así todavía" : tier === "mid" ? "Firma solo con cambios" : "Se ve bastante bien";
   $("summary").textContent = risks.summary;
+
   const n = { alto: 0, medio: 0, bajo: 0 };
   for (const r of risks.risks) n[r.level] = (n[r.level] || 0) + 1;
-  $("counts").innerHTML = Object.entries(n).filter(([, k]) => k)
+  const chips = Object.entries(n).filter(([, k]) => k)
     .map(([lvl, k]) => `<span class="chip ${lvl}">${k} ${esc(LEVEL[lvl].toLowerCase())}</span>`).join("");
+  $("counts").innerHTML = chips || `<span class="chip ok">Sin cláusulas riesgosas</span>`;
+
+  // Bitácora persistente de lo que hicieron los agentes
+  const stepsBox = $("steps-box");
+  if (state.steps.length) {
+    stepsBox.hidden = false;
+    stepsBox.open = false;
+    $("steps-count").textContent = `Ver qué revisaron tus agentes (${state.steps.length} acciones)`;
+    $("steps-list").innerHTML = state.steps.map((st) => `
+      <li>
+        <span class="step-tag">${esc(AGENT_LABEL[st.agent] || st.agent)}</span>
+        <span>${esc(st.action)}</span>
+      </li>`).join("");
+  } else {
+    stepsBox.hidden = true;
+  }
 }
 
 function renderMarket(m) {
   const box = $("market");
   box.hidden = !m;
   if (!m) return;
-  const top = Math.max(m.market_max || 0, m.offered_price || 0) * 1.12 || 1;
-  const pct = (v) => Math.min(98, Math.max(2, (v / top) * 100)) + "%";
-  const word = { bajo: "por debajo del mercado", justo: "dentro del mercado", alto: "por encima del mercado" }[m.verdict] || m.verdict;
+
   const hasRange = m.market_min != null && m.market_max != null && m.offered_price != null;
+  const top = Math.max(m.market_max || 0, m.offered_price || 0) * 1.12 || 1;
+  const pct = (v) => Math.min(96, Math.max(4, (v / top) * 100)) + "%";
+  const word = {
+    bajo: "Por debajo del mercado",
+    justo: "Dentro del mercado",
+    alto: "Por encima del mercado",
+  }[m.verdict] || (m.verdict || "");
+  const okPin = m.verdict === "justo" || m.verdict === "alto";
+
   box.innerHTML = `
-    <h3 class="section-title">${icon("chart")} Tu precio</h3>
-    ${m.offered_price != null && m.verdict
-      ? `<p class="big-line"><b>${money(m.offered_price)} ${esc(m.currency)}</b>: <b class="verdict-${esc(m.verdict)}">${esc(word)}</b></p>`
-      : `<p class="big-line"><b>${esc(m.service_type)}</b>${m.notes ? ": " + esc(m.notes) : ""}</p>`}
-    ${hasRange ? `<div class="range" aria-hidden="true">
-      <div class="band"><span>Normal: ${money(m.market_min)}–${money(m.market_max)}</span></div>
-      <div class="pin"><span>Tú: ${money(m.offered_price)}</span></div>
-    </div>` : ""}
-    <ul class="terms">${(m.typical_terms || []).map((t) => `<li>${icon("check")}${esc(t)}</li>`).join("")}</ul>
+    <div class="market-head">
+      <h3 class="section-title">${icon("chart")} Comparación de precio</h3>
+      ${m.service_type ? `<span class="market-tag">${esc(m.service_type)}</span>` : ""}
+    </div>
+    ${m.offered_price != null ? `
+      <div class="market-stats">
+        <div class="stat-box ${m.verdict ? "accent-" + esc(m.verdict) : ""}">
+          <span class="stat-label">Te ofrecen</span>
+          <span class="stat-val">${money(m.offered_price)} ${esc(m.currency)}</span>
+          ${word ? `<span class="stat-sub verdict-${esc(m.verdict)}">${esc(word)}</span>` : ""}
+        </div>
+        ${hasRange ? `
+          <div class="stat-box">
+            <span class="stat-label">Lo normal en México</span>
+            <span class="stat-val">${money(m.market_min)} – ${money(m.market_max)}</span>
+            <span class="stat-sub muted">${esc(m.currency)} (referencia)</span>
+          </div>` : ""}
+      </div>` : ""}
+    ${hasRange ? `
+      <div class="range-wrap" aria-hidden="true">
+        <div class="range ${okPin ? "ok-pin" : ""}">
+          <div class="band"></div>
+          <div class="pin"></div>
+        </div>
+        <div class="range-legend ${okPin ? "ok-pin" : ""}">
+          <span class="dot-you">Tu oferta: <b>${money(m.offered_price)}</b></span>
+          <span class="dot-band">Rango normal: <b>${money(m.market_min)} – ${money(m.market_max)}</b></span>
+        </div>
+      </div>` : ""}
+    ${(m.typical_terms || []).length ? `
+      <p class="terms-heading">Condiciones usuales en México</p>
+      <ul class="terms">${m.typical_terms.map((t) => `<li>${icon("check")}<span>${esc(t)}</span></li>`).join("")}</ul>` : ""}
+    ${m.notes ? `<p class="market-notes">${esc(m.notes)}</p>` : ""}
     ${m.sources?.length ? `<p class="source">Fuente: ${m.sources.map(esc).join(" · ")}</p>` : ""}`;
+
   if (hasRange) {
     const range = box.querySelector(".range");
     range.style.setProperty("--from", pct(m.market_min));
@@ -219,52 +350,95 @@ function renderResults(clauses, risks, market) {
 
   const byClause = risks.risks.reduce((acc, r) => ((acc[r.clause_id] ||= []).push(r), acc), {});
   const proposal = Object.fromEntries(state.proposals.map((p) => [p.clause_id, p]));
-  $("clauses").innerHTML = clauses.map((c) => {
+  const riskyClausesCount = clauses.filter((c) => (byClause[c.id] || []).length > 0).length;
+
+  $("clauses").innerHTML = clauses.map((c, idx) => {
     const rs = byClause[c.id] || [];
     const level = ["alto", "medio", "bajo"].find((l) => rs.some((r) => r.level === l));
     let text = esc(c.text);
-    for (const r of rs) text = text.replace(esc(r.quote), `<mark id="q-${risks.risks.indexOf(r)}" class="m-${r.level}">${esc(r.quote)}</mark>`);
+    for (const r of rs) {
+      if (r.quote) {
+        const quoted = esc(r.quote);
+        text = text.replace(quoted, `<mark id="q-${risks.risks.indexOf(r)}" class="m-${r.level}">${quoted}</mark>`);
+      }
+    }
     const p = proposal[c.id];
+    const clauseLabel = c.number ? `Cláusula ${c.number}` : `Cláusula ${idx + 1}`;
+    const statusBadge = level
+      ? `<span class="badge ${level}">${esc(LEVEL[level])}</span>`
+      : `<span class="badge ok">${icon("check")} Sin problema</span>`;
+
     return `
       <article class="clause ${level ? "risk-" + level : ""}">
-        <p><span class="num">${esc(c.number || "")}</span> ${text}</p>
+        <div class="clause-head">
+          <span class="clause-num">${esc(clauseLabel)}</span>
+          ${statusBadge}
+        </div>
+        <p class="clause-text">${text}</p>
         ${rs.map((r) => `
           <div class="note">
-            <span class="badge ${r.level}">${esc(LEVEL[r.level] || r.level)}</span>
-            ${r.possibly_void ? `<span class="badge void">Posiblemente nula</span>` : ""}
+            <div class="note-badges">
+              <span class="badge ${r.level}">${esc(LEVEL[r.level] || r.level)}</span>
+              ${r.possibly_void ? `<span class="badge void">Posiblemente nula</span>` : ""}
+            </div>
             <strong class="note-title">${esc(r.title)}</strong>
-            <p>${esc(r.explanation)}</p>
-            <button class="chip-btn see-quote" data-risk="${risks.risks.indexOf(r)}">${icon("search")} Ver en el contrato</button>
-            <div class="laws">${r.legal_basis.map((l) =>
-              `<button class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}</div>
+            <p class="note-body">${esc(r.explanation)}</p>
+            <div class="note-actions">
+              <button type="button" class="chip-btn see-quote" data-risk="${risks.risks.indexOf(r)}">${icon("search")} Ver en el contrato</button>
+              ${r.legal_basis.map((l) =>
+                `<button type="button" class="law" data-url="${esc(l.url)}" data-law="${esc(l.law)}" data-article="${esc(l.article)}" data-summary="${esc(l.summary)}" title="${esc(l.summary)}">${icon("scale")}${esc(l.law)} art. ${esc(l.article)}</button>`).join("")}
+            </div>
           </div>`).join("")}
         ${p ? `
-          <label class="proposal">
-            <input type="checkbox" data-accept="${esc(c.id)}" checked aria-label="Pedir este cambio">
-            <span><span class="lbl">Pedir cambio</span>${esc(p.proposed)}<span class="why">${esc(p.rationale)}</span></span>
-          </label>
-          <button class="btn icon-btn mini copy-prop" data-clause="${esc(c.id)}" aria-label="Copiar la cláusula propuesta"><span class="i-copy">${icon("copy")} Copiar propuesta</span><span class="i-done">${icon("check")} Copiada</span></button>` : ""}
+          <div class="proposal-card">
+            <div class="proposal-top">
+              <label class="proposal-toggle">
+                <input type="checkbox" data-accept="${esc(c.id)}" checked aria-label="Incluir este cambio en el contrato corregido">
+                <span class="proposal-lbl">Incluir este cambio</span>
+              </label>
+              <button type="button" class="btn icon-btn mini copy-prop" data-clause="${esc(c.id)}" aria-label="Copiar cláusula propuesta">
+                <span class="i-copy">${icon("copy")} Copiar</span>
+                <span class="i-done">${icon("check")} Copiada</span>
+              </button>
+            </div>
+            <p class="proposal-text">${esc(p.proposed)}</p>
+            ${p.rationale ? `<p class="proposal-why"><strong>Por qué conviene:</strong> ${esc(p.rationale)}</p>` : ""}
+          </div>` : ""}
       </article>`;
   }).join("");
+
   // Las cláusulas entran una tras otra (máximo 6 escalones para no hacer esperar)
   $("clauses").querySelectorAll(".clause").forEach((el, i) => el.style.setProperty("--i", Math.min(i, 6)));
   replay($("clauses"));
   $("clauses").classList.remove("only-risks");
   $("only-risks").setAttribute("aria-pressed", "false");
+  $("only-risks").querySelector("span").textContent = `Solo con riesgo (${riskyClausesCount})`;
+  $("only-risks").hidden = riskyClausesCount === 0 || riskyClausesCount === clauses.length;
+  $("toggle-all").hidden = state.proposals.length === 0;
   updateDraftCount();
 }
 
 // ---------- Botones de la revisión ----------
 const boxes = () => [...document.querySelectorAll("[data-accept]")];
 function updateDraftCount() {
-  const n = boxes().filter((b) => b.checked).length;
-  $("make-draft").querySelector("span").textContent = n ? `Generar contrato con ${n} cambio${n === 1 ? "" : "s"}` : "Generar contrato sin cambios";
-  $("toggle-all").querySelector("span").textContent = n === boxes().length ? "Quitar todos" : "Marcar todos";
+  const all = boxes();
+  const n = all.filter((b) => b.checked).length;
+  all.forEach((b) => {
+    const lbl = b.closest(".proposal-toggle")?.querySelector(".proposal-lbl");
+    if (lbl) lbl.textContent = b.checked ? "Incluir este cambio" : "Dejar como está";
+  });
+  $("selection-summary").textContent = all.length
+    ? `${n} de ${all.length} cambio${all.length === 1 ? "" : "s"} seleccionado${n === 1 ? "" : "s"}`
+    : "No se requieren cambios obligatorios";
+  $("make-draft").querySelector("span").textContent = n
+    ? `Generar contrato con ${n} cambio${n === 1 ? "" : "s"}`
+    : "Generar contrato sin cambios";
+  $("toggle-all").querySelector("span").textContent = n === all.length ? "Desmarcar todos" : "Seleccionar todos";
 }
 $("clauses").addEventListener("change", (e) => { if (e.target.matches("[data-accept]")) updateDraftCount(); });
 $("toggle-all").addEventListener("click", () => {
-  const all = boxes().every((b) => b.checked);
-  boxes().forEach((b) => (b.checked = !all));
+  const allChecked = boxes().every((b) => b.checked);
+  boxes().forEach((b) => (b.checked = !allChecked));
   updateDraftCount();
 });
 $("only-risks").addEventListener("click", (e) => {
@@ -290,17 +464,21 @@ $("clauses").addEventListener("click", (e) => {
   openModal($("law-modal"), chip);
 });
 
-$("pdf-marked").addEventListener("click", () => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf"));
+$("pdf-marked").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf", e.currentTarget));
 
 $("make-draft").addEventListener("click", async () => {
   const accepted = [...document.querySelectorAll("[data-accept]:checked")].map((i) => i.dataset.accept);
   $("make-draft").disabled = true;
-  $("make-draft").querySelector("span").textContent = "El Redactor está escribiendo…";
+  $("make-draft").querySelector("span").textContent = "El Redactor está armando tu contrato…";
   try {
     const out = await postJson("/draft", { analysis_id: state.analysisId, accepted_clause_ids: accepted, tone: $("tone").value });
     state.pkg = out.package;
+    $("corrected-preview").textContent = out.package.corrected_contract;
     $("email").textContent = out.package.email_message;
     $("whatsapp").textContent = out.package.whatsapp_message;
+    $("final-subtitle").textContent = accepted.length
+      ? `Aplicamos ${accepted.length} cambio${accepted.length === 1 ? "" : "s"} a tu contrato. Descárgalo y envía uno de estos mensajes.`
+      : "Tu contrato y tus mensajes están listos para descargar o copiar.";
     show("final");
   } catch (err) {
     showError("No se pudo generar: " + err.message);
@@ -311,15 +489,25 @@ $("make-draft").addEventListener("click", async () => {
 });
 
 // ---------- 4. Final ----------
-$("dl-docx").addEventListener("click", () => download(`/download/${state.analysisId}`, "contrato_corregido.docx"));
-async function download(path, name) {
+$("dl-docx").addEventListener("click", (e) => download(`/download/${state.analysisId}`, "contrato_corregido.docx", e.currentTarget));
+$("dl-pdf-final").addEventListener("click", (e) => download(`/annotated/${state.analysisId}`, "contrato_marcado.pdf", e.currentTarget));
+
+async function download(path, name, btn) {
+  const label = btn?.querySelector("span");
+  const prev = label?.textContent;
+  if (btn) btn.disabled = true;
+  if (label) label.textContent = "Preparando archivo…";
   try {
     showError("");
     await saveFile(await api(path).then((r) => r.blob()), name);
   } catch (err) {
     showError("No se pudo descargar: " + err.message);
+  } finally {
+    if (btn) btn.disabled = false;
+    if (label && prev) label.textContent = prev;
   }
 }
+
 async function copyWithFeedback(btn, text) {
   try {
     await copy(text);
@@ -329,15 +517,16 @@ async function copyWithFeedback(btn, text) {
     showError("No se pudo copiar. Selecciona el texto y cópialo a mano.");
   }
 }
-$("copy-email").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg.email_message));
-$("copy-wa").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg.whatsapp_message));
-$("send-wa").addEventListener("click", () => openUrl("https://wa.me/?text=" + encodeURIComponent(state.pkg.whatsapp_message)));
+$("copy-contract").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg?.corrected_contract || ""));
+$("copy-email").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg?.email_message || ""));
+$("copy-wa").addEventListener("click", (e) => copyWithFeedback(e.currentTarget, state.pkg?.whatsapp_message || ""));
+$("send-wa").addEventListener("click", () => openUrl("https://wa.me/?text=" + encodeURIComponent(state.pkg?.whatsapp_message || "")));
 $("back").addEventListener("click", () => show("results"));
 $("restart").addEventListener("click", () => {
-  Object.assign(state, { file: null, analysisId: null, risks: [], proposals: [], pkg: null });
-  $("file-name").textContent = "";
-  $("file").value = "";
+  Object.assign(state, { file: null, analysisId: null, risks: [], proposals: [], steps: [], pkg: null });
+  clearFile();
   $("text").value = "";
+  updateInputHint();
   showError("");
   show("input");
 });
@@ -352,7 +541,7 @@ async function showEvidence(i, origin) {
   modal.dataset.level = r.level;
   $("quote-title").textContent = r.title;
   $("quote-text").textContent = `“${r.quote}”`;
-  $("quote-page").textContent = "Buscando en tu documento…";
+  $("quote-page").textContent = "Buscando esta frase en tu documento…";
   $("quote-shot").hidden = true;
   $("quote-img").removeAttribute("src");
   openModal(modal, origin);
@@ -372,6 +561,7 @@ async function showEvidence(i, origin) {
   }
 }
 $("quote-close").addEventListener("click", () => closeModal($("quote-modal")));
+$("quote-x").addEventListener("click", () => closeModal($("quote-modal")));
 $("quote-modal").addEventListener("click", (e) => { if (e.target === $("quote-modal")) closeModal($("quote-modal")); });
 $("quote-modal").addEventListener("close", () => $("quote-modal").removeAttribute("style"));
 $("quote-goto").addEventListener("click", () => {
@@ -380,6 +570,7 @@ $("quote-goto").addEventListener("click", () => {
   $("quote-modal").removeAttribute("style");
   if (!mark) return;
   $("clauses").classList.remove("only-risks");
+  $("only-risks").setAttribute("aria-pressed", "false");
   mark.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   mark.classList.remove("flash");
   void mark.offsetWidth;
@@ -388,6 +579,7 @@ $("quote-goto").addEventListener("click", () => {
 
 // ---------- Cuadro del artículo de ley (solo web) ----------
 $("law-close").addEventListener("click", () => closeModal($("law-modal")));
+$("law-x").addEventListener("click", () => closeModal($("law-modal")));
 $("law-open").addEventListener("click", () => openUrl($("law-modal").dataset.url));
 $("law-modal").addEventListener("click", (e) => { if (e.target === $("law-modal")) closeModal($("law-modal")); });
 $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("style"));

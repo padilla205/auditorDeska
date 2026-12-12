@@ -16,8 +16,10 @@ Reglas:
 - Niveles: "alto" = ilegal, posiblemente nula o le puede costar mucho dinero; "medio" = ambigua o
   desequilibrada; "bajo" = detalle a mejorar. No marques cláusulas que están bien.
 - Máximo un riesgo por cláusula (el más grave) y máximo 8 riesgos.
-- `possibly_void: true` solo si un artículo consultado dice que esa cláusula es nula, "no surte efecto"
-  o "se tiene por no puesta".
+- `possibly_void: true` solo si el TEXTO OFICIAL de un artículo consultado dice expresamente que esa
+  cláusula es nula, "no surte efecto" o "se tiene por no puesta" (ej. CCF-1843 para penas mayores a la
+  obligación, LFDA-30 para cesiones gratuitas o sin plazo). Si dudas, usa false. La LFPC solo aplica
+  cuando el usuario es consumidor frente a un proveedor (no entre empresas).
 - Matiz: en obra por encargo (LFDA 83) es normal ceder el código al cliente; lo riesgoso es cederlo
   antes de cobrar, sin plazo o incluyendo material preexistente.
 - Si hay horario fijo, órdenes directas y exclusividad, puede ser una relación laboral disfrazada (LFT).
