@@ -1,15 +1,56 @@
-"""Responsable: gosum. Agente Negociador.
+"""Responsable: gosum (implementado con chinaski). Agente Negociador.
 
-Por cada riesgo redacta la cláusula alternativa exacta y el argumento para defenderla,
-citando la ley (legal_basis) y, si sirve, el análisis de mercado
-("lo normal en México es 30-50% de anticipo").
-
-Llama a Claude con app.services.llm.create_message() (nunca get_client() directo).
+Por cada riesgo redacta la cláusula alternativa exacta y el argumento para defenderla, citando
+solo leyes ya validadas por el Detector y apoyándose en el análisis de mercado.
 """
+from app.agents._common import prompt, require_ai, run_agent, step
+from app.legal.loader import to_reference
 from app.models.schemas import AgentStep, Clause, Counterproposal, MarketAnalysis, Risk
+
+TONES = {"diplomatico": "diplomático", "firme": "firme"}
 
 
 def negotiate(
     clauses: list[Clause], risks: list[Risk], market: MarketAnalysis | None, tone: str
 ) -> tuple[list[Counterproposal], list[AgentStep]]:
-    raise NotImplementedError
+    require_ai()
+    if not risks:
+        return [], [step("negociador", "No hizo falta proponer cambios: no hay cláusulas de riesgo")]
+    by_id = {c.id: c for c in clauses}
+    risk_by_clause = {r.clause_id: r for r in risks}
+
+    lines = []
+    for r in risks:
+        c = by_id.get(r.clause_id)
+        laws = ", ".join(f"{b.law_id} ({b.summary})" for b in r.legal_basis) or "sin artículo específico"
+        lines.append(f"- clause_id {r.clause_id} [{r.level.value}] {r.title}\n  Cláusula original: {c.text if c else r.quote}\n"
+                     f"  Problema: {r.explanation}\n  Leyes: {laws}")
+    market_txt = ""
+    if market:
+        market_txt = f"\n\nMercado: {market.service_type}; precio ofrecido {market.offered_price}; " \
+                     f"rango {market.market_min}-{market.market_max}; usual en México: {'; '.join(market.typical_terms)}"
+
+    def validate(data: dict) -> list[Counterproposal]:
+        out, seen = [], set()
+        for p in data.get("counterproposals", []):
+            cid = str(p.get("clause_id"))
+            if cid not in risk_by_clause or cid in seen or not str(p.get("proposed", "")).strip():
+                continue
+            seen.add(cid)
+            refs = [ref for ref in (to_reference(i) for i in p.get("law_ids", []) or []) if ref] \
+                or risk_by_clause[cid].legal_basis
+            out.append(Counterproposal(
+                clause_id=cid, original=by_id[cid].text if cid in by_id else "",
+                proposed=str(p["proposed"]).strip(), rationale=str(p.get("rationale", "")).strip(),
+                legal_basis=refs,
+            ))
+        if not out:
+            raise ValueError("No hubo contrapropuestas válidas")
+        return out
+
+    proposals = run_agent(
+        system=prompt("negotiator", tone=TONES.get(tone, tone), user_role="freelancer o PyME"),
+        user="Riesgos detectados:\n" + "\n".join(lines) + market_txt,
+        validate=validate,
+    )
+    return proposals, [step("negociador", f"Redactó {len(proposals)} contrapropuestas en tono {TONES.get(tone, tone)}")]

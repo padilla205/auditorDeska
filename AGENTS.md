@@ -54,7 +54,8 @@ panel/ (HTML+JS estático, Vercel y Deska) ──fetch──► backend/ (FastAP
 ```
 
 - `backend/app/main.py`: endpoints paso a paso, memoria por `analysis_id`, límites de uso.
-- **Modo mock:** si un agente lanza `NotImplementedError` (o `MOCK=1`), el endpoint responde con `backend/app/mock_response.json`. El panel siempre funciona. Al implementar un agente, solo reemplaza el `raise NotImplementedError`.
+- **Agentes reales (ya implementados):** `risk_detector`, `market_analyst`, `negotiator` y `drafter` usan Claude con herramientas (`buscar_ley`, `consultar_tarifas`) a través de `app/agents/_common.py` (`run_agent`: ciclo de herramientas, JSON y un reintento). `pdf_extractor.py` lee el PDF y divide cláusulas sin IA.
+- **Modo mock:** sin `ANTHROPIC_API_KEY` o con `MOCK=1`, los agentes lanzan `NotImplementedError` y el endpoint responde con `backend/app/mock_response.json`. Así el CI y quien no tenga clave pueden trabajar. Las pruebas de agentes (`tests/test_agents.py`) usan una IA simulada: no gastan.
 - `backend/app/legal/mx_laws.json`: **39 artículos** con texto oficial de diputados.gob.mx (CCF, LFDA, LFT, LFPC, CCom, LFPDPPP). `loader.py` expone `LEGAL_TOOL`, `run_legal_tool()`, `to_reference()` y `laws_for_prompt()`.
 - `backend/app/market/tarifas_mx.json`: rangos de precio de referencia con fuente.
 - `backend/app/services/pdf_annotator.py`: dibuja los recuadros de color en el PDF (ya funciona).
@@ -103,7 +104,7 @@ cd backend && python -m venv .venv && source .venv/bin/activate   # fish: source
 pip install -r requirements.txt
 cp .env.example .env            # tu propia ANTHROPIC_API_KEY, o MOCK=1
 uvicorn app.main:app --reload   # http://localhost:8000/docs
-pytest                          # 10 pruebas
+pytest                          # 18 pruebas
 
 # Panel (usa http://localhost:8000 automáticamente)
 cd panel && python -m http.server 5173   # http://localhost:5173

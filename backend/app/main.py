@@ -8,6 +8,7 @@ responde con app/mock_response.json. Así el panel funciona desde el minuto uno 
 agente se vuelve "real" en cuanto su dueño lo termina, sin cambiar nada más.
 """
 import io
+import logging
 import json
 import os
 import time
@@ -41,6 +42,8 @@ MAX_PDF_MB = float(os.getenv("MAX_PDF_MB", "5"))
 MAX_STORED = 300                                                    # análisis en memoria
 _hits: dict[str, deque] = defaultdict(deque)
 
+log = logging.getLogger("contratoblindado")
+
 app = FastAPI(title="ContratoBlindado API")
 
 # Los paneles de Deska mandan "Origin: null": hay que permitir cualquier origen.
@@ -48,6 +51,11 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 # Memoria simple por análisis (suficiente para la demo).
 STORE: dict[str, dict] = {}
+
+
+def ai_enabled() -> bool:
+    """Hay IA real (clave configurada y sin MOCK=1)."""
+    return not FORCE_MOCK and bool(os.getenv("ANTHROPIC_API_KEY"))
 
 
 def _get(analysis_id: str) -> dict:
@@ -66,6 +74,9 @@ def _real_or_mock(fn, *args):
         return None
     except BudgetExceeded:
         raise HTTPException(429, "Se alcanzó el límite de uso de IA de la demo. Intenta más tarde.")
+    except Exception:  # error de la IA o de red: mensaje claro, detalle solo en el log de Render
+        log.exception("Falló %s", getattr(fn, "__name__", fn))
+        raise HTTPException(502, "La IA tuvo un problema al revisar esta parte. Vuelve a intentarlo en unos segundos.")
 
 
 def _check_rate_limit(request: Request) -> None:
@@ -111,6 +122,8 @@ async def extract(
         raw = (_real_or_mock(extract_text, pdf_bytes) or "")[:MAX_TEXT_CHARS]
     clauses = _real_or_mock(split_clauses, raw) if raw else None
     if not clauses:
+        if ai_enabled():
+            raise HTTPException(422, "No pudimos leer texto en ese PDF (¿es una foto o un escaneo?). Copia y pega el texto del contrato.")
         clauses = MOCK.clauses
     analysis_id = str(uuid.uuid4())
     if len(STORE) >= MAX_STORED:  # olvida el análisis más viejo
@@ -135,7 +148,12 @@ def risks(req: StepRequest):
 @app.post("/market")
 def market(req: StepRequest):
     a = _get(req.analysis_id)
-    out = _real_or_mock(analyze_market, a["clauses"], req.user_role)
+    try:
+        out = _real_or_mock(analyze_market, a["clauses"], req.user_role)
+    except HTTPException as err:  # sin mercado el flujo sigue: el panel oculta la tarjeta
+        if err.status_code != 502:
+            raise
+        out = (None, [AgentStep(agent="mercado", action="No encontró datos de mercado comparables")])
     result, steps = out or (MOCK.market, [s for s in MOCK.steps if s.agent == "mercado"])
     a["market"] = result
     a["steps"] += steps

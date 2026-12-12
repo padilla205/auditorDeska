@@ -196,7 +196,9 @@ function renderMarket(m) {
   const hasRange = m.market_min != null && m.market_max != null && m.offered_price != null;
   box.innerHTML = `
     <h3 class="section-title">${icon("chart")} Tu precio</h3>
-    <p class="big-line"><b>${money(m.offered_price)} ${esc(m.currency)}</b>: <b class="verdict-${esc(m.verdict)}">${esc(word)}</b></p>
+    ${m.offered_price != null && m.verdict
+      ? `<p class="big-line"><b>${money(m.offered_price)} ${esc(m.currency)}</b>: <b class="verdict-${esc(m.verdict)}">${esc(word)}</b></p>`
+      : `<p class="big-line"><b>${esc(m.service_type)}</b>${m.notes ? ": " + esc(m.notes) : ""}</p>`}
     ${hasRange ? `<div class="range" aria-hidden="true">
       <div class="band"><span>Normal: ${money(m.market_min)}–${money(m.market_max)}</span></div>
       <div class="pin"><span>Tú: ${money(m.offered_price)}</span></div>
