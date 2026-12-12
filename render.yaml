@@ -12,3 +12,7 @@ services:
         sync: false
       - key: CLAUDE_MODEL
         value: claude-haiku-5-5
+      - key: BUDGET_USD
+        value: "3"
+      - key: RATE_LIMIT_PER_HOUR
+        value: "15"

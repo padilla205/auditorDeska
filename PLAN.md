@@ -115,10 +115,12 @@ Archivos: `panel/`, `docs/ESTUDIO_MERCADO.md`
 - **Nunca** se comparte, ni se sube al repo, ni se pega en el grupo o en capturas.
 - **Para programar, cada quien usa su propia IA y su propia cuenta** (Claude Code, Cursor, Copilot, etc.). La clave del proyecto no se usa para eso.
 - Para probar agentes en local: cada quien usa **su propia clave** o el **modo mock** (sin clave).
+- Límites en el backend: máximo `BUDGET_USD` ($3) de gasto por servidor, 15 contratos por hora por persona, textos de hasta 40,000 caracteres y PDFs de hasta 5 MB. `/health` muestra cuánto se ha gastado. El tope duro es el límite de la consola de Anthropic.
 - Modelo: **Claude Haiku 5.5** (`claude-haiku-5-5`), el más barato (~$0.01 USD por contrato). Se cambia solo con la variable `CLAUDE_MODEL`.
 
 ## Prompts: reglas para gosum y chinaski
 
+- Llamar a Claude **solo con `create_message()`** de `app/services/llm.py`: cuenta el gasto, limita tokens y corta al llegar al presupuesto (`BUDGET_USD`). En ciclos de herramientas, máximo `MAX_TOOL_TURNS` vueltas.
 - Pedir **solo JSON** y validarlo con los modelos de `schemas.py`. Si falla, reintentar una vez con el error.
 - **Nunca inventar leyes:** solo ids devueltos por `buscar_ley` y validados con `to_reference()`.
 - `quote` debe ser texto **exacto** del contrato.

@@ -10,10 +10,12 @@ agente se vuelve "real" en cuanto su dueño lo termina, sin cambiar nada más.
 import io
 import json
 import os
+import time
 import uuid
+from collections import defaultdict, deque
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
@@ -25,11 +27,19 @@ from app.models.schemas import (
     AgentStep, AnalysisResult, Clause, DraftRequest, NegotiationPackage, StepRequest,
 )
 from app.services.pdf_annotator import annotate, text_to_pdf
+from app.services.llm import BUDGET_USD, MODEL, BudgetExceeded, spent_usd
 from app.services.pdf_extractor import extract_text, split_clauses
 
 MOCK_PATH = Path(__file__).with_name("mock_response.json")
 MOCK = AnalysisResult(**json.loads(MOCK_PATH.read_text(encoding="utf-8")))
 FORCE_MOCK = os.getenv("MOCK") == "1"
+
+# Límites para que nadie gaste el crédito de IA abusando del link público.
+RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "15"))  # contratos por IP por hora
+MAX_TEXT_CHARS = int(os.getenv("MAX_TEXT_CHARS", "40000"))         # ~15 páginas de contrato
+MAX_PDF_MB = float(os.getenv("MAX_PDF_MB", "5"))
+MAX_STORED = 300                                                    # análisis en memoria
+_hits: dict[str, deque] = defaultdict(deque)
 
 app = FastAPI(title="ContratoBlindado API")
 
@@ -54,6 +64,19 @@ def _real_or_mock(fn, *args):
         return fn(*args)
     except NotImplementedError:
         return None
+    except BudgetExceeded:
+        raise HTTPException(429, "Se alcanzó el límite de uso de IA de la demo. Intenta más tarde.")
+
+
+def _check_rate_limit(request: Request) -> None:
+    # Render pone la IP real del usuario en X-Forwarded-For
+    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0].strip()
+    now, window = time.time(), _hits[ip]
+    while window and now - window[0] > 3600:
+        window.popleft()
+    if len(window) >= RATE_LIMIT_PER_HOUR:
+        raise HTTPException(429, "Llegaste al límite de contratos por hora en la demo. Intenta más tarde.")
+    window.append(now)
 
 
 @app.get("/health")
@@ -63,25 +86,35 @@ def health():
         "status": "ok",
         "mock": FORCE_MOCK,
         "ai_key_configured": bool(os.getenv("ANTHROPIC_API_KEY")),
-        "model": os.getenv("CLAUDE_MODEL", "claude-haiku-5-5"),
+        "model": MODEL,
+        "ai_spent_usd": spent_usd(),
+        "ai_budget_usd": BUDGET_USD,
     }
 
 
 @app.post("/extract")
 async def extract(
+    request: Request,
     file: UploadFile | None = File(None),
     text: str | None = Form(None),
 ):
     if not file and not (text and text.strip()):
         raise HTTPException(400, "Sube un PDF o escribe el texto del contrato.")
+    if text and len(text) > MAX_TEXT_CHARS:
+        raise HTTPException(413, f"El texto es muy largo (máximo {MAX_TEXT_CHARS:,} caracteres).")
     pdf_bytes = await file.read() if file else None
+    if pdf_bytes and len(pdf_bytes) > MAX_PDF_MB * 1024 * 1024:
+        raise HTTPException(413, f"El PDF pesa más de {MAX_PDF_MB:g} MB.")
+    _check_rate_limit(request)
     raw = text or ""
     if pdf_bytes:
-        raw = _real_or_mock(extract_text, pdf_bytes) or ""
+        raw = (_real_or_mock(extract_text, pdf_bytes) or "")[:MAX_TEXT_CHARS]
     clauses = _real_or_mock(split_clauses, raw) if raw else None
     if not clauses:
         clauses = MOCK.clauses
     analysis_id = str(uuid.uuid4())
+    if len(STORE) >= MAX_STORED:  # olvida el análisis más viejo
+        STORE.pop(next(iter(STORE)))
     STORE[analysis_id] = {"clauses": clauses, "pdf": pdf_bytes, "steps": [
         AgentStep(agent="detector", action=f"Dividió el contrato en {len(clauses)} cláusulas")
     ]}
