@@ -177,7 +177,7 @@ function renderVerdict(risks) {
   score.style.setProperty("--score", s);
   score.className = "score " + (s < 40 ? "bad" : s < 70 ? "mid" : "good");
   score.setAttribute("aria-label", `Calificación del contrato: ${s} de 100`);
-  $("verdict-title").textContent = s < 40 ? "No firmes así todavía" : s < 70 ? "Fírmalo, pero con cambios" : "Se ve razonable";
+  $("verdict-title").textContent = s < 40 ? "No firmes así" : s < 70 ? "Firma con cambios" : "Se ve bien";
   $("summary").textContent = risks.summary;
   const n = { alto: 0, medio: 0, bajo: 0 };
   for (const r of risks.risks) n[r.level] = (n[r.level] || 0) + 1;
@@ -194,14 +194,13 @@ function renderMarket(m) {
   const word = { bajo: "por debajo del mercado", justo: "dentro del mercado", alto: "por encima del mercado" }[m.verdict] || m.verdict;
   const hasRange = m.market_min != null && m.market_max != null && m.offered_price != null;
   box.innerHTML = `
-    <h3>📊 ¿Te están pagando lo justo?</h3>
-    <p class="big-line">Por <b>${esc(m.service_type)}</b> te ofrecen <b>${money(m.offered_price)} ${esc(m.currency)}</b>: <b class="verdict-${esc(m.verdict)}">${esc(word)}</b>.</p>
+    <h3 class="section-title">📊 Tu precio</h3>
+    <p class="big-line"><b>${money(m.offered_price)} ${esc(m.currency)}</b>: <b class="verdict-${esc(m.verdict)}">${esc(word)}</b></p>
     ${hasRange ? `<div class="range" aria-hidden="true">
-      <div class="band"><span>Lo normal: ${money(m.market_min)}–${money(m.market_max)}</span></div>
+      <div class="band"><span>Normal: ${money(m.market_min)}–${money(m.market_max)}</span></div>
       <div class="pin"><span>Tú: ${money(m.offered_price)}</span></div>
     </div>` : ""}
     <ul class="terms">${(m.typical_terms || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-    ${m.notes ? `<p class="source">${esc(m.notes)}</p>` : ""}
     ${m.sources?.length ? `<p class="source">Fuente: ${m.sources.map(esc).join(" · ")}</p>` : ""}`;
   if (hasRange) {
     const range = box.querySelector(".range");
@@ -238,7 +237,7 @@ function renderResults(clauses, risks, market) {
         ${p ? `
           <label class="proposal">
             <input type="checkbox" data-accept="${esc(c.id)}" checked aria-label="Pedir este cambio">
-            <span><span class="lbl">Pedir este cambio</span>${esc(p.proposed)}<span class="why">${esc(p.rationale)}</span></span>
+            <span><span class="lbl">Pedir cambio</span>${esc(p.proposed)}<span class="why">${esc(p.rationale)}</span></span>
           </label>` : ""}
       </article>`;
   }).join("");

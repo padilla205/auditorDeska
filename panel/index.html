@@ -20,7 +20,7 @@
         <img src="icon.svg" alt="" width="30" height="30">
         <div>
           <h1>ContratoBlindado</h1>
-          <p class="tagline">Firma tranquilo.</p>
+          <p class="tagline">Firma tranquilo</p>
         </div>
       </div>
       <ol class="steps" aria-label="Progreso">
@@ -36,63 +36,66 @@
       <!-- 1. Subir contrato -->
       <section id="view-input" class="view">
         <div class="hero" data-i="0">
-          <p class="eyebrow">Auditor de contratos · Leyes mexicanas</p>
-          <h2>¿Te mandaron un contrato?<br><em>Revísalo antes de firmar.</em></h2>
-          <p class="lede">Cuatro agentes de IA marcan en rojo lo abusivo, te dicen qué ley te protege y te dan el mensaje listo para tu cliente.</p>
+          <h2>Revisa tu contrato <em>antes de firmar</em></h2>
+          <p class="lede">Marcamos en rojo lo abusivo con leyes mexicanas.</p>
         </div>
 
-        <label id="drop" class="drop" tabindex="0" data-i="1">
-          <input id="file" type="file" accept="application/pdf" hidden>
-          <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
-          <strong>Arrastra aquí el PDF del contrato</strong>
-          <span class="muted">o haz clic para elegirlo · máximo 5 MB</span>
-          <span id="file-name" class="file-name"></span>
-        </label>
-
-        <div class="or" data-i="2"><span>o pega el texto · cuéntanos tu situación</span></div>
-        <textarea id="text" rows="5" data-i="2" placeholder="Me quieren contratar para desarrollar una app por $35,000 MXN, pero dicen que el código es suyo desde el día uno y me pagan hasta que ellos aprueben…"></textarea>
-        <button id="example" class="link-btn" type="button" data-i="2">✨ Probar con un contrato de ejemplo</button>
-
-        <div class="row" data-i="3">
-          <label class="field">Soy
-            <select id="role">
-              <option value="freelancer">Freelancer</option>
-              <option value="agencia">Agencia</option>
-              <option value="pyme">PyME</option>
-              <option value="arrendatario">Arrendatario</option>
-            </select>
+        <section class="section" data-i="1">
+          <h3 class="section-title"><span class="n">1</span> Tu contrato</h3>
+          <label id="drop" class="drop" tabindex="0">
+            <input id="file" type="file" accept="application/pdf" hidden>
+            <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+            <strong>Sube el PDF</strong>
+            <span class="muted">Arrástralo o haz clic</span>
+            <span id="file-name" class="file-name"></span>
           </label>
-          <label class="field">Tono del mensaje
-            <select id="tone">
-              <option value="diplomatico">Diplomático</option>
-              <option value="firme">Firme</option>
-            </select>
-          </label>
-        </div>
+          <div class="or"><span>o pega el texto</span></div>
+          <textarea id="text" rows="4" placeholder="Pega aquí el contrato o cuéntanos tu caso…"></textarea>
+          <button id="example" class="link-btn" type="button">✨ Usar un ejemplo</button>
+        </section>
+
+        <section class="section" data-i="2">
+          <h3 class="section-title"><span class="n">2</span> Sobre ti</h3>
+          <div class="row">
+            <label class="field">Soy
+              <select id="role">
+                <option value="freelancer">Freelancer</option>
+                <option value="agencia">Agencia</option>
+                <option value="pyme">PyME</option>
+                <option value="arrendatario">Arrendatario</option>
+              </select>
+            </label>
+            <label class="field">Tono
+              <select id="tone">
+                <option value="diplomatico">Diplomático</option>
+                <option value="firme">Firme</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
         <button id="analyze" class="btn primary big" data-i="3">Revisar mi contrato</button>
-        <p class="fineprint" data-i="3">🔒 Tu contrato solo se usa para este análisis.</p>
       </section>
 
       <!-- 2. Agentes trabajando -->
       <section id="view-progress" class="view" hidden>
         <div class="hero compact" data-i="0">
-          <p class="eyebrow">Analizando</p>
-          <h2>Tus agentes están revisando el contrato</h2>
+                    <h2>Revisando tu contrato…</h2>
         </div>
         <ol id="agents" class="agents">
           <li data-agent="detector" data-i="1">
             <span class="status" aria-hidden="true"></span>
-            <div><strong>🔍 Detector de Riesgos</strong><p>Busca cláusulas abusivas y consulta la ley mexicana</p><ul class="agent-log"></ul></div>
+            <div><strong>🔍 Detector de Riesgos</strong><p>Busca cláusulas abusivas</p><ul class="agent-log"></ul></div>
             <span class="state">En espera</span>
           </li>
           <li data-agent="mercado" data-i="2">
             <span class="status" aria-hidden="true"></span>
-            <div><strong>📊 Agente de Mercado</strong><p>Compara tu precio con lo normal en México</p><ul class="agent-log"></ul></div>
+            <div><strong>📊 Agente de Mercado</strong><p>Compara tu precio</p><ul class="agent-log"></ul></div>
             <span class="state">En espera</span>
           </li>
           <li data-agent="negociador" data-i="3">
             <span class="status" aria-hidden="true"></span>
-            <div><strong>🤝 Negociador</strong><p>Redacta una versión justa de cada cláusula</p><ul class="agent-log"></ul></div>
+            <div><strong>🤝 Negociador</strong><p>Propone cambios justos</p><ul class="agent-log"></ul></div>
             <span class="state">En espera</span>
           </li>
         </ol>
@@ -101,7 +104,7 @@
 
       <!-- 3. Resultados -->
       <section id="view-results" class="view" hidden>
-        <div class="verdict card" data-i="0">
+        <div class="verdict section" data-i="0">
           <div id="score" class="score" role="img"></div>
           <div>
             <p id="verdict-title" class="verdict-title"></p>
@@ -110,17 +113,17 @@
           </div>
         </div>
 
-        <div id="market" class="card market" data-i="1" hidden></div>
+        <div id="market" class="section market" data-i="1" hidden></div>
 
-        <div class="doc-head" data-i="2">
-          <h2>Tu contrato, revisado</h2>
-          <p class="muted">Lo marcado en <b class="ink-red">rojo</b> es lo que te perjudica. Elige qué cambios quieres pedir.</p>
-        </div>
-        <div id="clauses" class="paper" data-i="2"></div>
+        <section class="section" data-i="2">
+          <h3 class="section-title">📄 Tu contrato</h3>
+          <p class="muted hint">En <b class="ink-red">rojo</b>, lo que te perjudica.</p>
+          <div id="clauses" class="paper"></div>
+        </section>
 
         <div class="actionbar">
           <button id="make-draft" class="btn primary big">Generar contrato corregido</button>
-          <button id="pdf-marked" class="btn ghost">⬇ PDF marcado en rojo</button>
+          <button id="pdf-marked" class="btn ghost">⬇ PDF marcado</button>
         </div>
       </section>
 
@@ -129,11 +132,11 @@
         <div class="hero compact success" data-i="0">
           <span class="check" aria-hidden="true">✓</span>
           <h2>Listo para enviar</h2>
-          <p class="lede">El Redactor armó tu contrato corregido y el mensaje para tu cliente.</p>
+          <p class="lede">Contrato corregido y mensaje listos.</p>
         </div>
-        <button id="dl-docx" class="btn primary big" data-i="1">⬇ Descargar contrato corregido (Word)</button>
+        <button id="dl-docx" class="btn primary big" data-i="1">⬇ Descargar contrato (Word)</button>
 
-        <article class="card message" data-i="2">
+        <article class="section message" data-i="2">
           <header><h3>💬 WhatsApp</h3>
             <button id="copy-wa" class="btn icon-btn" aria-label="Copiar mensaje de WhatsApp"><span class="i-copy">Copiar</span><span class="i-done">✓ Copiado</span></button>
           </header>
@@ -141,7 +144,7 @@
           <button id="send-wa" class="btn whatsapp">Enviar por WhatsApp</button>
         </article>
 
-        <article class="card message" data-i="3">
+        <article class="section message" data-i="3">
           <header><h3>✉️ Correo</h3>
             <button id="copy-email" class="btn icon-btn" aria-label="Copiar correo"><span class="i-copy">Copiar</span><span class="i-done">✓ Copiado</span></button>
           </header>
@@ -163,7 +166,7 @@
       </div>
     </dialog>
 
-    <footer class="footer">Herramienta de apoyo con leyes mexicanas vigentes. No sustituye la asesoría de un abogado.</footer>
+    <footer class="footer">Herramienta de apoyo. No sustituye la asesoría de un abogado.</footer>
   </div>
 </body>
 </html>
