@@ -1,4 +1,4 @@
-"""Informe de revisión con el texto de las cláusulas y la evidencia original."""
+"""Informe de revisión con el texto de las cláusulas sin duplicar el documento."""
 from collections import Counter
 from html import escape
 from io import BytesIO
@@ -33,7 +33,7 @@ td { width: 33%; padding: 9pt; }
 """
 
 
-def review_pdf(clauses: list[Clause], risks: list[Risk], role: str, original: bytes) -> bytes:
+def review_pdf(clauses: list[Clause], risks: list[Risk], role: str) -> bytes:
     counts = Counter(r.level.value for r in risks)
     stats = "".join(
         f'<td style="background-color:{wash};color:{ink}"><span class="count">{counts[level]}</span>'
@@ -63,7 +63,7 @@ def review_pdf(clauses: list[Clause], risks: list[Risk], role: str, original: by
         '<h1>Contrato analizado</h1><p>Resumen visual de las cláusulas señaladas.</p>'
         f'<table><tr>{stats}</tr></table><p class="meta">Se analizaron {len(clauses)} cláusulas.</p>'
         '<h2>Cláusulas observadas</h2><p class="meta">Texto extraído del documento analizado.</p>'
-        f'{findings}<h2>Documento marcado</h2><p>Consulta el anexo para ver las marcas en contexto.</p>'
+        + findings
     )
     story = fitz.Story(html=html, user_css=CSS)
     page_box = fitz.paper_rect("a4")
@@ -88,6 +88,4 @@ def review_pdf(clauses: list[Clause], risks: list[Risk], role: str, original: by
             page.draw_line((48, 792), (547, 792), color=line)
             page.insert_text((48, 805), "Herramienta de apoyo. No sustituye la asesoría de un abogado.", fontsize=7)
             page.insert_text((536, 805), str(index), fontsize=7)
-        with fitz.open(stream=original, filetype="pdf") as annex:
-            report.insert_pdf(annex)
         return report.tobytes(garbage=3, deflate=True)
