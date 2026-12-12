@@ -582,3 +582,39 @@ html { scroll-padding-block-start: 100px; }
   .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .footer-content > div { grid-column: 1 / -1; }
 }
+
+
+/* El pie empieza después de la pantalla de trabajo, incluso durante la espera. */
+.app-shell { min-block-size: 100vh; min-block-size: 100dvh; }
+
+.footer-edge { --curve: 16px; height: calc(2 * var(--curve)); }
+.footer-edge::before { border-start-end-radius: var(--curve); }
+.footer-edge::after { border-start-start-radius: var(--curve); }
+.footer-edge span {
+  grid-column: 2;
+  grid-row: 1;
+  background:
+    radial-gradient(circle at 100% 0, transparent calc(var(--curve) - .5px), var(--footer-bg) var(--curve))
+      left bottom / var(--curve) var(--curve) no-repeat,
+    radial-gradient(circle at 0 0, transparent calc(var(--curve) - .5px), var(--footer-bg) var(--curve))
+      right bottom / var(--curve) var(--curve) no-repeat;
+}
+.footer-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  max-width: 1100px;
+  margin: 30px auto 0;
+  padding-block-start: 16px;
+  border-block-start: 1px solid #39393d;
+  font-size: 13px;
+}
+.footer-resources strong { flex-basis: 100%; color: #a9a9b0; }
+.agents > li[data-status="working"] {
+  outline: none;
+  box-shadow: var(--module-depth), 0 12px 26px -10px rgb(0 0 0 / .3);
+}
+@media (max-width: 580px) {
+  .footer-edge { --curve: 9px; }
+  .footer-resources { column-gap: 16px; }
+}
