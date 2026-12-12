@@ -29,7 +29,7 @@ from app.models.schemas import (
     AgentStep, AnalysisResult, Clause, DraftRequest, NegotiationPackage, RehearseRequest, StepRequest,
 )
 from app.services.review_report import review_pdf
-from app.services.pdf_annotator import annotate, evidence, text_to_pdf
+from app.services.pdf_annotator import evidence, text_to_pdf
 from app.services.llm import BUDGET_USD, MODEL, BudgetExceeded, spent_usd
 from app.services.pdf_extractor import extract_text, split_clauses
 
@@ -262,11 +262,9 @@ def get_evidence(analysis_id: str, index: int):
 
 @app.get("/annotated/{analysis_id}")
 def annotated(analysis_id: str):
-    """PDF con las cláusulas peligrosas enmarcadas en rojo."""
+    """Reporte PDF con los hallazgos de la revisión."""
     a = _get(analysis_id)
-    pdf = a["pdf"] or text_to_pdf(a["clauses"])
-    marked, _ = annotate(pdf, a.get("risks", []))
-    report = review_pdf(a["clauses"], a.get("risks", []), a.get("user_role", ""), marked)
+    report = review_pdf(a["clauses"], a.get("risks", []), a.get("user_role", ""))
     return Response(report, media_type="application/pdf",
                     headers={"Content-Disposition": 'attachment; filename="ContratoBlindado_Reporte_Revision.pdf"'})
 
@@ -280,7 +278,15 @@ def download(analysis_id: str):
     if not a.get("package"):
         raise HTTPException(400, "Primero genera el contrato corregido (/draft).")
     doc = Document()
-    doc.add_heading("Contrato corregido", level=1)
+    from docx.shared import Pt, RGBColor
+    normal = doc.styles["Normal"]
+    normal.font.name = "Calibri"
+    normal.font.size = Pt(11)
+    normal.paragraph_format.space_after = Pt(9)
+    title = doc.sections[0].header.paragraphs[0].add_run("ContratoBlindado · Propuesta de revisión")
+    title.font.color.rgb = RGBColor.from_string("AB1830")
+    doc.add_heading("Borrador de contrato", level=1)
+    doc.sections[0].footer.paragraphs[0].text = "Borrador editable · Requiere revisión antes de firmar"
     for paragraph in a["package"].corrected_contract.split("\n\n"):
         doc.add_paragraph(paragraph)
     buf = io.BytesIO()
