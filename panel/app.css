@@ -1226,3 +1226,16 @@ mark.flash { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 
   .market-stats { grid-template-columns: 1fr; }
   .actionbar { margin-inline: -12px; padding-inline: 12px; }
 }
+
+/* ---------- Estado del servidor (despertando / listo) ---------- */
+.server-status { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 999px;
+  background: var(--surface); box-shadow: var(--shadow-sm); font-size: 13px; font-weight: 600; color: var(--muted); }
+.server-status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); flex: none; }
+.server-status[data-kind="ready"] { color: var(--green-text); }
+.server-status[data-kind="ready"] .dot { background: var(--green); }
+.server-status[data-kind="offline"] { color: var(--red-text); }
+.server-status[data-kind="offline"] .dot { background: var(--red); }
+@media (prefers-reduced-motion: no-preference) {
+  .server-status[data-kind="waking"] .dot { animation: pulse-dot 1.2s ease-in-out infinite alternate; }
+  @keyframes pulse-dot { from { opacity: .35; scale: .8; } to { opacity: 1; scale: 1; } }
+}

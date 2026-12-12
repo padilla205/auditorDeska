@@ -37,10 +37,15 @@ function notify(title, body) {
 // ---------- API ----------
 async function api(path, options = {}) {
   let res;
-  try {
-    res = await fetch(API + path, options);
-  } catch {
-    throw new Error("no hay conexión con el servidor. Si es la primera vez en un rato, espera un minuto (se está despertando) y vuelve a intentar.");
+  for (let attempt = 0; ; attempt++) {
+    try {
+      res = await fetch(API + path, options);
+      if (res.status !== 503 || attempt >= 2) break; // 503 = Render todavía arrancando
+    } catch {
+      if (attempt >= 2) throw new Error("no hay conexión con el servidor. Revisa tu internet y vuelve a intentar en un minuto.");
+    }
+    setServerStatus("waking");
+    await new Promise((r) => setTimeout(r, 5000));
   }
   if (!res.ok) {
     const detail = await res.json().then((j) => j.detail).catch(() => res.statusText);
@@ -586,3 +591,37 @@ $("law-modal").addEventListener("close", () => $("law-modal").removeAttribute("s
 
 // Entrada de la primera pantalla
 replay($("view-input"));
+
+// ---------- Despertar el servidor al abrir el panel ----------
+// Render (gratis) se duerme tras 15 min sin uso y tarda hasta ~1 min en despertar. Lo despertamos
+// en cuanto se abre el panel, para que al subir el contrato ya esté listo.
+let statusTimer;
+function setServerStatus(kind) {
+  const el = $("server-status");
+  clearTimeout(statusTimer);
+  if (kind === "hidden") { el.hidden = true; return; }
+  el.dataset.kind = kind;
+  $("server-status-text").textContent = kind === "waking"
+    ? "Despertando el servidor… puede tardar hasta un minuto la primera vez."
+    : kind === "ready" ? "Servidor listo" : "No pudimos conectar con el servidor. Revisa tu internet.";
+  el.hidden = false;
+  if (kind === "ready") statusTimer = setTimeout(() => setServerStatus("hidden"), 2500);
+}
+async function warmUp() {
+  const slow = setTimeout(() => setServerStatus("waking"), 1500); // si responde rápido, no se muestra nada
+  const until = Date.now() + 120000;
+  while (Date.now() < until) {
+    try {
+      const r = await fetch(API + "/health", { cache: "no-store" });
+      if (r.ok) {
+        clearTimeout(slow);
+        if (!$("server-status").hidden) setServerStatus("ready");
+        return;
+      }
+    } catch { /* sigue intentando */ }
+    await new Promise((r) => setTimeout(r, 4000));
+  }
+  clearTimeout(slow);
+  setServerStatus("offline");
+}
+warmUp();

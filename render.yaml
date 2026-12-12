@@ -15,4 +15,4 @@ services:
       - key: BUDGET_USD
         value: "3"
       - key: RATE_LIMIT_PER_HOUR
-        value: "15"
+        value: "40"

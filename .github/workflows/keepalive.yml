@@ -1,0 +1,16 @@
+# Mantiene despierto el backend en Render (plan gratis se duerme tras 15 min sin uso)
+# durante el Deskathon. Solo hace GET /health (no gasta IA). Se apaga solo después del 13-dic-2026.
+name: Mantener despierto el backend
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping a /health
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20261213 ]; then echo "Evento terminado: no hago nada"; exit 0; fi
+          curl -fsS -m 90 https://contratoblindado-api.onrender.com/health || echo "No respondió (se reintenta en 10 min)"

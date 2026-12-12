@@ -36,7 +36,7 @@ MOCK = AnalysisResult(**json.loads(MOCK_PATH.read_text(encoding="utf-8")))
 FORCE_MOCK = os.getenv("MOCK") == "1"
 
 # Límites para que nadie gaste el crédito de IA abusando del link público.
-RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "15"))  # contratos por IP por hora
+RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "40"))  # contratos por IP por hora
 MAX_TEXT_CHARS = int(os.getenv("MAX_TEXT_CHARS", "40000"))         # ~15 páginas de contrato
 MAX_PDF_MB = float(os.getenv("MAX_PDF_MB", "5"))
 MAX_STORED = 300                                                    # análisis en memoria
