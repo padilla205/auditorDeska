@@ -1,4 +1,4 @@
-"""Responsable: Persona 3. Agente Negociador.
+"""Responsable: alanem. Agente Negociador.
 
 Por cada riesgo, redacta la contrapropuesta exacta de la cláusula y el argumento para defenderla.
 """

@@ -1,4 +1,4 @@
-"""Responsable: Persona 3. Agente Redactor.
+"""Responsable: alanem. Agente Redactor.
 
 Arma el contrato corregido con las contrapropuestas que el usuario aceptó, más el
 correo y el mensaje de WhatsApp diplomáticos para el cliente.

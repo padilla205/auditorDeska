@@ -27,7 +27,7 @@ async def analyze(
     user_role: str = Form("freelancer"),
     tone: str = Form("diplomatico"),
 ):
-    # TODO (Persona 1): PDF -> texto -> cláusulas -> detect_risks -> negotiate
+    # TODO (chinaski): PDF -> texto -> cláusulas -> detect_risks -> negotiate
     content = text or (file.filename if file else "")
     return AnalysisResult(
         analysis_id=str(uuid.uuid4()),
@@ -38,4 +38,4 @@ async def analyze(
         counterproposals=[],
     )
 
-# TODO (Persona 1): POST /draft que recibe las contrapropuestas aceptadas y llama a drafter.draft
+# TODO (chinaski): POST /draft que recibe las contrapropuestas aceptadas y llama a drafter.draft

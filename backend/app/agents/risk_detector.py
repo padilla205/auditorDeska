@@ -1,4 +1,4 @@
-"""Responsable: Persona 2. Agente Detector de Riesgos.
+"""Responsable: gosum. Agente Detector de Riesgos.
 
 Recibe las cláusulas y devuelve los riesgos (abusivas o ambiguas) con su nivel y explicación.
 Prompt en app/prompts/risk_detector.md

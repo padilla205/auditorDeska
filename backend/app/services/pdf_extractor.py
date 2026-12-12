@@ -1,4 +1,4 @@
-"""Responsable: Persona 1 (backend). Extrae el texto de un PDF y lo divide en cláusulas."""
+"""Responsable: chinaski (backend). Extrae el texto de un PDF y lo divide en cláusulas."""
 from app.models.schemas import Clause
 
 
