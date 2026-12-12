@@ -327,3 +327,47 @@ pre { border-radius: var(--r-inner); background: var(--surface-soft); }
   #view-final > [data-i="4"] { grid-area: reh; }
   #view-final > [data-i="5"] { grid-area: links; }
 }
+
+/* =====================================================================
+   Fondo más llamativo: aurora de colores (los mismos del riesgo) que se mueve
+   muy despacio, cuadrícula visible e íconos de auditoría en los costados.
+   El contenido va en cuadros opacos, así que el fondo nunca queda detrás del texto.
+   ===================================================================== */
+.bg-glow { display: none; }
+.bg-aurora { position: absolute; inset: -15%; }
+.bg-aurora span {
+  position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--blob), transparent 72%);
+}
+.bg-aurora span:nth-child(1) { --blob: color-mix(in srgb, var(--red) 26%, transparent); top: -12%; left: -14%; }
+.bg-aurora span:nth-child(2) { --blob: color-mix(in srgb, var(--amber) 30%, transparent); top: 18%; right: -18%; }
+.bg-aurora span:nth-child(3) { --blob: color-mix(in srgb, var(--green) 22%, transparent); bottom: -22%; left: 18%; }
+@media (prefers-color-scheme: dark) { .bg-aurora span { opacity: 1; } }
+:root[data-theme="dark"] .bg-aurora span { opacity: 1; }
+:root[data-theme="light"] .bg-aurora span { opacity: 1; }
+
+/* Cuadrícula más marcada, que se desvanece hacia los bordes */
+:root .bg-lines, :root[data-theme] .bg-lines { opacity: .7; }
+
+/* Íconos flotantes: con color y más visibles; f5–f8 nuevos */
+:root .float, :root[data-theme] .float { opacity: .34 !important; stroke-width: 1.4; }
+.f1 { --c: var(--red) !important; }
+.f2 { --c: var(--ink) !important; }
+.f3 { --c: var(--green) !important; }
+.f4 { --c: var(--orange) !important; }
+.f5 { --s: 40px; top: 44%; left: 5%; --c: var(--ink) !important; --d: 19s; --delay: -9s; }
+.f6 { --s: 36px; top: 54%; right: 4%; --c: var(--amber) !important; --d: 22s; --delay: -3s; }
+.f7 { --s: 38px; top: 88%; left: 12%; --c: var(--green) !important; --d: 16s; --delay: -6s; }
+.f8 { --s: 34px; top: 28%; left: 1.5%; --c: var(--red) !important; --d: 20s; --delay: -11s; }
+@media (min-width: 960px) { .float { --s: 54px !important; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bg-aurora span { animation: aurora 28s ease-in-out infinite alternate; }
+  .bg-aurora span:nth-child(2) { animation-duration: 34s; animation-delay: -12s; }
+  .bg-aurora span:nth-child(3) { animation-duration: 31s; animation-delay: -20s; }
+  @keyframes aurora {
+    0% { translate: 0 0; scale: 1; }
+    50% { translate: 7vmax 5vmax; scale: 1.12; }
+    100% { translate: -5vmax 8vmax; scale: .94; }
+  }
+}
