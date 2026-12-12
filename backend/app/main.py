@@ -28,6 +28,7 @@ from app.agents.risk_detector import detect_risks
 from app.models.schemas import (
     AgentStep, AnalysisResult, Clause, DraftRequest, NegotiationPackage, RehearseRequest, StepRequest,
 )
+from app.services.review_report import review_pdf
 from app.services.pdf_annotator import annotate, evidence, text_to_pdf
 from app.services.llm import BUDGET_USD, MODEL, BudgetExceeded, spent_usd
 from app.services.pdf_extractor import extract_text, split_clauses
@@ -158,7 +159,7 @@ def risks(req: StepRequest):
     out = _real_or_mock(detect_risks, a["clauses"], req.user_role)
     found, summary, score, steps, missing = out or (MOCK.risks, MOCK.summary, MOCK.score,
                                                     [s for s in MOCK.steps if s.agent == "detector"][1:], MOCK.missing)
-    a.update(risks=found, summary=summary, score=score, missing=missing)
+    a.update(user_role=req.user_role, risks=found, summary=summary, score=score, missing=missing)
     a["steps"] += steps
     return {"summary": summary, "score": score, "risks": found, "missing": missing, "steps": steps}
 
@@ -265,8 +266,9 @@ def annotated(analysis_id: str):
     a = _get(analysis_id)
     pdf = a["pdf"] or text_to_pdf(a["clauses"])
     marked, _ = annotate(pdf, a.get("risks", []))
-    return Response(marked, media_type="application/pdf",
-                    headers={"Content-Disposition": 'attachment; filename="contrato_marcado.pdf"'})
+    report = review_pdf(a["clauses"], a.get("risks", []), a.get("user_role", ""), marked)
+    return Response(report, media_type="application/pdf",
+                    headers={"Content-Disposition": 'attachment; filename="ContratoBlindado_Reporte_Revision.pdf"'})
 
 
 @app.get("/download/{analysis_id}")
